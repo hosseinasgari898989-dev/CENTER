@@ -1,3 +1,34 @@
+## 2026-11-29 — Group probe, translation prompt, and TikTok owner-review recon
+
+### PR A — group probe v2
+- PR [#253](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/253) was already squash-merged on 2026-11-28.
+- Reviewed head: `261f3ebc167471a432400191df7540915718efcf`; merge SHA: `4b9c2fd621c217d9d4957a759ebd60ffff629ea1`.
+- Changed files were exactly `src/owner_panel.js` and `tests/worker.test.mjs`. The change adds sanitized, rate-limited group-event diagnostics and normalization coverage for sender/reply/file metadata.
+- All four PR checks passed. The automatic Worker deploy run [#46189750592](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46189750592) also succeeded on the merge SHA.
+- Retained branches: `backup/pre-group-probe-2026-11-28` and `feat/group-probe-2026-11-28`.
+
+### PR B — better Persian translation prompt
+- PR [#254](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/254) was already squash-merged on 2026-11-28.
+- Reviewed head: `92c6c3e436ed533069066b32514f838424a5ef13`; merge SHA: `3190b3e52c56704584de27ed7838b9d3689cadf9`.
+- The only changed file was `agent/brain/mob_translation.py`. The official-caption translation prompt was improved; the subtitle-specific branch and provider flow were left unchanged.
+- All three PR checks passed.
+- Retained branches: `backup/pre-translation-prompt-2026-11-28` and `feat/translation-prompt-2026-11-28`.
+
+### STEP C — read-only owner-review recon
+- Scope: three TikTok IDs `7676853601704201480`, `7649557800321846546`, and `7649506594060848391`. D1 inspection used SELECT-only queries; no rows were written.
+- At the inspected D1 snapshot, all three `automation_queue` rows were still `status=failed`, `last_error_code=needs_owner_review`, and `owner_review.state=pending`, with reason `music_probability_ambiguous`. Their music probabilities were respectively `0.5418`, `0.4951`, and `0.4438`; each had `has_audio=true` and `has_music=null`. No `decided_at`, `owner_override`, or `owner_override_reason` fields were present. Matching `items` and `delivery_attempts` rows were absent.
+- The three newest matched `daily-queue-processor` runs inspected were [#46184334816](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46184334816), [#46186727274](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46186727274), and [#46186991644](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46186991644); all completed successfully. Their inspected job logs did not contain these three IDs. Report artifacts were downloaded but their contents were not extracted/read, so no conclusion is recorded about their internal result arrays.
+- Code-path review: `queue_worker.py` carries owner-review context into the candidate; `orchestrator.py` and `policy.py` require an approved review state, an explicit owner override, and an allowlisted reason. The override remains narrow and does not bypass the remaining source, keyword, audio, quality, and other publish checks. `console_tiktok.py` changes a valid approved row to `queued`, clears `needs_owner_review`, and records the approval metadata; the pending-review list selects only pending rows.
+- Therefore, the confirmed explanation for these exact three IDs is that the inspected rows were **still pending, not approved**. The available three-run log sample does not establish why they may have appeared repeatedly; it cannot distinguish an approval that did not persist from a later recreated review event.
+- Provider configuration observed in `ai_provider_clients.py`: Groq defaults to `openai/gpt-oss-20b`; OpenRouter defaults to `openrouter/free`. Official translation currently tries Groq first and OpenRouter second, with the existing Workers AI translation fallback. `GROQ_MODEL` and `OPENROUTER_MODEL` are provider-level settings, not role-specific. No provider settings were changed.
+- No D1 writes, workflow dispatches, Rubika messages, publishing, secret/variable/gate/pin/destination changes, or changes to protected PRs/items were performed for this recon.
+
+### Final status
+- PRs #253 and #254 were already merged and were not recreated or merged again.
+- MAIN remains locked under the existing project restrictions. This note records completed work and read-only findings only.
+
+---
+
 ## 2026-11-25 — Source-AI provider decision corrected
 
 - GitHub Models is **RETIRED (2026-07-30)** and is not an engine. Gemini free tier returned HTTP 403. Cerebras requires a payment card. The Source-AI engine order is **Groq first, OpenRouter second**. Workers AI remains limited to music detection and translation fallback.
