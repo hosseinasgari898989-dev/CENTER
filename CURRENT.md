@@ -1,3 +1,24 @@
+## 2026-12-01 — Source quiz auto-publish PR #258 opened; CI partially failed
+
+- **Backup:** `rubika-agent/backup/pre-source-quiz-auto-2026-12-01` was created from `main` at `258b9328643bdc34f812b355ab396f1b7d52cd38`. The backup still points to that exact pre-change SHA; `rubika-agent/main` was not changed.
+- **Feature branch:** `feat/source-quiz-auto-publish`, head `e5fec75335fc5d469d6f66aab5589dcd0b3c02af`.
+- **Exact attachments added (no edits):**
+  - `agent/source/quiz_publish.py` — blob SHA `a653a0bc509ae2a6b7118c2e43267170d53e6cb8`.
+  - `tests/test_source_quiz_publish.py` — blob SHA `074034e17fba39bb36de6b87428c9973c4c6c061`.
+  - `.github/workflows/source-quiz-publish.yml` — blob SHA `11a2803412921454f36a31a1a4cc422e16ff88ff`.
+  All three Git blob SHAs were verified against the uploaded originals. The target paths did not exist on the original `main`.
+- **PR #258:** [Add scheduled source quiz auto-publish](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/258) — base `main`, head `feat/source-quiz-auto-publish`; **open, not merged**. Head SHA: `e5fec75335fc5d469d6f66aab5589dcd0b3c02af`.
+- **CI on the PR head:**
+  - [Agent brain checks #46676340980](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46676340980) — **success**.
+  - [Console Playwright smoke #46676341298](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46676341298) — **success**.
+  - [Cloud bootstrap checks #46676341208](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46676341208) — **failure**. Its unit-test step ran 797 tests and reported one failure plus one error: the supplied `test_main_destination_must_not_be_test` and `test_test_mode_uses_test_channel_and_skips_ledger` fixtures use `c0TESTTESTTEST`, which does not match the repository's hash-pinned TEST channel identity. Consequently the MAIN validation test receives no `reason`, and the test-mode case returns `skipped` instead of `sent`. The subsequent subtitle-layout artifact upload also failed because its expected PNG files were absent.
+  - CodeQL and its Actions, JavaScript/TypeScript, and Python analyses — **success**.
+  - Cloudflare Workers and Pages and DeepSource check suites remained **queued** with zero check runs at the final inspection; no conclusion was reported for either.
+- **Operational boundary:** no workflow was manually dispatched or rerun; the new scheduled publisher workflow was not run; no repository variable, secret, gate, pin, or destination was changed; no Rubika message was sent; no merge was performed. The PR's automatic CI checks were the only workflows observed running.
+- **Next:** PR #258 remains open with a failing Cloud bootstrap check. Because the supplied files were required to remain byte-for-byte unchanged, no test fixture edits or retries were made.
+
+---
+
 ## 2026-12-01 — PR #256 and #257 squash-merged; Worker deploy succeeded
 
 - **PR #256 — Mob translation glossary + proper-name validator:** [squash-merged](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/256). Merge SHA: `ecc28556e4fd1fa7881ef179e5fdf868205321a8`.
