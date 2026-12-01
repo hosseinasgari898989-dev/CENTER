@@ -2147,6 +2147,14 @@ export function isPrivateChat(ev) {
 
 ### `src/owner_panel.js` — stored owner lookup and access/role checks
 
+### `src/owner_panel.js` — `PANEL_STATE_ACTOR_SQL` used to resolve primary owner and console role in one query
+```javascript
+const PANEL_STATE_ACTOR_SQL =
+  "SELECT (SELECT chat_id FROM panel_owner WHERE id = 1) AS primary_owner, " +
+  "co.id AS console_owner_id, co.role AS console_owner_role, co.enabled AS console_owner_enabled " +
+  "FROM (SELECT 1) AS singleton LEFT JOIN console_owners co ON co.chat_id = ?";
+```
+
 ```javascript
 const getOwner = async (env) => (await env.DB.prepare("SELECT chat_id FROM panel_owner WHERE id=1").first())?.chat_id ?? null;
 const hasOwnerAccess = async (env, chatId, primaryOwner) => {
