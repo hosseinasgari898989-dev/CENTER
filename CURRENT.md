@@ -1,3 +1,19 @@
+## 2026-12-01 — PR #258 test fixture replacement; Cloud bootstrap passed
+
+- **Requested file-only replacement completed:** On `rubika-agent/feat/source-quiz-auto-publish`, replaced only `tests/test_source_quiz_publish.py` with the newly attached file exactly as supplied. The verified Git blob SHA is `0cf23b251dbe8d323ccafedc63a35b5358a92199`, matching the expected Git blob hash computed from the uploaded 5,969-byte UTF-8 file. No other file was edited in this commit.
+- **Commit:** `6840e35623069f04581e911eef8f7351838fba40` — GitHub's commit file list contains exactly `tests/test_source_quiz_publish.py`.
+- **PR #258:** [Add scheduled source quiz auto-publish](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/258) remains **open and not merged**. Current head: `6840e35623069f04581e911eef8f7351838fba40`.
+- **CI results on this head at final inspection:**
+  - [Cloud bootstrap checks #46677233339](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46677233339) — **success**. Unit tests, subtitle tools tests, libass artifact uploads, Mob X subtitle pipeline tests, audio decode tests, speech gate tests, Cloudflare Worker unit tests, and self-test all succeeded. The live Worker smoke and Rubika credential verification steps were skipped by the PR CI.
+  - [Agent brain checks #46677233197](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46677233197) — **success**.
+  - [Console Playwright smoke #46677233249](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46677233249) — **still in_progress** at final inspection; job remained on the `Install Chromium` step, with the mocked browser suite not yet started. No final conclusion available.
+  - CodeQL: `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — **success**; CodeQL check — **success**.
+  - Cloudflare Workers and Pages and DeepSource check suites — **queued**, each with zero check runs and no conclusion at final inspection.
+- **Failure detail request:** Cloud bootstrap did not fail, so there are no failing test names or error traceback lines to report for that workflow.
+- **Operational boundary:** PR #258 was not merged. No workflow was manually dispatched or rerun; no secrets or variables were changed; no Rubika message was sent; no other `rubika-agent` file or branch was changed. CI ran only from the automatic PR trigger.
+
+---
+
 ## 2026-12-01 — Source quiz auto-publish PR #258 opened; CI partially failed
 
 - **Backup:** `rubika-agent/backup/pre-source-quiz-auto-2026-12-01` was created from `main` at `258b9328643bdc34f812b355ab396f1b7d52cd38`. The backup still points to that exact pre-change SHA; `rubika-agent/main` was not changed.
