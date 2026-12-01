@@ -444,3 +444,21 @@ source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1
   - Cloud bootstrap checks [#46736942614](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46736942614) — **failure**. Unit tests ran 803 tests and reported one failure and one skip. The failing unchanged test is tests/test_source_quiz_norm.py::QuizNormTests::test_explanation_has_source_and_is_short: it expected https://example.test/x, but the returned text was ویکی Poppy Playtime · CC BY-SA. The subsequent subtitle-layout-matrix artifact upload also failed because /home/runner/work/_temp/subtitle-layout-matrix/*.png did not exist.
   - External check suites Cloudflare Workers and Pages and DeepSource remained **queued**, each with zero check runs and no conclusion at the latest inspection.
 - **Scope boundary:** PR not merged. No workflows were manually run, dispatched, or rerun. No secrets, variables, gates, pins, or destinations were changed. No Rubika message or publishing action occurred.
+
+---
+
+## 2026-12-01 — PR #259 source quiz norm test replacement; CI rechecked
+
+- **Requested attachment replacement:** On rubika-agent/feat/source-quiz-explanation-fa, replaced only tests/test_source_quiz_norm.py with the attached UTF-8 file, without edits or reformatting. The uploaded file was 1,419 bytes; expected Git blob SHA 0ca0489b71466b6d376bca093f03a3134ba4fd54 exactly matches the committed Git blob.
+- **Commit:** 339014fe3ff186ab93a142d10e1ee903872cebab. GitHub's commit file list contains exactly tests/test_source_quiz_norm.py.
+- **PR #259:** [Source quiz: Persian explanation, chapter/species glossary, age-based ledger prune](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/259) remains **open and not merged**. Head branch feat/source-quiz-explanation-fa; current head SHA 339014fe3ff186ab93a142d10e1ee903872cebab.
+- **PR changed paths after this commit:** exactly agent/source/quiz_publish.py, agent/source/quiz_templates.py, tests/test_source_quiz_norm.py, and tests/test_source_quiz_publish.py.
+- **Automatic CI on final head (no manual workflow dispatch or rerun):** all 7 Check Runs completed with **success**:
+  - Cloud bootstrap checks [#46737862359](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46737862359) — success; unit tests and subtitle tools tests passed, then remaining worker/unit steps completed successfully.
+  - Agent brain checks [#46737862414](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46737862414) — success.
+  - Console Playwright smoke [#46737862475](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46737862475) — success.
+  - CodeQL [#142966858030](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/142966858030) — success.
+  - Analyze (actions), Analyze (javascript-typescript), Analyze (python) — all success in workflow run [#46737849663](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46737849663).
+  - No failing test or error was reported on this head.
+- **External check suites still pending:** Cloudflare Workers and Pages — queued, zero check runs; DeepSource — queued, zero check runs. They have no conclusion; they are not reported as passed.
+- **Scope boundary:** PR not merged. No workflows were manually run, dispatched, or rerun. No secrets, variables, gates, pins, or destinations were changed. No Rubika message or publishing action occurred.
