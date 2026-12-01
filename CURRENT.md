@@ -424,3 +424,23 @@ source drafts phase 1 merged (f1b10021aa86db2950d4335bca13428513194f30): agent/s
 ## 2026-11-27 — Source drafts PV delivery and Mob X dispatch routing
 
 source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1853ab54ac979ab); Mob X news now goes to MAIN whenever the Mob gate is exactly open, also for Worker-cron dispatches; force_test_channel=true sends a run to TEST (576ce536cd9b049c5b68ac264991eb825b72fed3).
+
+---
+
+## 2026-12-01 — Source quiz Persian explanation PR #259 opened; CI result recorded
+
+- **Branch baseline:** rubika-agent/feat/source-quiz-explanation-fa was confirmed identical to main at 6afb1cc43407272733a89a9946a7413f455ce552 before changes.
+- **Exact attachments committed:** The three uploaded files were written without edits or reformatting. Git blob IDs match the uploaded originals:
+  - agent/source/quiz_templates.py — 6ad78d3c4376d96903f9e4ae81665c477b1ce363
+  - agent/source/quiz_publish.py — a18d810764a29854bcc7432349cd2a1b68629493
+  - tests/test_source_quiz_publish.py — 42e8dada924c9b16fba6a550bad1d4590456779a
+- **Commits on the feature branch:** c0345905d3d1850f9b1db83f3138b719a1c908bb, da665140a9345a1e9fa5767663ea3b1949aacc3d, and final head d0397afa0923fc59131cd69dbe4b7dda396ddddc.
+- **Changed paths verified against main:** exactly agent/source/quiz_publish.py, agent/source/quiz_templates.py, and tests/test_source_quiz_publish.py; no other paths changed.
+- **PR #259:** [Source quiz: Persian explanation, chapter/species glossary, age-based ledger prune](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/259), base main, head feat/source-quiz-explanation-fa, head SHA d0397afa0923fc59131cd69dbe4b7dda396ddddc; state **open, not merged**.
+- **Automatic PR CI on this head (no manual workflow dispatch/rerun):**
+  - Agent brain checks [#46736942757](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46736942757) — **success**.
+  - Console Playwright smoke [#46736942669](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46736942669) — **success**.
+  - CodeQL, Analyze (actions), Analyze (javascript-typescript), Analyze (python) — **success**.
+  - Cloud bootstrap checks [#46736942614](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46736942614) — **failure**. Unit tests ran 803 tests and reported one failure and one skip. The failing unchanged test is tests/test_source_quiz_norm.py::QuizNormTests::test_explanation_has_source_and_is_short: it expected https://example.test/x, but the returned text was ویکی Poppy Playtime · CC BY-SA. The subsequent subtitle-layout-matrix artifact upload also failed because /home/runner/work/_temp/subtitle-layout-matrix/*.png did not exist.
+  - External check suites Cloudflare Workers and Pages and DeepSource remained **queued**, each with zero check runs and no conclusion at the latest inspection.
+- **Scope boundary:** PR not merged. No workflows were manually run, dispatched, or rerun. No secrets, variables, gates, pins, or destinations were changed. No Rubika message or publishing action occurred.
