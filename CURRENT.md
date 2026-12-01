@@ -1,3 +1,25 @@
+## 2026-12-01 — Mob translation glossary and owner group GUID PRs opened
+
+### PR #256 — Mob translation glossary + proper-name validator
+- [PR #256](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/256) is open and **not merged**. Base: `main` at `0932a2ae313aee06bafc998208d678ce61a90416`; reviewed head: `a60bdfd26e6dd7e7a54fa6d10488563a718e24df`.
+- Changes are limited to `agent/brain/mob_glossary.py` (new), `agent/brain/mob_translation.py`, and `tests/test_mob_glossary.py` (new). Glossary name validation is applied to translator_factory, Groq/OpenRouter results, and Worker-AI fallback. Three requested unit tests were added.
+- Branches retained: `backup/pre-mob-glossary-validator-2026-12-01` and `feat/mob-glossary-validator-2026-12-01`.
+- CI: **all 7 checks succeeded** on the PR head: [Agent brain checks #46626064186](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626064186), [Cloud bootstrap checks #46626064152](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626064152), [Console Playwright smoke #46626064151](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626064151), CodeQL [#142568318270](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/142568318270), and all three CodeQL analysis jobs.
+
+### PR #257 — owner recognition in group probes
+- [PR #257](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/257) is open and **not merged**. Base: `main` at `0932a2ae313aee06bafc998208d678ce61a90416`; reviewed head: `9c94651a25cfad330f27585f8a64adbd7f9264f2`.
+- Changes are limited to `src/owner_panel.js` and `tests/worker.test.mjs`. An owner `u0` sender GUID is remembered only for a private event after owner-role verification. Group probe ownership checks the legacy owner ID or the saved sender GUID. The main channel hash label was corrected. No `owner_user_guid` value was added to `/debug`.
+- Worker coverage verifies both a saved owner sender (true) and a different sender (false).
+- Branches retained: `backup/pre-group-owner-user-guid-2026-12-01` and `feat/group-owner-user-guid-2026-12-01`.
+- CI: all active checks succeeded, including [Cloud bootstrap checks #46626073931](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626073931), [Console Playwright smoke #46626073952](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626073952), [Agent brain checks #46626074022](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626074022), [read-only free X API probe #46626074001](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46626074001), CodeQL [#142568367442](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/142568367442), and all three CodeQL analysis jobs. The claim/stage, media-delete, and publish jobs were **skipped**.
+
+### Scope and operational safety
+- Both PRs remain open for owner review; neither was merged.
+- No secrets, variables, gates, migrations, pins, or destinations were changed. No manual workflow dispatch, Rubika message, D1 write, or publishing action was performed.
+- CI was triggered automatically by the pull requests. The opt-in live Cloudflare health and Rubika credential-check steps were skipped on these PR events.
+
+---
+
 ## 2026-11-29 — Group probe, translation prompt, and TikTok owner-review recon
 
 ### PR A — group probe v2
