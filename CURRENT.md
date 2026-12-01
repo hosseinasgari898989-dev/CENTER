@@ -1,3 +1,13 @@
+## 2026-12-01 — Owner-review, translation, and sender-identity source audit
+
+- Read-only audit of `hosseinasgari898989-dev/rubika-agent` `main` at `c9d700c8dad6f1bc0c81fbb9af00886955950645`.
+- Full requested source files and relevant imported helpers/functions were recorded verbatim in [`docs/RUBIKA_OWNER_REVIEW_AND_TRANSLATION_SOURCE_AUDIT_2026-12-01.md](docs/RUBIKA_OWNER_REVIEW_AND_TRANSLATION_SOURCE_AUDIT_2026-12-01.md).
+- Key findings: owner confirmation is a one-time challenge guarded by conditional D1 update and returned-row count; ingest/re-discovery uses `ON CONFLICT(platform, external_id) DO NOTHING`, while a subsequent queue-processing attempt can reclassify the same approved row if the decision remains ambiguous; panel owner PV chat is stored in `panel_owner.chat_id` and migrated to `console_owners.chat_id`, while automated review PV delivery reads `RUBIKA_OWNER_CHAT_ID` from environment configuration.
+- Sender diagnostic compares normalized `sender_id` to the stored primary owner `chat_id`.
+- No Rubika-Agent source files, D1 rows, secrets, variables, gates, destinations, workflows, or messages were changed or acted on. This record lives on docs branch `docs/owner-review-audit-2026-12-01`; backup branch `backup/pre-owner-review-audit-2026-12-01`. No merge performed.
+
+---
+
 ## 2026-11-29 — Group probe, translation prompt, and TikTok owner-review recon
 
 ### PR A — group probe v2
