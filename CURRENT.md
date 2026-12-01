@@ -1,3 +1,14 @@
+## 2026-12-01 — PR #256 and #257 squash-merged; Worker deploy succeeded
+
+- **PR #256 — Mob translation glossary + proper-name validator:** [squash-merged](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/256). Merge SHA: `ecc28556e4fd1fa7881ef179e5fdf868205321a8`.
+- **PR #257 — owner recognition in group probes:** [squash-merged](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/257), after #256. Merge SHA: `c1c9de49fe220c38391601dd9104f5904eb24fcf`.
+- **Final main SHA:** `c1c9de49fe220c38391601dd9104f5904eb24fcf`, matching the #257 merge SHA.
+- **Automatic Deploy Worker:** [run #46630107661](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46630107661) — workflow `Deploy Cloudflare Worker`, event `push`, head SHA `c1c9de49fe220c38391601dd9104f5904eb24fcf`, conclusion **success**.
+- This completes the requested order: #256 first, then #257; both were squash-merged after the owner-authorized review instruction and successful PR CI.
+- Scope boundary: no secrets, variables, gates, migrations, pins, or destinations were changed. No manual workflow dispatch, Rubika message, D1 write, or publishing action was performed. The deployment was the automatic push-triggered run after #257.
+
+---
+
 ## 2026-12-01 — Mob translation glossary and owner group GUID PRs opened
 
 ### PR #256 — Mob translation glossary + proper-name validator
