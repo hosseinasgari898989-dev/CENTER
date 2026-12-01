@@ -1,3 +1,14 @@
+## 2026-12-01 — PR #258 squash-merged; Deploy Worker not triggered
+
+- Read `CENTER/CURRENT.md` before acting. Owner explicitly approved merging while the two optional external checks remained queued, with the pre-merge requirement that all GitHub Actions checks and CodeQL were green and the PR head had not moved.
+- **Pre-merge verification:** PR #258 head was exactly `6840e35623069f04581e911eef8f7351838fba40`. Cloud bootstrap checks #46677233339, Agent brain checks #46677233197, Console Playwright smoke #46677233249, CodeQL, Analyze (actions), Analyze (javascript-typescript), and Analyze (python) were all completed with **success**. Cloudflare Workers and Pages (`queued`, zero check runs) and DeepSource (`queued`, zero check runs) remained pending and were accepted under the owner's explicit approval.
+- **Merge:** PR #258 was successfully **squash-merged**. Merge SHA: `f6d676a6e6ad43b504ce316e1e6b14cf381f0314`. Post-merge verification confirmed PR closed/merged and `main` points to the same SHA.
+- **Deploy Worker:** **Did not run / no matching run observed** for merge SHA `f6d676a6e6ad43b504ce316e1e6b14cf381f0314`. The current `.github/workflows/deploy-worker.yml` push trigger is limited to changes under `src/**`, `wrangler.jsonc`, or that deploy workflow file. PR #258 changed only `agent/source/quiz_publish.py`, `tests/test_source_quiz_publish.py`, and `.github/workflows/source-quiz-publish.yml`, so none of its changed paths trigger Deploy Worker. No workflow was manually run or dispatched.
+- **Other automatic push runs observed on the merge SHA:** Cloud bootstrap checks #46681745736 — `in_progress`; Console Playwright smoke #46681745788 — `in_progress`; CodeQL dynamic run #46681745123 — `in_progress`; Pages build/deployment #46681744631 — `success`. These were automatically triggered by the merge; no manual rerun occurred.
+- **Scope boundary:** no secrets, variables, gates, pins, or destinations were changed; no Rubika message was sent; no workflow was manually dispatched or run.
+
+---
+
 ## 2026-12-01 — PR #258 held; two external checks still queued
 
 - Read `CENTER/CURRENT.md` before acting. Rechecked PR #258 on `rubika-agent`; its head is still `6840e35623069f04581e911eef8f7351838fba40`, state **open**, `merged=false`, and GitHub reports `mergeable_state=clean`.
