@@ -1,3 +1,15 @@
+## 2026-12-01 — PR #258 held; two external checks still queued
+
+- Read `CENTER/CURRENT.md` before acting. Rechecked PR #258 on `rubika-agent`; its head is still `6840e35623069f04581e911eef8f7351838fba40`, state **open**, `merged=false`, and GitHub reports `mergeable_state=clean`.
+- **Completed successfully:** Cloud bootstrap checks #46677233339; Agent brain checks #46677233197; Console Playwright smoke #46677233249; CodeQL; Analyze (actions); Analyze (javascript-typescript); Analyze (python).
+- **Still pending at latest inspection:** Cloudflare Workers and Pages check suite `126243082298` — `queued`, zero check runs; DeepSource check suite `126243083413` — `queued`, zero check runs. Neither suite has a conclusion.
+- **Decision:** Did not merge PR #258 because two PR check suites remain pending, matching the owner's explicit no-merge condition for any pending check. No merge SHA exists.
+- **Deploy Worker:** No post-merge Deploy Worker run was expected or observed because PR #258 was not merged. No workflow was run, dispatched, or rerun.
+- **Scope:** Read-only CI/PR inspection plus this CENTER note. No secrets, variables, gates, pins, destinations, or Rubika messages were touched.
+- Branch protection status could not be read with the connected GitHub integration (HTTP 403); no required-check configuration was changed or inferred. The two pending suites are listed explicitly rather than assumed optional.
+
+---
+
 ## 2026-12-01 — PR #258 final CI recheck
 
 - Rechecked the existing automatic CI for `rubika-agent` PR #258 at head `6840e35623069f04581e911eef8f7351838fba40`; no workflow was manually dispatched or rerun.
