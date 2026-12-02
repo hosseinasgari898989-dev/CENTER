@@ -1,3 +1,13 @@
+## 2026-12-02 — PR #263 squash-merged; Deploy Worker not started
+
+- **PR #263:** [Source posts: in-game theories, character stories and chapter plots from the wiki](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/263) was squash-merged after verifying the owner-approved head `d93f438e7e819fa63eca1984cf7cbe1d2d019d74`. GitHub reports the PR closed and merged.
+- **Merge / main SHA:** `8e1df3dea78b3f1797eee3a93a63678287ee5105`. Post-merge verification confirmed `rubika-agent/main` points to the same SHA.
+- **CI accepted at merge:** `brain-tests`, `checks`, `console-browser-smoke`, CodeQL, Analyze (actions), Analyze (python), and Analyze (javascript-typescript) were successful. Cloudflare Workers and Pages and DeepSource were still pending and were explicitly accepted by the owner; no waiting was performed.
+- **Deploy Worker:** **Not started; no Deploy Worker run was returned** for merge SHA `8e1df3dea78b3f1797eee3a93a63678287ee5105`. The post-merge push-run query returned only Console Playwright smoke [#46852322177](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46852322177) and Cloud bootstrap checks [#46852322404](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46852322404), both automatic push-triggered runs (in progress at inspection). The current `.github/workflows/deploy-worker.yml` push path filters are limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; PR #263 changed only `agent/source/theory_text.py`, `agent/source/wiki_text.py`, and `tests/test_source_theory_publish.py`, so Deploy Worker was not expected to trigger.
+- **Scope:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed.
+
+---
+
 ## 2026-12-02 — Source lore posts task blocked at exact-file transfer
 
 - **Requested branch:** `rubika-agent/feat/source-lore-posts` was created from `main` at `48dd98e44605cd4b2e274f7c28e17a6ab34ce9c5`.
