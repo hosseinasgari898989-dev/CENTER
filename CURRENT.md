@@ -1,6 +1,6 @@
-## 2026-12-02 — Art Intake A1-A3 PR #264 opened; CI partially complete
+## 2026-12-02 — Art Intake A1-A3 PR #264 opened; all seven primary CI checks passed
 
-- **PR:** [#264 — Art intake A1-A3: member PV submissions, owner quota and review](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/264). Open, not merged.
+- **PR:** [#264 — Art intake A1-A3: member PV submissions, owner quota and review](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/264). Confirmed open, mergeable, and not merged.
 - **Source branch:** `feat/art-intake-a1-a3-2026-12-02`.
 - **Head SHA:** `d75e15fe59b0e1370f3d94fd97f939ed7a71ee0b`.
 - **Base:** `main` at `99261bf917def5d736c9403297c0a217088b6d62` when PR #264 was opened.
@@ -12,18 +12,20 @@
   - `wrangler.jsonc`
 - **Wrangler validation:** read-only line comparison confirms the only difference from `main` is `main: src/index.js` → `main: src/worker_entry.js`.
 - **Earlier extra file:** `wrangler.jsonc.txt` was deleted by the owner from this same branch in commit `d75e15fe59b0e1370f3d94fd97f939ed7a71ee0b`; it is not part of the final PR diff.
-- **CI on the PR head:** at final inspection, 6 of 7 primary checks were successful:
+- **Primary CI on exact PR head:** all 7 checks completed successfully:
   - `brain-tests` — success.
+  - `checks` — success.
   - `console-browser-smoke` — success.
   - `CodeQL` — success.
   - `Analyze (actions)` — success.
   - `Analyze (python)` — success.
   - `Analyze (javascript-typescript)` — success.
-  - `checks` — still `in_progress` (unit tests step running); no final conclusion yet.
-- **External check suites:** Cloudflare Workers and Pages — `queued`; DeepSource — `queued`.
-- **Workflow scope:** PR creation automatically started the normal `pull_request` checks (Cloud bootstrap checks run #46911243617, Console Playwright smoke #46911243818, Agent brain checks #46911243719, and CodeQL/Analyze run #46911227961). No workflow was manually dispatched or rerun.
+- **External check suites:** Cloudflare Workers and Pages — `queued`; DeepSource — `queued` at final inspection.
+- **Workflow scope:** PR creation automatically started the normal `pull_request` checks (Cloud bootstrap checks run #46911243617 — success; Console Playwright smoke #46911243818 — success; Agent brain checks #46911243719 — success; CodeQL/Analyze run #46911227961 — success). No workflow was manually dispatched or rerun.
 - **Merge:** not merged, per owner instruction. No files in `rubika-agent` were changed by this task; no branch created; no secrets, variables, gates, quiz/theory gates, or D1 data changed.
-- **Next step:** recheck the existing PR #264 head `d75e15fe59b0e1370f3d94fd97f939ed7a71ee0b` until `checks` concludes; do not open a duplicate PR or rerun workflows unless explicitly authorized.
+- **Next step:** PR #264 is ready for owner review. Do not open a duplicate PR, merge it, or rerun workflows unless explicitly authorized.
+
+---
 
 ---
 
