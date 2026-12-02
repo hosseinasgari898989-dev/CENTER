@@ -1,3 +1,12 @@
+## 2026-12-02 — Source lore posts task blocked at exact-file transfer
+
+- **Requested branch:** `rubika-agent/feat/source-lore-posts` was created from `main` at `48dd98e44605cd4b2e274f7c28e17a6ab34ce9c5`.
+- **File integrity checkpoint:** the prepared `agent/source/wiki_text.py` Git blob matched its locally computed source blob SHA `915f6628e550963319f6b63245ec54817c230bae`. Transfer verification for `agent/source/theory_text.py` did not match its expected blob SHA, so it was rejected. `tests/test_source_theory_publish.py` was not committed or added to a tree.
+- **Outcome:** no commit and no PR were created; the feature branch remains at its original `main` base. Existing source paths and `main` were not modified. The remaining two source files need byte-exact attachment transfer before proceeding.
+- **Scope:** no workflow was manually dispatched or run; no secrets, variables, or gates were changed.
+
+---
+
 ## 2026-12-02 — PR #261 squash-merged; Deploy Worker not started
 
 - **PR #261:** [Source theories: stricter grounded prompt, shorter posts](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/261) was squash-merged after verifying the owner-approved head `5a135979664d6c4d003563d6fca8e25345c5103f`. GitHub reports the PR closed and merged.
