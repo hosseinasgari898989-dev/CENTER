@@ -1,3 +1,12 @@
+## 2026-12-02 — PR #260 squash-merged; Deploy Worker not started
+
+- **PR #260:** [Source theories: wiki-grounded Persian theory/trivia auto-publisher (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/260) was squash-merged after verifying the owner-approved head `1b1428598064f132d186718e37281915a3aa99ec` and the successful GitHub checks. Cloudflare Workers and Pages and DeepSource were still queued and explicitly accepted as pending by the owner.
+- **Merge / main SHA:** `e762c26f3e22a602c23030dbb3d2b05e1f4f5118`. Post-merge verification confirmed PR #260 closed/merged and `rubika-agent/main` points to the same SHA.
+- **Deploy Worker:** **Not started; no run exists** for merge SHA `e762c26f3e22a602c23030dbb3d2b05e1f4f5118`. The merged files were exactly `.github/workflows/source-theory-publish.yml`, `agent/source/theory_publish.py`, `agent/source/theory_text.py`, `agent/source/wiki_text.py`, and `tests/test_source_theory_publish.py`. The current `.github/workflows/deploy-worker.yml` push path filters are limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none of the merged paths match. A read-only Actions runs query for this merge SHA and `event=push` returned no runs.
+- **Scope:** no workflow was manually dispatched or run; no secrets, variables, gates, pins, or channel destinations changed; no Rubika message or publishing action occurred.
+
+---
+
 ## 2026-12-02 — Source theory auto-publish PR #260 opened; CI recorded
 
 - **Branch:** `rubika-agent/feat/source-theory-auto-publish`, created from `main` at `4181677dfd5cf537147b2622b7b1fa0530021e8d`.
