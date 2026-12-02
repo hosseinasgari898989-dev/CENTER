@@ -1,3 +1,19 @@
+## 2026-12-02 — Source theory prompt grounding PR #261 opened; CI recorded
+
+- **Branch:** `rubika-agent/fix/source-theory-prompt-grounding`, created from `main` at `e762c26f3e22a602c23030dbb3d2b05e1f4f5118` (the main head immediately before branch creation).
+- **Commit / head:** `5a135979664d6c4d003563d6fca8e25345c5103f`. Commit changed exactly `agent/source/theory_text.py` and `tests/test_source_theory_publish.py`. Each Git blob SHA was verified against the raw uploaded file bytes: theory_text.py `da07061c1b88aba8f08ed2553cff11c5757fe8c9`; test_source_theory_publish.py `e7cbd4f632c143ced0c0cac41840361d9a1a0a9a`.
+- **PR #261:** [Source theories: stricter grounded prompt, shorter posts](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/261) — base `main`; **open, not merged** at final check. Head remained `5a135979664d6c4d003563d6fca8e25345c5103f`.
+- **Automatic PR CI on this head (no manual workflow dispatch or rerun):**
+  - `brain-tests` [#46813100233](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46813100233) — **success**.
+  - `checks` [#46813100266](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46813100266) — **success**.
+  - `console-browser-smoke` [#46813100246](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46813100246) — **success**.
+  - CodeQL [#143228204470](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/143228204470) — **success**.
+  - Analyze (actions), Analyze (python), Analyze (javascript-typescript) in [#46813097143](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46813097143) — **success** (all three jobs).
+  - Cloudflare Workers and Pages — **pending** (`queued`, zero check runs); DeepSource — **pending** (`queued`, zero check runs).
+- **Scope:** PR not merged. No workflows were manually dispatched or rerun. No secrets, variables, gates, pins, or channel destinations changed; no Rubika message or publishing action occurred.
+
+---
+
 ## 2026-12-02 — PR #260 squash-merged; Deploy Worker not started
 
 - **PR #260:** [Source theories: wiki-grounded Persian theory/trivia auto-publisher (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/260) was squash-merged after verifying the owner-approved head `1b1428598064f132d186718e37281915a3aa99ec` and the successful GitHub checks. Cloudflare Workers and Pages and DeepSource were still queued and explicitly accepted as pending by the owner.
