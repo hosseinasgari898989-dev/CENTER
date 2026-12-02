@@ -1,3 +1,16 @@
+## 2026-12-02 — Art publisher User-Agent PR #268 squash-merged
+
+- **PR:** [#268 — Art publisher: User-Agent header (Cloudflare 403 fix)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/268) was rechecked on the owner-accepted exact head and squash-merged. GitHub confirms the PR is closed and merged.
+- **Exact pre-merge head:** `655004327bb7704b9451a9c1888b97a6700db6bc`; base `main` was `034ebac413fd3b8c70da9224d8dafd3a94527746`; PR was mergeable.
+- **Changed scope:** exactly one file, `agent/source/art_publish.py`, with exactly 3 additions and 3 deletions (the three requested line replacements). No other `rubika-agent` file changed.
+- **All six required core checks on that exact head completed successfully:** Cloud bootstrap checks [run #46962270094](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962270094); Console Playwright smoke [run #46962270197](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962270197); CodeQL [check #143753627532](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/143753627532); Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #46962259288](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962259288). No required check remained queued or in progress at merge time.
+- **Agent brain checks:** not triggered because `agent/source/art_publish.py` is excluded by the `pull_request.paths` filter in `.github/workflows/brain-ci.yml`; owner explicitly accepted this path-filter exclusion. `brain-ci.yml` was not changed and no workflow was manually dispatched or rerun.
+- **External suites:** Cloudflare Workers and Pages — `queued`; DeepSource — `queued`; accepted as non-blocking per owner instruction.
+- **Squash merge commit / resulting main SHA:** `6b4713b827ac26a57adec3d338e63b6ac827aeb9`. Post-merge read-only verification confirmed PR #268 closed/merged and `rubika-agent/main` points to this exact SHA.
+- **Scope boundary:** no file, secret, variable, or gate was changed in `rubika-agent`; no manual workflow dispatch/rerun occurred. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-02 — Art publisher User-Agent PR #268 opened; checks green except brain-ci path filter (not merged)
 
 - **PR:** [#268 — Art publisher: User-Agent header (Cloudflare 403 fix)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/268) remains open and unmerged.
