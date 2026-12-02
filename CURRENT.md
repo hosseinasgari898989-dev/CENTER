@@ -1,3 +1,13 @@
+## 2026-12-02 — Art A4 publisher PR #267 squash-merged
+
+- **PR:** [#267 — Art A4 publisher: re-upload approved art to MAIN (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/267) was rechecked immediately before merge and squash-merged. GitHub confirms the PR is closed and merged.
+- **Pre-merge verification on exact head:** `510e965daec54164f601785a3c59ac4b001560dd`; exactly three added files: `agent/source/art_publish.py`, `tests/test_art_publish.py`, and `.github/workflows/art-publish.yml`. PR was `mergeable=true`, `mergeable_state=clean`.
+- **All seven primary checks on that exact head completed successfully:** Cloud bootstrap checks, Console Playwright smoke, Agent brain checks, CodeQL, Analyze (actions), Analyze (python), and Analyze (javascript-typescript). Cloudflare Workers and Pages and DeepSource were still `queued`, accepted by the owner; they were not treated as blockers. No failing or in-progress primary check remained at merge time.
+- **Squash merge commit / resulting main SHA:** `9efa7eb293d5e6a0c118c613a1e938a8f83b21d6`. Post-merge read-only verification confirmed `rubika-agent/main` points to this exact SHA.
+- **Scope:** only the approved PR was squash-merged. No repository file, secret, variable, or gate was changed by this merge action. No workflow was manually dispatched or rerun; the new Art publish workflow was not manually run. Cloudflare and DeepSource PR suites were left pending as permitted by the owner.
+
+---
+
 ## 2026-12-02 — Art A4 publisher PR #267 opened; all seven primary CI checks passed
 
 - **PR:** [#267 — Art A4 publisher: re-upload approved art to MAIN (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/267). Open, mergeable, and **not merged** at final inspection.
