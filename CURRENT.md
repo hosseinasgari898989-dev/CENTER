@@ -1,3 +1,16 @@
+## 2026-12-02 — Art Intake A1-A3 PR #264 squash-merged and deployed successfully
+
+- **PR:** [#264 — Art intake A1-A3: member PV submissions, owner quota and review](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/264), closed as merged at `2026-12-02T15:14:17Z`.
+- **Pre-merge revalidation:** head SHA still exactly `d75e15fe59b0e1370f3d94fd97f939ed7a71ee0b`; exactly five changed paths; GitHub reported `mergeable=true` and `mergeable_state=clean`.
+- **Exact changed paths:** `src/art_intake.js`, `src/art_logic.js`, `src/worker_entry.js`, `tests/test_art_intake_logic.py`, `wrangler.jsonc`. Read-only comparison reconfirmed only `wrangler.jsonc`'s `main` setting changed to `src/worker_entry.js`.
+- **All 7 primary checks green at revalidation:** `brain-tests`, `checks`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (python)`, `Analyze (javascript-typescript)`. Cloudflare Workers and Pages and DeepSource were queued and permitted by the owner.
+- **Squash merge commit / resulting main SHA:** `3f36265acae209ec126bbe8b3c497c383d3ed2c2`. Post-merge verification confirmed `rubika-agent/main` points to this exact SHA.
+- **Automatic Deploy Worker run:** [#46912121738 — Deploy Cloudflare Worker](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46912121738), event `push`, head SHA `3f36265acae209ec126bbe8b3c497c383d3ed2c2`, final status `completed`, conclusion **success**. The `Deploy Worker` step and entire deployment job both succeeded.
+- **Other automatic push runs:** Console Playwright smoke #46912121904 and Cloud bootstrap checks #46912121814 were also started by GitHub on push; this task did not manually dispatch or rerun any workflow.
+- **Scope:** no file, secret, variable, gate, quiz/theory gate, or D1 setting was changed as part of this merge operation.
+
+---
+
 ## 2026-12-02 — Art Intake A1-A3 PR #264 opened; all seven primary CI checks passed
 
 - **PR:** [#264 — Art intake A1-A3: member PV submissions, owner quota and review](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/264). Confirmed open, mergeable, and not merged.
