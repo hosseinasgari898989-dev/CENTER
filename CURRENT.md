@@ -1,3 +1,17 @@
+## 2026-12-02 — Art group reply-grant PR #269 opened; required GitHub CI green
+
+- **PR:** [#269 — Art: owner reply-grant in the group (pending grant by u0 id)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/269). Open and unmerged, per owner instruction.
+- **Branch / head:** `feat/art-group-grant`, head SHA `ba922e9a79f7dd6284a73924d3d28fcad8e12a1d`; created from `main` SHA `9aa0dce856db7fd21bffb9ac88ef5b7e4f714415`.
+- **Exact content verification after re-reading branch:** `src/art_group.js` matches the created blob exactly, is UTF-8/LF, and has a final newline; size **5,863 bytes** (89 lines). `src/art_intake.js` was reconstructed from the base file by applying the five requested FIND/REPLACE edits in order; each FIND occurred exactly once and the resulting text matches the branch file byte-for-byte; size **21,236 bytes** (base size **20,856 bytes**). In `src/art_intake.js`, `handleArtGroup` occurs exactly twice, `export async function grant` once, and `String(member.chat_id).startsWith("u:")` once.
+- **Changed paths versus the branch base:** exactly `src/art_group.js` (added, 89 additions, 0 deletions) and `src/art_intake.js` (modified, 9 additions, 4 deletions). Total PR diff: **98 additions, 4 deletions**. No other paths or lines changed.
+- **Automatic PR CI on exact head `ba922e9a79f7dd6284a73924d3d28fcad8e12a1d`:** Cloud bootstrap checks [run #46969867858](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46969867858) — **success**; Console Playwright smoke [run #46969867532](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46969867532) — **success**; CodeQL [check #143781603429](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/143781603429) — **success**; Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #46969856975](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46969856975) — all **success**. No core check failed or remained in progress.
+- **Agent brain checks:** not triggered; the base `.github/workflows/brain-ci.yml` `pull_request.paths` includes `src/index.js`, `agent/brain/**`, `migrations/**`, `tests/**`, and `.github/workflows/**`, but neither changed `src/art_*.js` path matches. This is path-filter exclusion, not a test failure. No workflow was manually dispatched or rerun; `brain-ci.yml` was not changed.
+- **External CI suites:** Cloudflare Workers and Pages — `queued` with zero check runs; DeepSource — `queued` with zero check runs at final inspection.
+- **Base movement after PR creation:** current `main` advanced to `84a4afc577cabfeff36acb7278e23bfda8f0f79b`; compared with this new main, the branch is **1 ahead / 2 behind**. The PR's last raw GitHub snapshot reported `mergeable_state=unknown` / `mergeable=null` after main moved. No sync/rebase was performed because the owner requested exactly the specified changes and nothing else.
+- **Scope boundary:** PR not merged. No workflows manually run, no secrets/variables/gates changed, and no files in `rubika-agent` beyond the two requested paths were changed. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-02 — Art publisher User-Agent PR #268 squash-merged
 
 - **PR:** [#268 — Art publisher: User-Agent header (Cloudflare 403 fix)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/268) was rechecked on the owner-accepted exact head and squash-merged. GitHub confirms the PR is closed and merged.
