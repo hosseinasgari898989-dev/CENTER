@@ -1,3 +1,13 @@
+## 2026-12-02 — Art A4 worker PR #266 squash-merged; Deploy Worker succeeded
+
+- **PR:** [#266 — Art A4 worker: publish API, PV cleanup, anti-spam, approve without credit](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/266) was rechecked immediately before merge. Exact head SHA `84be19fa4d8450bbbe3a76a9f00afe02303d5edb`; exactly three changed paths (`src/art_api.js`, `src/worker_entry.js`, `src/art_intake.js`); GitHub reported `mergeable=true`, `mergeable_state=clean`.
+- **Checks accepted before merge on that exact head:** `checks`, `console-browser-smoke`, CodeQL, Analyze (actions), Analyze (python), and Analyze (javascript-typescript) were all `completed/success`. Cloudflare Workers and Pages and DeepSource were still `queued`, which the owner explicitly allowed. `brain-tests` was not triggered because the PR paths do not match the base `.github/workflows/brain-ci.yml` path filters; the owner accepted this path-filter behavior.
+- **Squash merge commit / resulting main SHA:** `a59481dcc3ede4c7e7a4256fd896ff5c76347ff1`. GitHub confirmed PR #266 is closed and merged; post-merge read-only verification confirmed `rubika-agent/main` points to the exact same SHA.
+- **Automatic Deploy Worker:** [run #46959261074 — Deploy Cloudflare Worker](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46959261074), event `push`, head SHA `a59481dcc3ede4c7e7a4256fd896ff5c76347ff1`, final status `completed`, conclusion **success**. The deployment job completed successfully.
+- **Scope:** squash merge only. No file, secret, variable, gate, or workflow configuration was changed during this merge task. No workflow was manually dispatched or rerun; only the automatic push-triggered Deploy Worker and other GitHub automatic push workflows were observed. Cloudflare/DeepSource PR checks were not made merge prerequisites by owner instruction.
+
+---
+
 ## 2026-12-02 — Art A4 worker PR #266 opened; six primary checks green
 
 - **PR:** [#266 — Art A4 worker: publish API, PV cleanup, anti-spam, approve without credit](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/266). Open, mergeable, and **not merged** at final inspection.
