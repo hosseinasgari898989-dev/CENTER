@@ -1,3 +1,16 @@
+## 2026-12-02 — Art publisher User-Agent PR #268 opened; checks green except brain-ci path filter (not merged)
+
+- **PR:** [#268 — Art publisher: User-Agent header (Cloudflare 403 fix)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/268) remains open and unmerged.
+- **Branch / head:** `fix/art-publish-user-agent`, head SHA `655004327bb7704b9451a9c1888b97a6700db6bc`; created from `main` SHA `034ebac413fd3b8c70da9224d8dafd3a94527746`.
+- **Scope verification:** exactly one changed path versus the PR base, `agent/source/art_publish.py`; exactly 3 additions and 3 deletions (the three requested line replacements only). Re-read from branch: exact expected content; `rubika-agent-brain/1.0` occurs exactly 3 times.
+- **Core CI on exact head (automatic PR event only):** Cloud bootstrap checks [run #46962270094](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962270094) — **success**; Console Playwright smoke [run #46962270197](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962270197) — **success**; CodeQL [check #143753627532](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/143753627532) — **success**; Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #46962259288](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46962259288) — all **success**.
+- **Agent brain checks:** not triggered; no check run exists for this PR. Verified base `.github/workflows/brain-ci.yml` `pull_request.paths` does not include `agent/source/**` or `agent/source/art_publish.py` (it includes `src/index.js`, `agent/brain/**`, `migrations/**`, `tests/**`, and `.github/workflows/**`). This is path-filter exclusion, not a test failure. No manual dispatch was used or authorized.
+- **External suites:** Cloudflare Workers and Pages — `queued`; DeepSource — `queued`; accepted as non-blocking per owner instruction.
+- **Merge decision:** **not merged** because the required Agent brain checks are absent; therefore not all seven core checks are green. No merge commit SHA exists.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, gates, other `rubika-agent` files, D1 data, or Rubika messages/actions were changed. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-02 — Art A4 publisher PR #267 squash-merged
 
 - **PR:** [#267 — Art A4 publisher: re-upload approved art to MAIN (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/267) was rechecked immediately before merge and squash-merged. GitHub confirms the PR is closed and merged.
