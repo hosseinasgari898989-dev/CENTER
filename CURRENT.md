@@ -1,3 +1,29 @@
+## 2026-12-02 — Art A4 publisher PR #267 opened; all seven primary CI checks passed
+
+- **PR:** [#267 — Art A4 publisher: re-upload approved art to MAIN (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/267). Open, mergeable, and **not merged** at final inspection.
+- **Branch:** `feat/art-a4-publisher`, created from `main` SHA `a59481dcc3ede4c7e7a4256fd896ff5c76347ff1`.
+- **Commit / head SHA:** `510e965daec54164f601785a3c59ac4b001560dd`; one commit ahead, zero behind the base.
+- **Exactly three new files, verified by re-reading from the branch and comparing Git blob SHAs:**
+  - `agent/source/art_publish.py` — added, **6,159 bytes** (145 additions).
+  - `tests/test_art_publish.py` — added, **1,280 bytes** (32 additions).
+  - `.github/workflows/art-publish.yml` — added, **1,879 bytes** (55 additions).
+  - Total: **232 insertions, 0 deletions**; no existing file changed.
+- **Byte/text verification:** all three fetched branch files match the recorded blob SHAs exactly; all use LF and have a final newline. The Persian and fancy-Unicode caption literals (title, ornament, art-credit line, channel line, emblem, reaction line, wallpaper title) were checked exactly against the supplied strings and are intact. The three target paths were confirmed absent on base `main` before creation.
+- **Automatic PR CI on exact head `510e965daec54164f601785a3c59ac4b001560dd` (no workflow manually dispatched or rerun):**
+  - `checks` / Cloud bootstrap checks [#46959919810](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46959919810) — **success**.
+  - `console-browser-smoke` / Console Playwright smoke [#46959919965](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46959919965) — **success**.
+  - `brain-tests` / Agent brain checks [#46959919880](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46959919880) — **success**.
+  - CodeQL — **success** (final Check Run conclusion; an earlier transient `neutral` state later updated to `success`).
+  - Analyze (actions) — **success**.
+  - Analyze (python) — **success**.
+  - Analyze (javascript-typescript) — **success**.
+  - Cloudflare Workers and Pages — **queued**, no conclusion/check run at final inspection.
+  - DeepSource — **queued**, no conclusion/check run at final inspection.
+- **Workflow scope:** PR-triggered GitHub Actions checks ran automatically. No workflow was manually dispatched or rerun. The newly added Art publish workflow itself was not manually run. No secrets, variables, gates, or other repository files were changed.
+- **Merge:** not merged, per owner instruction. PR remained open and mergeable at final verification.
+
+---
+
 ## 2026-12-02 — Art A4 worker PR #266 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#266 — Art A4 worker: publish API, PV cleanup, anti-spam, approve without credit](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/266) was rechecked immediately before merge. Exact head SHA `84be19fa4d8450bbbe3a76a9f00afe02303d5edb`; exactly three changed paths (`src/art_api.js`, `src/worker_entry.js`, `src/art_intake.js`); GitHub reported `mergeable=true`, `mergeable_state=clean`.
