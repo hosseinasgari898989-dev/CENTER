@@ -1,3 +1,14 @@
+## 2026-12-02 — PR #265 squash-merged; Deploy Worker succeeded
+
+- **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265) was rechecked immediately before merge and then squash-merged. GitHub confirms the PR is closed and merged.
+- **Pre-merge verification:** exact head SHA `31d71f4b142ab96970da4cf59a002d036cf85aa4`; exactly one changed path, `src/art_intake.js`; `mergeable=true` and `mergeable_state=clean`.
+- **Checks on the exact PR head:** `checks`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (python)`, and `Analyze (javascript-typescript)` all completed with `success`. `brain-tests` was not created because `src/art_intake.js` is outside the path filters in `.github/workflows/brain-ci.yml`. The owner explicitly accepted this path-filter behavior (not a failed check), noting that brain-tests passed on PR #264. No workflow file was changed.
+- **Squash merge commit / resulting main SHA:** `967eb8d771f4d19acd0f679962b789793662f5af`. Post-merge read-only verification confirmed `rubika-agent/main` points to this exact SHA.
+- **Automatic Deploy Worker:** [run #46915855510 — Deploy Cloudflare Worker](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46915855510), event `push`, head SHA `967eb8d771f4d19acd0f679962b789793662f5af`, final status `completed`, conclusion **success**. The `Deploy Worker` step and entire deployment job both completed successfully.
+- **Workflow scope:** only GitHub's automatic push-triggered runs were observed; no workflow was manually dispatched or rerun. No source file, workflow, secret, variable, gate, or D1 data was changed. Only this status entry was added to CENTER. No Rubika message or publishing action occurred.
+
+---
+
 ## 2026-12-02 — PR #265 rechecked; merge blocked because brain-tests is path-filtered out
 
 - **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265), still open and unmerged.
