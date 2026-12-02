@@ -1,3 +1,13 @@
+## 2026-12-02 — PR #261 squash-merged; Deploy Worker not started
+
+- **PR #261:** [Source theories: stricter grounded prompt, shorter posts](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/261) was squash-merged after verifying the owner-approved head `5a135979664d6c4d003563d6fca8e25345c5103f`. GitHub reports the PR closed and merged.
+- **Merge / main SHA:** `2dd5884e899a0b719b60373d548a5f98d5a36f8f`. Read-only post-merge verification confirmed `rubika-agent/main` points to the same SHA.
+- **CI accepted at merge:** `brain-tests`, `checks`, `console-browser-smoke`, CodeQL, and Analyze (actions/python/javascript-typescript) were successful. Cloudflare Workers and Pages and DeepSource were still pending and were explicitly accepted by the owner; no waiting was performed.
+- **Deploy Worker:** **Not started; no Deploy Worker run exists** for merge SHA `2dd5884e899a0b719b60373d548a5f98d5a36f8f` in the post-merge Actions push-run query. The only push run returned was Console Playwright smoke [#46813585027](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46813585027) (queued at inspection). The current `.github/workflows/deploy-worker.yml` push path filters are limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; PR #261 changed only `agent/source/theory_text.py` and `tests/test_source_theory_publish.py`, so Deploy Worker was not expected to trigger.
+- **Scope:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed.
+
+---
+
 ## 2026-12-02 — Source theory prompt grounding PR #261 opened; CI recorded
 
 - **Branch:** `rubika-agent/fix/source-theory-prompt-grounding`, created from `main` at `e762c26f3e22a602c23030dbb3d2b05e1f4f5118` (the main head immediately before branch creation).
