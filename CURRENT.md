@@ -1,3 +1,19 @@
+## 2026-12-02 — Source theory auto-publish PR #260 opened; CI recorded
+
+- **Branch:** `rubika-agent/feat/source-theory-auto-publish`, created from `main` at `4181677dfd5cf537147b2622b7b1fa0530021e8d`.
+- **Commit / head:** `1b1428598064f132d186718e37281915a3aa99ec` — one commit containing exactly the five requested paths. All five committed Git blob SHAs were re-fetched from the feature branch and matched the uploaded originals; the five-path diff was verified with no additional changed paths.
+- **PR #260:** [Source theories: wiki-grounded Persian theory/trivia auto-publisher (gate closed)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/260) — base `main`; **open, not merged** at final check.
+- **Automatic PR checks on head `1b1428598064f132d186718e37281915a3aa99ec` (no manual dispatch or rerun):**
+  - `brain-tests` [#46809477936](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46809477936) — **success**.
+  - `checks` [#46809478063](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46809478063) — **success**.
+  - `console-browser-smoke` [#46809477911](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46809477911) — **success**.
+  - CodeQL [#143216002272](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/143216002272) — **success**.
+  - Analyze (actions), Analyze (python), Analyze (javascript-typescript) in [#46809474355](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46809474355) — **success** (all three jobs).
+  - Cloudflare Workers and Pages — **pending** (`queued`, zero check runs); DeepSource — **pending** (`queued`, zero check runs).
+- **Scope:** no merge; no workflow manually dispatched or rerun; no secrets, variables, gates, pins, or channel destinations changed; no Rubika message or publishing action performed.
+ 
+---
+
 ## 2026-12-01 — PR #259 squash-merged; Deploy Worker not triggered
 
 - **Pre-merge state:** Read this file first. PR #259 was open, clean/mergeable, and its head exactly matched the owner-specified `339014fe3ff186ab93a142d10e1ee903872cebab`. The owner approved merging with Cloudflare Workers and Pages and DeepSource still queued; all requested GitHub Actions/CodeQL/Analyze checks were success.
