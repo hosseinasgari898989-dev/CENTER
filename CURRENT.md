@@ -27,8 +27,6 @@
 
 ---
 
----
-
 ## 2026-12-02 — Art Intake branch rechecked; PR blocked by extra root file
 
 - **Source repo / branch:** `hosseinasgari898989-dev/rubika-agent`, `feat/art-intake-a1-a3-2026-12-02`.
