@@ -1,3 +1,23 @@
+## 2026-12-02 — PR #265 rechecked; merge blocked because brain-tests is path-filtered out
+
+- **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265), still open and unmerged.
+- **Head SHA:** `31d71f4b142ab96970da4cf59a002d036cf85aa4` — exact expected SHA.
+- **Changed files:** exactly one, `src/art_intake.js`.
+- **Mergeability:** GitHub reports `mergeable=true`, `mergeable_state=clean`, no conflicts.
+- **Check results on that head:**
+  - `checks` — success.
+  - `console-browser-smoke` — success.
+  - `CodeQL` — success.
+  - `Analyze (actions)` — success.
+  - `Analyze (python)` — success.
+  - `Analyze (javascript-typescript)` — success.
+  - **`brain-tests` — missing; no matching check run or workflow run exists for this head.**
+- **Verified reason for missing brain-tests:** current `.github/workflows/brain-ci.yml` has `pull_request.paths` limited to `src/index.js`, `agent/brain/**`, `migrations/**`, `tests/**`, and `.github/workflows/**`. The PR changes only `src/art_intake.js`, which is not included by those filters. Therefore GitHub path-filtered the Brain workflow and did not create a `brain-tests` result for this PR.
+- **Decision:** do **not** merge PR #265 because the owner explicitly required a green `brain-tests` check and instructed not to merge if it is missing. PR remains open; no merge SHA and no Deploy Worker run exist for this PR.
+- **Scope:** no workflow manually dispatched or rerun; no source files, secrets, variables, gates, quiz/theory gates, or D1 data changed. Only this status note was added to CENTER.
+
+---
+
 ## 2026-12-02 — Art preview forwarding fallback PR #265 opened; CI passed
 
 - **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265). Open, mergeable, and not merged.
