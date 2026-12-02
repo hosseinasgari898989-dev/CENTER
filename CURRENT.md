@@ -1,3 +1,26 @@
+## 2026-12-02 — Art A4 worker PR #266 opened; six primary checks green
+
+- **PR:** [#266 — Art A4 worker: publish API, PV cleanup, anti-spam, approve without credit](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/266). Open, mergeable, and **not merged** at final inspection.
+- **Branch:** `feat/art-a4-worker`, created from `main` SHA `96d9773e46bac2b858243792ec40973a0bdc8312`.
+- **Commit / head SHA:** `84be19fa4d8450bbbe3a76a9f00afe02303d5edb`; one commit ahead, zero behind the base.
+- **Changed files — exactly three; GitHub compare and commit diff agree:**
+  - `src/art_api.js` — added, **4,997 bytes** (78 additions).
+  - `src/worker_entry.js` — modified, **1,053 bytes** (7 additions, 1 deletion).
+  - `src/art_intake.js` — modified, **20,856 bytes** (42 additions, 11 deletions; prior size 18,470 bytes).
+  - Total diff: **127 insertions, 12 deletions**. No other paths changed.
+- **Exactness verification:** all 13 requested FIND strings occurred exactly once in order before replacement. The three files were fetched again from `feat/art-a4-worker`; their Git blob SHAs exactly match the created blobs. All three are LF with a final newline. The intake file has `export async function ensureTables` exactly once and `art_nc_` exactly once; the Regex contains `art_(g|b|ok|no|nc)_`. The commit patch confirms no changed lines outside the requested replacements; EDIT 11 only updates the Regex.
+- **Automatic PR checks on the exact head (no manual workflow dispatch or rerun):**
+  - `checks` — **success** (Cloud bootstrap checks run [#46958128473](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46958128473)).
+  - `console-browser-smoke` — **success** (run [#46958128395](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/46958128395)).
+  - CodeQL — **success**.
+  - Analyze (actions), Analyze (python), Analyze (javascript-typescript) — all **success**.
+  - Cloudflare Workers and Pages — **queued**, no conclusion/check run at final inspection.
+  - DeepSource — **queued**, no conclusion/check run at final inspection.
+  - `brain-tests` — not triggered: the base `.github/workflows/brain-ci.yml` PR path filters include `src/index.js`, `agent/brain/**`, `migrations/**`, `tests/**`, and `.github/workflows/**`; all three PR paths are outside those filters. This is path-filter exclusion, not a failed check.
+- **Scope:** PR remains open; no merge or deployment. Only GitHub's automatic pull-request checks were observed. No workflow was manually run, dispatched, or rerun. No secrets, variables, gates, workflow files, D1 data, or Rubika messages/publishing actions were changed as part of this task. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-02 — PR #265 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265) was rechecked immediately before merge and then squash-merged. GitHub confirms the PR is closed and merged.
