@@ -1,3 +1,22 @@
+## 2026-12-02 — Art Intake A1-A3 prepared; exact-file commit blocked
+
+- **Source repo:** `hosseinasgari898989-dev/rubika-agent`.
+- **State checked first:** this note was added after reading the current `CENTER/CURRENT.md`.
+- **Feature branch:** [`feat/art-intake-a1-a3-2026-12-02`](https://github.com/hosseinasgari898989-dev/rubika-agent/tree/feat/art-intake-a1-a3-2026-12-02) was created from `main` SHA `4e1ae65bec02d37258b1249939f84f2469f4485c`. Read-only verification confirms the branch still points to that exact base; no commit or file change is present on the branch. `main` was not changed.
+- **PR:** no Art Intake PR was found before work began, and no new PR was opened. This is intentional: the five-file change could not be transferred and verified in full.
+- **Owner-supplied files and locally verified Git blob SHA-1s (raw mounted bytes):**
+  - `src/art_intake.js` — 17,755 bytes — `27c0e8304ea5f5501ba9f7a13b6905a8ecdfabb4`
+  - `src/art_logic.js` — 2,747 bytes — `101b3a440052f023d34d51cbb0791a062009ec38`
+  - `src/worker_entry.js` — 814 bytes — `86ec681e9c708d5494a78ecd77464947670748c1`
+  - `wrangler.jsonc` — 668 bytes — `96d7e36ed0311773811ddde493b671e853e69018`
+  - `tests/test_art_intake_logic.py` — 2,523 bytes — `5147778454bbf8f56d6a726b27c3f4979db2cfba`
+- **Local validation:** uploaded JS files pass `node --check`; `ArtIntakeLogicTest.test_pure_helpers` passes locally; `wrangler.jsonc` parses as valid JSON. The uploaded config changes only the `main` property from `src/index.js` to `src/worker_entry.js`.
+- **Blocker:** the GitHub file-write interface accepts text/base64 payloads, while the available file-reading extraction can normalize whitespace. A byte-exact Base64 relay for the 17,755-byte `art_intake.js` did not pass length/integrity verification. It was not added to a Git tree. No partial four-file commit or PR was made because the owner requires exactly these five files and no code edits.
+- **CI / merge / deploy:** no PR means no PR CI, no merge SHA, and no Deploy Worker run ID. No workflow was manually dispatched, rerun, or otherwise started by this task.
+- **Scope:** no uploaded source file was edited; no secrets, variables, gates, quiz/theory gates, channel destinations, or D1 data were changed.
+
+---
+
 ## 2026-12-02 — PR #263 squash-merged; Deploy Worker not started
 
 - **PR #263:** [Source posts: in-game theories, character stories and chapter plots from the wiki](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/263) was squash-merged after verifying the owner-approved head `d93f438e7e819fa63eca1984cf7cbe1d2d019d74`. GitHub reports the PR closed and merged.
