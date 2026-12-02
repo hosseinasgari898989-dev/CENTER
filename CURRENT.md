@@ -1,3 +1,26 @@
+## 2026-12-02 — Art preview forwarding fallback PR #265 opened; CI passed
+
+- **PR:** [#265 — Art intake: forward fallback for owner preview](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/265). Open, mergeable, and not merged.
+- **Branch:** `fix/art-preview-forward`, created from `main` SHA `0e4ad210ea47fe62a7cb0278a05178a6444e9327`.
+- **Commit / head SHA:** `31d71f4b142ab96970da4cf59a002d036cf85aa4`.
+- **Scope verification:** branch is one commit ahead of current main and exactly one changed path: `src/art_intake.js` (13 additions, 9 deletions). No other file differs.
+- **Exact edit validation:** only the requested block in `handleMember` was replaced. GitHub commit diff shows the full replacement and no surrounding-line changes. File was fetched again from the committed branch as base64 and validated after UTF-8 round-trip.
+- **File size:** `18,470` bytes (about 18.5 KB); old file was `17,755` bytes.
+- **Text and newline checks:** `forwardMessage` appears exactly once; final newline preserved; file retains LF endings (no CRLF).
+- **CI on exact head:** all six triggered GitHub check runs completed with `success`:
+  - `checks` — success.
+  - `console-browser-smoke` — success.
+  - `CodeQL` — success.
+  - `Analyze (actions)` — success.
+  - `Analyze (python)` — success.
+  - `Analyze (javascript-typescript)` — success.
+- **External check suites:** Cloudflare Workers and Pages — `queued`; DeepSource — `queued` at final inspection.
+- **Workflow scope:** normal automatic `pull_request` checks only (Cloud bootstrap #46914754772, Console Playwright smoke #46914754795, PR #265 Analyze #46914746221). No workflow was manually dispatched or rerun.
+- **Merge:** not merged, per owner instruction. No secrets, variables, gates, quiz/theory gates, or other files were changed.
+- **Next step:** PR #265 is ready for owner review; do not merge or rerun workflows unless explicitly authorized.
+
+---
+
 ## 2026-12-02 — Art Intake A1-A3 PR #264 squash-merged and deployed successfully
 
 - **PR:** [#264 — Art intake A1-A3: member PV submissions, owner quota and review](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/264), closed as merged at `2026-12-02T15:14:17Z`.
