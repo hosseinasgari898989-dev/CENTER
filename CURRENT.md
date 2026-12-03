@@ -1,3 +1,22 @@
+## 2026-12-03 — Art commands PR #270 squash-merged; Deploy Worker succeeded
+
+- **PR:** [#270 — Art commands: timed block, unban, member list, /حذف دسترسی, group reply with mention, /راهنما](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/270) was verified and squash-merged.
+- **Branch / head:** `feat/art-commands`, final head `4da266b9d2df78850b5c4922a615311f95663349`; created from `main` SHA `edb178f2d3a2e855d99f2a67af351b6a87931617`.
+- **Exact scope:** all requested FIND strings (A1, B1–B3, C1–C10) matched exactly once. Re-read from the branch after the three file commits; exact byte sizes: `src/art_logic.js` **3,707 bytes**, `src/art_group.js` **9,450 bytes**, and `src/art_intake.js` **22,144 bytes**. `durationLabel` appears in all three files; `block_until` appears in `src/art_group.js` and `src/art_intake.js`; `GUIDE_WORDS` occurs exactly twice in `src/art_group.js`; Persian literals were intact.
+- **Pre-merge diff:** exactly three changed paths: `src/art_group.js` (62 additions, 10 deletions), `src/art_intake.js` (22 additions, 8 deletions), and `src/art_logic.js` (23 additions, 2 deletions). Total **107 additions / 20 deletions**; branch was 3 commits ahead and 0 behind `main`. No other files changed.
+- **Automatic PR CI on exact head `4da266b9d2df78850b5c4922a615311f95663349`:** all six core checks completed with **success**:
+  - Cloud bootstrap checks [run #47057209717](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057209717) — success.
+  - Console Playwright smoke [run #47057209821](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057209821) — success.
+  - CodeQL [check #144083708379](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/144083708379) — success (an initial neutral result later updated to success).
+  - Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47057206917](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057206917) — all success.
+- **Requested intake test:** `tests/test_art_intake_logic.py` ran inside the Cloud bootstrap `Run unit tests` step; `test_pure_helpers` passed. The full unittest step reported **834 tests, OK (skipped=1)**.
+- **Agent brain checks:** not triggered because this PR changes only `src/` paths, excluded by `.github/workflows/brain-ci.yml` path filter; owner explicitly accepts this. Cloudflare Workers and Pages and DeepSource remained **queued**, accepted as non-blocking by the owner.
+- **Squash merge commit / resulting main SHA:** `724f2ee41c69f27339b37ac10775c29530737444`. GitHub confirmed PR #270 is closed and merged; post-merge read-only verification confirmed `rubika-agent/main` points to this exact SHA.
+- **Automatic deployment:** [Deploy Cloudflare Worker run #47057499213](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057499213), event `push`, head SHA `724f2ee41c69f27339b37ac10775c29530737444`, completed with conclusion **success**. The `Deploy Worker` step and deployment job both succeeded.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed. No other repository files were changed by this task. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-03 — Art group reply-grant PR #269 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#269 — Art: owner reply-grant in the group (pending grant by u0 id)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/269) was rechecked on exact head `ba922e9a79f7dd6284a73924d3d28fcad8e12a1d` and squash-merged. GitHub confirms it is closed and merged.
