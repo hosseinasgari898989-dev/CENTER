@@ -1,3 +1,20 @@
+## 2026-12-03 — Art member keypad PR #272 opened; not merged because exact verification differs
+
+- **PR:** [#272 — Art: member keyboard + / menu, owner group guide, publisher respects pause](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/272). State: **open, unmerged**.
+- **Branch / head:** `feat/art-member-keypad`, head commit `a947c5265a5f3cce6874756425726f3f2fb46c4a`; created directly from live `main` SHA `8d864dc79ee777ceb385a46f6bc5e6f07d54b57d`.
+- **Exact edit matching:** all 12 supplied FIND strings matched exactly once. Only the four requested files changed. The re-read from the branch confirmed:
+  - `src/art_intake.js` — **23,902 bytes**; `MEMBER_BUTTONS` occurs **4** times (expected count 4).
+  - `src/art_group.js` — **10,737 bytes**; `OWNER_GROUP_GUIDE` occurs **2** times (expected count 2).
+  - `agent/source/art_publish.py` — **8,061 bytes**; `publishing_allowed` occurs **2** times (requested count was 3; the exact two supplied replacements yield two occurrences).
+  - `tests/test_art_publish.py` — **2,542 bytes** (requested size was 2,540).
+- **Diff versus base main:** exactly four changed paths, **82 additions / 4 deletions**; no other path changed.
+- **Merge decision:** **not merged**. The requested test-file size differs by 2 bytes and the publisher occurrence count differs (2 actual vs 3 requested). No extra/unrequested edits were added to force either expectation. There is no merge commit SHA.
+- **Automatic PR CI on exact head `a947c5265a5f3cce6874756425726f3f2fb46c4a` at latest inspection:** Cloud bootstrap checks [run #47106466319](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47106466319) — **success**; Agent brain checks [run #47106466226](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47106466226) — **success**; CodeQL [check #144253813271](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/144253813271) — **success**; Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47106458550](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47106458550) — all **success**; Console Playwright smoke [run #47106466321](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47106466321) — **in progress** at final inspection. No core check had failed, but the Playwright result had not completed.
+- **Deployment:** no automatic Deploy Worker run was created by this task because PR #272 was not merged. Deploy Worker run ID/result: **not applicable / none**.
+- **Scope boundary:** no workflow was manually dispatched or rerun (including Art publish); no secrets, variables, or gates changed. The PR body documents the exact verification discrepancies.
+
+---
+
 ## 2026-12-03 — Art publisher PNG conversion PR #271 squash-merged
 
 - **PR:** [#271 — Art publisher: always publish PNG (inline photo in Rubika)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/271) was verified and squash-merged.
