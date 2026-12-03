@@ -1,24 +1,18 @@
-## 2026-12-04 — Art IDs / silent quota PR #273 opened; not merged due intake size mismatch
+## 2026-12-04 — Art IDs / silent quota PR #273 squash-merged; Deploy Worker succeeded
 
-- **PR:** [#273 — Art: silent policy (quota finished notice), /آیدی and /لیست آیدی to owner PV with copyable ids, u0 as target](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/273). State: **open, unmerged**.
-- **Branch / head:** `feat/art-ids-silent`, head commit `ba1fa9d58c782e7d67b89f46a1d3e8b027bfbacc`; created from live `main` SHA `fb80f85a7dd1106c352500931ec8132e92a0b40b`.
-- **Exact FIND verification:** all **18/18** requested FIND anchors matched exactly once. New `src/art_ids.js` was created as UTF-8/LF with a final newline; its literal `\n` escape sequences were kept as backslash+n in the source.
-- **Final re-read from the branch after CI:**
-  - `src/art_ids.js` — **3,355 bytes** (expected 3,355).
-  - `src/art_logic.js` — **3,843 bytes** (expected 3,843).
-  - `src/art_group.js` — **11,441 bytes** (expected 11,441).
-  - `src/art_intake.js` — **25,301 bytes** (expected 25,303; exactly **2 bytes short**).
-- **Count requested for `granted_total`:** actual count is **4** in `src/art_intake.js` and **2** in `src/art_group.js`. As specified, the count difference was reported and was not treated as an independent failure criterion.
-- **Diff versus base main:** exactly four changed files and no other paths: `src/art_group.js` 15 additions / 4 deletions; `src/art_ids.js` 77 additions; `src/art_intake.js` 22 additions / 3 deletions; `src/art_logic.js` 5 additions / 2 deletions. Total **119 additions / 9 deletions**.
-- **Automatic core CI on exact head `ba1fa9d58c782e7d67b89f46a1d3e8b027bfbacc`:**
-  - Cloud bootstrap checks [run #47217978619](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217978619) — **success**.
-  - Console Playwright smoke [run #47217978639](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217978639) — **success**.
-  - CodeQL — **success**.
-  - Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47217970503](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217970503) — all **success**.
-  - Agent brain checks — no check/run was created for this head.
-  - Cloudflare and DeepSource were left pending/non-blocking.
-- **Merge decision:** **not merged** because the re-read `src/art_intake.js` size is 25,301 bytes, not the required 25,303. All core checks that ran were green, but the explicit size gate failed. No unrequested bytes or lines were added to force the expected size. There is no merge commit SHA and no Deploy Worker run for this PR.
-- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates changed. Only the four requested paths changed in `rubika-agent`. PR body records the size discrepancy.
+- **PR:** [#273 — Art: silent policy (quota finished notice), /آیدی and /لیست آیدی to owner PV with copyable ids, u0 as target](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/273) was fixed on the same branch, rechecked, and squash-merged.
+- **Original branch / previous head:** `feat/art-ids-silent`, previous head `ba1fa9d58c782e7d67b89f46a1d3e8b027bfbacc`.
+- **Root cause:** in `src/art_intake.js`, the Art confirmation `await say(...)` statement contained two real line breaks inside open double-quoted JavaScript strings. That made the source syntactically invalid and caused the file to be 25,301 bytes instead of 25,303.
+- **Exact repair commit:** `5a8a6167c91ba75d7bebbc3b764ea3f3d41693cb`, created on the same `feat/art-ids-silent` branch. Only the exact three-line statement was replaced by the one-line owner-supplied statement, with the two literal backslash+n sequences preserved.
+- **Post-commit re-read and verification:**
+  - `src/art_intake.js` — **25,303 bytes**; corrected statement occurs once on one physical line and contains exactly two literal `\\n` sequences.
+  - Full-file scan found **zero** line endings inside an unclosed double-quoted string. A local parse check of the module source (with import/export declarations stripped for the function-constructor check) passed.
+  - Compared repair commit against previous head: exactly one changed file, `src/art_intake.js`, with **1 addition / 3 deletions**. No other line changed.
+  - The other three files remained byte-for-byte unchanged (blob SHAs matched the previous head): `src/art_ids.js` **3,355 bytes**, `src/art_logic.js` **3,843 bytes**, `src/art_group.js` **11,441 bytes**.
+- **All six core PR checks on exact repair head `5a8a6167c91ba75d7bebbc3b764ea3f3d41693cb` completed with success:** Cloud bootstrap checks [run #47218707590](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47218707590), Console Playwright smoke [run #47218707583](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47218707583), CodeQL, Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47218696936](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47218696936). Agent brain checks were not run for this PR, as accepted by the owner.
+- **Squash merge commit / resulting main SHA:** `56e4bce89f6a99141ad68ab8411a2ae51b48ed9c`. Post-merge read-only verification confirmed PR #273 is closed and merged, and `rubika-agent/main` points to this exact SHA.
+- **Automatic Deploy Worker:** [Deploy Cloudflare Worker run #47219092654](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47219092654), event `push`, head SHA `56e4bce89f6a99141ad68ab8411a2ae51b48ed9c`, completed with conclusion **success**. The `Deploy Worker` step and entire deployment job both succeeded. Wrangler reported Worker version ID `3538f376-adcb-407d-b3b9-2f4b1735a8f4`.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates changed. The only post-PR code change was the requested one-statement repair in `src/art_intake.js`. This entry supersedes the earlier PR #273 note that said it remained unmerged due to the size mismatch.
 
 ---
 
