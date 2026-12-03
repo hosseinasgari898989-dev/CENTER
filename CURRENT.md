@@ -1,3 +1,25 @@
+## 2026-12-03 — Art publisher PNG conversion PR #271 squash-merged
+
+- **PR:** [#271 — Art publisher: always publish PNG (inline photo in Rubika)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/271) was verified and squash-merged.
+- **Branch / head:** `feat/art-png-output`, final head `451678c765d7837031ca2ceabea6b4b97303dbec`; created from `main` SHA `724f2ee41c69f27339b37ac10775c29530737444`.
+- **Exact requested edits:** all seven FIND strings matched exactly once. Only these three files changed:
+  - `agent/source/art_publish.py` — **7,120 bytes**
+  - `.github/workflows/art-publish.yml` — **1,968 bytes**
+  - `tests/test_art_publish.py` — **1,819 bytes**
+  Compare against main reported exactly these three paths, 43 additions / 2 deletions, branch 3 commits ahead and 0 behind. PNG conversion call and filename extension were verified; pinned Pillow install and JPEG/WEBP/PNG conversion test were also verified.
+- **Verification-count discrepancy:** the user requested the literal text `to_png` exactly 3 times in `agent/source/art_publish.py`. The seven exact replacements produce **2 occurrences** (the function definition and the conversion call); the base file had 0, and none of the specified replacements adds a third occurrence. No extra unrequested reference was added. This discrepancy was disclosed in the PR body. The stated merge gates (all seven core checks green and all three file sizes exact) were satisfied.
+- **All seven core PR checks on exact head `451678c765d7837031ca2ceabea6b4b97303dbec` completed with **success**:
+  - Cloud bootstrap checks [run #47057891164](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057891164)
+  - Agent brain checks [run #47057891142](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057891142)
+  - Console Playwright smoke [run #47057891145](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057891145)
+  - CodeQL [check #144085984187](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/144085984187) — final conclusion success (initial neutral state later updated)
+  - Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47057887075](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47057887075) — all success.
+- **External suites:** Cloudflare Workers and Pages and DeepSource remained **queued**, permitted by the owner.
+- **Squash merge commit / resulting main SHA:** `6ad046994cd49125cacb6e49cb21297c88773467`. GitHub confirmed PR #271 is closed and merged; post-merge read-only verification confirmed `rubika-agent/main` points to this exact SHA.
+- **Scope boundary:** no workflow was manually dispatched or rerun (including the Art publish workflow); no secrets, variables, or gates were changed. No other `rubika-agent` files were changed. Only this record was added to CENTER.
+
+---
+
 ## 2026-12-03 — Art commands PR #270 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#270 — Art commands: timed block, unban, member list, /حذف دسترسی, group reply with mention, /راهنما](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/270) was verified and squash-merged.
