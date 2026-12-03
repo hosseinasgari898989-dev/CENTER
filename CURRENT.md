@@ -1,3 +1,27 @@
+## 2026-12-04 — Art IDs / silent quota PR #273 opened; not merged due intake size mismatch
+
+- **PR:** [#273 — Art: silent policy (quota finished notice), /آیدی and /لیست آیدی to owner PV with copyable ids, u0 as target](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/273). State: **open, unmerged**.
+- **Branch / head:** `feat/art-ids-silent`, head commit `ba1fa9d58c782e7d67b89f46a1d3e8b027bfbacc`; created from live `main` SHA `fb80f85a7dd1106c352500931ec8132e92a0b40b`.
+- **Exact FIND verification:** all **18/18** requested FIND anchors matched exactly once. New `src/art_ids.js` was created as UTF-8/LF with a final newline; its literal `\n` escape sequences were kept as backslash+n in the source.
+- **Final re-read from the branch after CI:**
+  - `src/art_ids.js` — **3,355 bytes** (expected 3,355).
+  - `src/art_logic.js` — **3,843 bytes** (expected 3,843).
+  - `src/art_group.js` — **11,441 bytes** (expected 11,441).
+  - `src/art_intake.js` — **25,301 bytes** (expected 25,303; exactly **2 bytes short**).
+- **Count requested for `granted_total`:** actual count is **4** in `src/art_intake.js` and **2** in `src/art_group.js`. As specified, the count difference was reported and was not treated as an independent failure criterion.
+- **Diff versus base main:** exactly four changed files and no other paths: `src/art_group.js` 15 additions / 4 deletions; `src/art_ids.js` 77 additions; `src/art_intake.js` 22 additions / 3 deletions; `src/art_logic.js` 5 additions / 2 deletions. Total **119 additions / 9 deletions**.
+- **Automatic core CI on exact head `ba1fa9d58c782e7d67b89f46a1d3e8b027bfbacc`:**
+  - Cloud bootstrap checks [run #47217978619](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217978619) — **success**.
+  - Console Playwright smoke [run #47217978639](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217978639) — **success**.
+  - CodeQL — **success**.
+  - Analyze (actions), Analyze (python), and Analyze (javascript-typescript) in [run #47217970503](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47217970503) — all **success**.
+  - Agent brain checks — no check/run was created for this head.
+  - Cloudflare and DeepSource were left pending/non-blocking.
+- **Merge decision:** **not merged** because the re-read `src/art_intake.js` size is 25,301 bytes, not the required 25,303. All core checks that ran were green, but the explicit size gate failed. No unrequested bytes or lines were added to force the expected size. There is no merge commit SHA and no Deploy Worker run for this PR.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates changed. Only the four requested paths changed in `rubika-agent`. PR body records the size discrepancy.
+
+---
+
 ## 2026-12-03 — Art member keypad PR #272 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#272 — Art: member keyboard + / menu, owner group guide, publisher respects pause](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/272) was accepted by the owner, rechecked, and squash-merged. GitHub confirms the PR is closed and merged.
