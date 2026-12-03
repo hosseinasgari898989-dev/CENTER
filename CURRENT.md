@@ -1,3 +1,22 @@
+## 2026-12-04 — Downloader step 1 PR #275 squash-merged
+
+- **PR:** [#275 — Downloader step 1: link parser (Instagram/TikTok) with tests](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/275) was verified and squash-merged.
+- **Branch / baseline:** `feat/dl-links` was created directly from `main` SHA `63b6df9cd1028c523798dcb70f835f24b129f8aa`; final branch head: `4b90f78780df27ac2f03cf02a881092d2dd97abb`.
+- **Exact new files re-read from the branch:**
+  - `src/dl_links.js` — **5,694 bytes**, blob `efda9936f6437c02ccd7ee95c914e6272b26b46d`.
+  - `tests/test_dl_links.py` — **5,150 bytes**, blob `549b20327873e5dd60db4c51dc12c646e82dd356`.
+  - Both files use LF line endings and end with a final newline. The branch-vs-main comparison contained exactly these two added paths, **178 additions / 0 deletions**. No other rubika-agent paths changed; specifically `src/worker_entry.js`, `src/index.js`, and all `src/art_*.js` paths were untouched.
+- **CI on exact head `4b90f78780df27ac2f03cf02a881092d2dd97abb`: all seven core checks succeeded.**
+  - Cloud bootstrap checks [run #47225136840](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47225136840) — **success**. Its unit-test log reports `Ran 837 tests in 17.731s`, `OK (skipped=1)`; the new `test_links (test_dl_links.DownloadLinksTest.test_links)` is explicitly **ok**.
+  - Console Playwright smoke [run #47225136841](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47225136841) — **success**.
+  - Agent brain checks [run #47225136985](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47225136985) — **success**.
+  - CodeQL — **success**; Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all **success** in [run #47225134280](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47225134280).
+  - Cloudflare Workers and Pages and DeepSource were still **queued** at the pre-merge check; the owner explicitly allowed these external suites to remain pending.
+- **Squash merge commit / resulting main SHA:** `2ce0a1184e6c7aafec71f9bb3fd0e2fdf60ff4b8`. GitHub confirmed PR #275 is closed/merged and `rubika-agent/main` points to this exact SHA.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed. No rubika-agent file outside the two requested additions was edited.
+
+---
+
 ## 2026-12-04 — Art safe purge PR #274 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#274 — Art: safe purge of test data (/پاکسازی آزمایشی with confirmation)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/274) was opened from `feat/art-purge`, all required checks passed, and the PR was squash-merged.
