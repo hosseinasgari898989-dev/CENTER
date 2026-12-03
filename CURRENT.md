@@ -1,3 +1,27 @@
+## 2026-12-04 — Art safe purge PR #274 squash-merged; Deploy Worker succeeded
+
+- **PR:** [#274 — Art: safe purge of test data (/پاکسازی آزمایشی with confirmation)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/274) was opened from `feat/art-purge`, all required checks passed, and the PR was squash-merged.
+- **Branch baseline:** created from `main` SHA `56e4bce89f6a99141ad68ab8411a2ae51b48ed9c`; on that baseline `src/art_intake.js` was exactly **25,303 bytes**. PR #273 was already merged.
+- **Exact requested edits:** the five FIND anchors (2 in `src/art_logic.js`, 3 in `src/art_intake.js`) each matched exactly once. No other source paths were edited.
+- **Final branch head / pre-merge verification:** `6f2202b0d5e5f6f22af99cb1cde14323aba7dc98`.
+  - `src/art_logic.js` — **3,952 bytes**.
+  - `src/art_intake.js` — **28,059 bytes**.
+  - Diff against the branch base: exactly two files, **38 additions / 1 deletion** (`src/art_intake.js`: 35 additions; `src/art_logic.js`: 3 additions / 1 deletion).
+  - `art_purge_yes` occurs exactly **once**, only in the confirmation button definition. The user's correction to the expected count was honored; no code was added to force a second occurrence.
+  - Full-file scan of `src/art_intake.js` found **zero** real line breaks inside double-quoted strings and no unclosed double-quoted string. Literal backslash+n escape sequences remained literal.
+- **All six core PR checks on exact head `6f2202b0d5e5f6f22af99cb1cde14323aba7dc98` completed successfully:**
+  - Cloud bootstrap checks [run #47223506825](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47223506825) — **success**.
+  - Console Playwright smoke [run #47223506860](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47223506860) — **success**.
+  - CodeQL [check #144671955591](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/144671955591) — **success** (an initial neutral result later updated to success).
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all **success** in CodeQL workflow run [#47223498849](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47223498849).
+  - Agent brain checks were not run for this src-only PR, consistent with the path filter and owner instruction. Cloudflare and DeepSource were allowed to remain pending.
+- **Main movement while PR was open:** two automatic `github-actions[bot]` commits advanced `main` to `4bd19829d117f045dcc22c11b63302c841cd1060`; their changes were limited to `artifacts/termux_collection_state.json` and `artifacts/termux_discovery.json`. The current `src/art_intake.js` on main remained **25,303 bytes** and `src/art_logic.js` remained unchanged. GitHub reported the PR `mergeable=true`, `mergeable_state=clean`; no branch sync or rebase was performed.
+- **Squash merge commit / resulting main SHA:** `63b6df9cd1028c523798dcb70f835f24b129f8aa`. GitHub confirmed PR #274 closed/merged and `rubika-agent/main` pointed to this SHA.
+- **Automatic Deploy Worker:** [Deploy Cloudflare Worker run #47223864611](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47223864611), event `push`, head SHA `63b6df9cd1028c523798dcb70f835f24b129f8aa`, completed with conclusion **success**. The `deploy` job and `Deploy Worker` step both succeeded. Wrangler 4.86.0 reported Worker Version ID `ea86a9c3-e3d9-4c03-ac3a-c242a9e7f5a4`; deployed URL: https://rubika-agent.h98609294.workers.dev.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed. No other `rubika-agent` code paths were edited for this task.
+
+---
+
 ## 2026-12-04 — Art IDs / silent quota PR #273 squash-merged; Deploy Worker succeeded
 
 - **PR:** [#273 — Art: silent policy (quota finished notice), /آیدی and /لیست آیدی to owner PV with copyable ids, u0 as target](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/273) was fixed on the same branch, rechecked, and squash-merged.
