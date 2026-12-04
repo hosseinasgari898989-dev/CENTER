@@ -1,3 +1,18 @@
+## 2026-12-04 — Downloader step 2 PR #276 opened; blocked by CodeQL (not merged)
+
+- **PR:** [#276 — Downloader step 2: connect group intake to Art handler](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/276) remains **open and not merged**.
+- **Branch / head:** `feat/dl-intake-step2`, exact head `5ea9655362d78d78bd7bfdbe343e134dac4eff54`; the branch was created from `main` SHA `a9d42d63abd8384c06826cccc8964ad5fb12add1`.
+- **Commits:** `23d7212e4854c00d7e763a1d8be037ecee30eede` added exactly the three uploaded Step 2 files; `5ea9655362d78d78bd7bfdbe343e134dac4eff54` applied exactly the three requested `src/art_intake.js` integration edits.
+- **Pre-PR verification:** all three FIND anchors matched exactly once. Re-read branch verification confirmed the downloader import, awaited group handler, and owner command block; the unchanged `const isArt = ...` line remains immediately after the new owner block. The three uploaded files' blob SHAs match the original uploaded contents.
+- **Branch comparison against main:** exactly four changed paths and 2 commits ahead / 0 behind. `src/art_intake.js`: 7 additions / 1 deletion; `src/dl_intake.js`: 236 additions; `tests/dl_intake_check.mjs`: 215 additions; `tests/test_dl_intake.py`: 27 additions. Total PR diff: 485 additions / 1 deletion.
+- **Seven core checks on exact head `5ea9655362d78d78bd7bfdbe343e134dac4eff54`: six succeeded, one failed.** Cloud bootstrap checks [run #47322508392](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47322508392) — **success**; Console Playwright smoke [run #47322508525](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47322508525) — **success**; Agent brain checks [run #47322508443](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47322508443) — **success**; Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all **success** in workflow run [#47322503661](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47322503661).
+- **CodeQL:** check [#145005592429](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145005592429) — **failure**, reporting two new high-severity alerts titled `Incomplete URL substring sanitization` in `tests/dl_intake_check.mjs`, at lines 34 and 40. Both refer to `includes("api.github.com")` used for matching mocked GitHub API calls (not production request routing); the scanner recommends validating `new URL(value).hostname === "api.github.com"`. No change was made to the test file because the owner-specified scope required exactly three edits in `src/art_intake.js` and no other changes.
+- **External suites:** Cloudflare Workers and Pages and DeepSource were still **queued** at the latest check inspection; they have no success conclusion.
+- **Disposition:** PR #276 was deliberately **not merged** because the CodeQL check failed. Therefore no Deploy Worker run was triggered or claimed successful. The two CodeQL findings have not been edited or dismissed.
+- **Scope boundary:** no workflow was manually dispatched or rerun; no secrets, variables, or gates were changed. The downloader gate remains disabled; Step 3 (`media-download.yml`) has not been built.
+
+---
+
 ## 2026-12-04 — Downloader step 1 PR #275 squash-merged
 
 - **PR:** [#275 — Downloader step 1: link parser (Instagram/TikTok) with tests](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/275) was verified and squash-merged.
