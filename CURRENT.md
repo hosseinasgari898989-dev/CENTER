@@ -1,3 +1,24 @@
+## 2026-12-05 — Media probe manual evidence PR #293 squash-merged; all seven core checks green
+
+- **Branch baseline:** feat/media-probe was created from the latest rubika-agent/main SHA a0e2f744964a1ee4260abb56e51d86e3783b1d3d.
+- **PR / merge:** [PR #293 — Media probe: manual evidence for Instagram/TikTok links](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/293) was squash-merged. Requested commit message: feat(media): manual evidence probe for Instagram/TikTok links. Final PR head: 496ca7a74d511809eaace9e276da05f85b6240ec; squash merge commit: df2e55662d03e3235683f18e897cfa3685ad055b.
+- **Exact scope:** exactly three new files, **301 additions / 0 deletions**, with no other paths changed:
+  - .github/workflows/media-probe.yml — blob a0aada945db880ea86d54ca1ba462349661f88b8
+  - agent/source/media_probe.py — blob 102d4ace6a1f2c244ca43a7f3807e55abb227769
+  - tests/test_media_probe.py — blob f61c9b41a3bc208e6ef9e0e049b5717a7082e07
+  All three merged blob SHAs were re-read from main and matched the feature commit; every file ends with exactly one newline.
+- **All seven core checks on exact PR head 496ca7a74d511809eaace9e276da05f85b6240ec completed with success:**
+  - brain-tests — **success**, [run #47508004872](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47508004872), check #145636595403.
+  - checks — **success**, [run #47508004864](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47508004864), check #145636595557.
+  - console-browser-smoke — **success**, [run #47508004856](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47508004856), check #145636595278.
+  - CodeQL — **success**, check #145636736604; zero annotations and output "No new alerts in code changed by this pull request".
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all **success** in workflow run [#47508003468](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47508003468); checks #145636594929, #145636594926, and #145636594643 respectively.
+- **DeepSource:** no DeepSource check or alert was returned for this PR; it is not counted as a pass.
+- **Deploy Worker:** not needed. The deploy workflow push path filter is limited to src/**, wrangler.jsonc, and .github/workflows/deploy-worker.yml; none of the three changed paths match.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker source, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — Media-download yt-dlp error-tail logging PR #292 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #292 — Log a short yt-dlp failure tail in media-download Actions runs](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/292) was squash-merged from `fix/dl-log-yt-dlp-error`. The branch started from `rubika-agent/main` SHA `59a5201032acdde6f053e10b8f8c1239e482fdbf`; final PR head: `a749acdd62236ac43f7efab9d4a6ee00e97b987b`; squash merge commit and resulting `rubika-agent/main` SHA: `678a974a79fb98d655ef0aecca885a669ab12fef`. PR #292 is closed/merged.
