@@ -1,3 +1,25 @@
+## 2026-12-05 — D1 daily capacity guard PR #297 squash-merged; Worker deployed successfully
+
+- **Branch baseline / PR:** `feat/d1-guard` was opened against `main` SHA `2d96b52f6e057c3e945eda96e9016b45233efe9b`. [PR #297 — feat(d1): daily capacity guard, purge old log rows, owner warning at 70%](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/297) was squash-merged.
+- **PR head / merge:** final PR head `232335d984ea481b751aeef972fffda81a7d1d96`; squash merge commit and resulting `rubika-agent/main` SHA: `9c8365c3ed7825e467bb01a2fd417c63cbfe71ce`.
+- **Exact scope:** exactly three new files plus the two requested edits in `src/worker_entry.js`; GitHub compare reported **4 changed paths, 225 additions / 1 deletion**:
+  - `src/d1_guard.js` — new daily D1 guard, retention windows for six LOG tables, bounded purge batches, size/usage calculation, once-daily 70% owner PV warning, and `RUBIKA_D1_GUARD=off` kill switch; blob `be9082e777545d53eb3b69b51e334c00afaac5e2`, 90 lines.
+  - `tests/d1_guard_check.mjs` — new in-memory SQLite D1 shim coverage for retention, missing tables, batching, size percentage, once-daily execution, owner warning, kill switch, and protected history tables; blob `bcb84010f252218e6c58c7bf2e28b7fdbc177f53`, 99 lines.
+  - `tests/test_d1_guard.py` — new Python wrapper for the Node check; blob `372922588753698f5f13c026aa1a7c49b9f532ee`, 27 lines.
+  - `src/worker_entry.js` — imports `runD1Guard` and awaits/defer-runs it after the base scheduled handler; blob `906b4cd08230fde57d3bc3c7347e70cc251f12b0`.
+  All three new files and the edited Worker entry were verified with exactly one trailing newline. No other path was changed.
+- **All seven core PR checks on exact head `232335d984ea481b751aeef972fffda81a7d1d96` completed with success:**
+  - `brain-tests` — **success**, [run #47560577175](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47560577175).
+  - `checks` — **success**, [run #47560577254](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47560577254). Main unit suite ran 917 tests in 18.388s; `test_d1_guard.D1GuardTest.test_node_checks ... ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47560577176](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47560577176).
+  - CodeQL — initially returned neutral, then a later re-read on the same head returned **success**, [check #145800830994](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145800830994); output: `No new alerts in code changed by this pull request`, zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47560575324](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47560575324).
+- **DeepSource:** no DeepSource check or alert was present in the PR check list; it is not counted as a pass.
+- **Automatic Deploy Worker:** [run #47560745066](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47560745066) completed with **success** on merge SHA `9c8365c3ed7825e467bb01a2fd417c63cbfe71ce`. Token validation and the deploy step succeeded. Wrangler reported Worker `rubika-agent` deployed to `https://rubika-agent.h98609294.workers.dev`, schedule `*/30 * * * *`, and Version ID `c3a46e68-8a4d-4259-85d4-dd261e885b1c`. The deployment log showed `env.DB` bound to `rubika-agent-db` and `env.AI`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, or Rubika publishing setting was changed. The Worker deployment was triggered automatically by the merge push.
+
+---
+
 ## 2026-12-05 — Cobalt photo-post downloader PR #296 squash-merged; all seven core checks green; Worker deploy not required
 
 - **Branch baseline:** `feat/dl-photo-python` was created from the latest `rubika-agent/main` SHA `af1a9dc555a201a12d35c662adabdf51874a7836`.
