@@ -1,3 +1,20 @@
+## 2026-12-05 — Media-download yt-dlp error-tail logging PR #292 squash-merged; all seven core checks green
+
+- **PR / branch:** [PR #292 — Log a short yt-dlp failure tail in media-download Actions runs](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/292) was squash-merged from `fix/dl-log-yt-dlp-error`. The branch started from `rubika-agent/main` SHA `59a5201032acdde6f053e10b8f8c1239e482fdbf`; final PR head: `a749acdd62236ac43f7efab9d4a6ee00e97b987b`; squash merge commit and resulting `rubika-agent/main` SHA: `678a974a79fb98d655ef0aecca885a669ab12fef`. PR #292 is closed/merged.
+- **Exact scope:** exactly two files changed, 12 additions and zero deletions: `agent/source/media_download.py` and `tests/test_media_download.py`. When yt-dlp produces no video file, the downloader now prints its return code and final 400 stderr characters, replacing newlines with ` | `, before returning the existing classification. The requested regression test captures stdout and checks this message. The PR diff was re-read; no other path changed.
+- **Targeted test evidence:** the Cloud bootstrap job log explicitly shows `test_failure_prints_a_short_stderr_tail_for_the_actions_log ... ok`. The unit suite reported `Ran 887 tests` and `OK (skipped=1)`.
+- **All seven core checks on exact head `a749acdd62236ac43f7efab9d4a6ee00e97b987b` completed with success:**
+  - `brain-tests` — success, [run #47504303145](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47504303145), check #145625018071.
+  - `checks` — success, [run #47504303036](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47504303036), check #145625017628.
+  - `console-browser-smoke` — success, [run #47504303035](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47504303035), check #145625017618.
+  - CodeQL — initially reported neutral because two language configurations were not found; re-read on the same head later showed **success**, check #145625141282, with zero annotations and no alert in the final check result.
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all success in workflow run [#47504301054](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47504301054); checks #145625015004, #145625014869, and #145625015046 respectively.
+- **DeepSource:** no DeepSource check appeared in the PR check list; it is not counted as passed. No DeepSource alert was returned.
+- **Deploy Worker:** not needed. Its `push` path filter is limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; neither of the two changed paths matches. The post-merge push run list contained Cloud bootstrap checks and Console Playwright smoke, but no Deploy Worker run.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker source, or Rubika publishing/message action was changed or initiated.
+
+---
+
 ## 2026-12-05 — yt-dlp float and Termux official mirror fallback PR #290 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #290 — Fix yt-dlp floating version and Termux mirror fallback](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/290) was squash-merged from `fix/ytdlp-float-termux-mirror`. The branch started from `rubika-agent/main` SHA `cb45fb5547c2ff84241890359aa9fe42a0935458`; final PR head was `735fb8cf921a63bf1c34a8f6b128aaaf9c1ff3a2`; squash merge commit and resulting `rubika-agent/main` SHA: `59a5201032acdde6f053e10b8f8c1239e482fdbf`. PR #290 is closed/merged.
