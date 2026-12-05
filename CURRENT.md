@@ -1,3 +1,27 @@
+## 2026-12-05 — Vault File-type byte-preservation fix PR #289 squash-merged; all seven core checks green
+
+- **PR / branch:** [PR #289 — fix(storage): vault uploads as File to keep exact bytes](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/289) was squash-merged from `fix/vault-file-type`. Branch baseline: `rubika-agent/main` SHA `b20b639362a7a7f73c16f5ce061b211e72bdc1f6`. Final PR head: `84fbe242bd3ba6ee51ac98258d0e21aa8f6f4504`. Squash merge and resulting `rubika-agent/main` SHA: `69e650ddae771075038eb116b6be4013cc0b6a0d`. PR #289 is closed/merged.
+- **Exact scope:** exactly four requested edits in four existing files; no other paths changed (6 additions / 3 deletions):
+  - `agent/storage/rubika_vault.py`: `requestSendFile` now uses `{"type": "File"}` and the requested comment.
+  - `agent/storage/vault_smoke.py`: downloaded bytes are read once into `data_out`, the SHA-256 comparison uses that buffer, and the report adds `sizes` as source/download byte counts.
+  - `tests/test_storage_router.py`: request type expectation changed from `Video` to `File`.
+  - `tests/test_vault_smoke.py`: success test asserts source and downloaded sizes match.
+  All four old anchors were found exactly once on the latest main before editing. The commit diff confirms only these four line-level edits. Commit message: `fix(storage): vault uploads as File to keep exact bytes`; final head: `84fbe242bd3ba6ee51ac98258d0e21aa8f6f4504`.
+- **Prior live vault smoke evidence:** workflow run [#47480977920](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47480977920) failed after upload, download, and delete each reported `ok`, but hash comparison reported false. Its exact final JSON line was:
+  `{"ok": false, "steps": {"delete": "ok", "download": "ok", "hash_match": false, "upload": "ok"}}`
+- **All seven core checks on exact PR head `84fbe242bd3ba6ee51ac98258d0e21aa8f6f4504` completed successfully:**
+  - `brain-tests` [run #47481489554](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47481489554) — **success**.
+  - `checks` [run #47481489538](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47481489538) — **success**.
+  - `console-browser-smoke` [run #47481489573](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47481489573) — **success**.
+  - CodeQL [check #145553401059](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145553401059) — final **success**, output: `No new alerts in code changed by this pull request`. It initially reported `neutral` with two configurations missing, then one, and changed to success on re-read.
+  - `Analyze (actions)` [check #145553266587](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145553266587), `Analyze (javascript-typescript)` [check #145553266561](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145553266561), and `Analyze (python)` [check #145553266408](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145553266408) — all **success**.
+  No test failed and no traceback was reported.
+- **External suites at merge inspection:** DeepSource (`deepsource.io`) remained **queued**, with no conclusion, no check runs, and no alert reported. Cloudflare Workers and Pages also remained **queued**. Neither is counted as a pass.
+- **Deploy Worker:** not required and not triggered. `.github/workflows/deploy-worker.yml` listens for main pushes only when `src/**`, `wrangler.jsonc`, or the deploy workflow itself changes. None changed in this PR. No Deploy Worker run was present on merge SHA `69e650ddae771075038eb116b6be4013cc0b6a0d`.
+- **Workflow / settings boundary:** all CI was triggered automatically by the PR. No workflow was manually dispatched or rerun. No secret values, repository variable values, gates, destinations, or Rubika settings changed.
+
+---
+
 ## 2026-12-05 — Downloader random-cleanup flaky test PR #285 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #285 — test: prevent dl intake random cleanup flake](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/285) was squash-merged from `fix/dl-intake-flaky-random-cleanup-2026-12-05`. The branch head was `90f8fc92f45d0d8eecd8fda23c60518fda0017ea`; squash merge commit: `6499dfd49abf4f7581dacc878028d6f3b445ac1d`. PR #285 is closed/merged.
