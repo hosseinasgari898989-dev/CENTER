@@ -1,3 +1,27 @@
+## 2026-12-05 — TikTok photo-post intake and no-cache handling PR #295 squash-merged; all seven core checks green; Worker deployed
+
+- **Branch baseline:** `feat/dl-photo-worker` was created from the latest `rubika-agent/main` SHA `b6cef0526b9a11472f88efc7ca5eca2ec0bf04be` at branch creation.
+- **PR / merge:** [PR #295 — feat(dl): accept TikTok photo posts, no_cache mark for photo sets](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/295) was squash-merged. Final PR head: `e229832424d6a6f5ecc0caf66b3d35d227026070`; squash merge commit and `rubika-agent/main` SHA at merge: `af1a9dc555a201a12d35c662adabdf51874a7836`.
+- **Exact scope:** exactly six existing files changed, **12 additions / 5 deletions**:
+  - `src/dl_links.js` — TikTok `/@user/photo/{id}` URLs now parse as `tt:{id}` photo-post requests.
+  - `tests/test_dl_links.py` — expected TikTok photo key updated to `tt:7301234567890123456`.
+  - `src/dl_api.js` — `/api/dl/mark` skips inserting cache rows when `no_cache: true`.
+  - `tests/dl_api_check.mjs` — regression test verifies a completed multi-photo result does not populate `dl_cache`.
+  - `tests/dl_intake_check.mjs` — removed the obsolete rejection expectation for TikTok photo posts.
+  - `src/dl_intake.js` — status message no longer says the download is preparing a video.
+  The PR diff was verified to contain only those six paths.
+- **All seven core PR checks on exact head `e229832424d6a6f5ecc0caf66b3d35d227026070` completed with success:**
+  - `brain-tests` — **success**, [run #47531396014](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47531396014).
+  - `checks` — **success**, [run #47531396088](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47531396088). Unit tests, subtitle tools, Mob X subtitle pipeline, audio decode, speech gate, Cloudflare Worker unit tests, and self-test succeeded. Live Worker smoke and Rubika credential verification were skipped by workflow conditions.
+  - `console-browser-smoke` — **success**, [run #47531395991](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47531395991).
+  - CodeQL — initially returned neutral while default language configurations were settling; a later re-read on the same head returned **success**, check [#145709320600](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145709320600), with zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in workflow run [#47531393203](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47531393203).
+- **DeepSource:** no DeepSource check run or alert was present in the PR's returned check list; it is not counted as a pass.
+- **Deploy Worker:** the automatic push-triggered [Deploy Cloudflare Worker run #47531587530](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47531587530) completed with **success** on merge SHA `af1a9dc555a201a12d35c662adabdf51874a7836`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — Media probe whitespace parsing and Cobalt HTTP 400 error details PR #294 squash-merged; all seven core checks green
 
 - **Branch baseline:** `fix/media-probe-split-cobalt-error` was created from the latest `rubika-agent/main` SHA `b64731ef4ffa3f9c46d18e238db2c6649b0278d6`.
