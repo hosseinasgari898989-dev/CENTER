@@ -1,3 +1,25 @@
+## 2026-12-05 — Daily vault backup API PR #298 squash-merged; Worker deployed successfully
+
+- **Branch baseline / PR:** `feat/d1-backup-worker` was created from latest `rubika-agent/main` SHA `134e9bc89696a49bd13b5dc1176082a59d879742`. [PR #298 — feat(d1): backup API for the daily vault backup](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/298) was squash-merged.
+- **PR head / merge:** final PR head `3155a3cec25222e0eacce559c5a4cb3d6eccdbbb`; squash merge commit and resulting `rubika-agent/main` SHA: `407381c2883424e164c5ffe02383122a79b7e9bf`.
+- **Exact scope:** exactly three new files plus the two requested edits in `src/worker_entry.js`; GitHub compare reported **4 changed paths, 371 additions / 0 deletions**:
+  - `src/backup_api.js` — new authenticated backup paging API for the 19-table allowlist; excludes secret-like panel_state keys and the backup index from paged exports; the only supported state write is key `d1_backup_index`; blob `22971e1436610e4e57ccb483f5c489a24b4c0e0b`, 151 lines.
+  - `tests/backup_api_check.mjs` — in-memory SQLite/D1-shim checks for auth, routing, invalid JSON/tables/cursors/limits, 1,200-row paging, missing tables, secret filtering, index state round-trip and size limit, DB failures, and allowlist exclusions; blob `7ffce7b57ad8da5439497146a55bf09e30eb2597`, 176 lines.
+  - `tests/test_backup_api.py` — Python unittest wrapper for the Node check; blob `d9295fbf45324534e63917215a6d53639701af90`, 39 lines.
+  - `src/worker_entry.js` — imports `handleBackupApi` and routes `/api/backup/*` to it; blob `5a65e47d739c46c2a303d0ae5ae00fba95e613cc`.
+  All four files were re-read from the branch and verified with exactly one trailing newline. The final compare contained only those four paths.
+- **All seven core PR checks on exact head `3155a3cec25222e0eacce559c5a4cb3d6eccdbbb` completed with success:**
+  - `brain-tests` — **success**, [run #47563561171](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47563561171).
+  - `checks` — **success**, [run #47563561085](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47563561085). Main Python suite ran 918 tests in 15.194s; `test_backup_api_checks (test_backup_api.BackupApiTest.test_backup_api_checks) ... ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47563561097](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47563561097).
+  - CodeQL — initially returned neutral because two default configurations were not found; a later re-read on the same head returned **success**, [check #145810267028](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145810267028), with output `No new alerts in code changed by this pull request` and zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47563559278](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47563559278).
+- **DeepSource:** no DeepSource check or alert was present in the PR check list; it is not counted as a pass.
+- **Automatic Deploy Worker:** [run #47563738078](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47563738078) completed with **success** on merge SHA `407381c2883424e164c5ffe02383122a79b7e9bf`. Cloudflare token validation and deployment both succeeded. Wrangler reported Worker `rubika-agent` deployed to `https://rubika-agent.h98609294.workers.dev`, schedule `*/30 * * * *`, and Version ID `73a0da1f-88da-4d63-97de-8dfc41be1271`. The deployment log showed `env.DB` bound to `rubika-agent-db` and `env.AI`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, or Rubika publishing setting was changed. The Worker deployment was triggered automatically by the merge push.
+
+---
+
 ## 2026-12-05 — D1 daily capacity guard PR #297 squash-merged; Worker deployed successfully
 
 - **Branch baseline / PR:** `feat/d1-guard` was opened against `main` SHA `2d96b52f6e057c3e945eda96e9016b45233efe9b`. [PR #297 — feat(d1): daily capacity guard, purge old log rows, owner warning at 70%](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/297) was squash-merged.
