@@ -1,3 +1,24 @@
+## 2026-12-05 — Storage vault manual smoke PR #288 squash-merged; seven core checks green
+
+- **PR / branch:** [PR #288 — test(storage): manual live vault smoke check](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/288) was squash-merged from `feat/storage-vault-smoke`. The branch started from `rubika-agent/main` SHA `2d47160e28be3f36ace6040c5807abad6d9a8d23`; final PR head: `1474b7ca416ed4316f1ab855f95d1e6c4cf884db`. Squash merge commit and resulting `rubika-agent/main` SHA: `b20b639362a7a7f73c16f5ce061b211e72bdc1f6`. PR #288 is closed/merged.
+- **Exact scope:** exactly these three NEW files were added, with no existing files changed:
+  - `.github/workflows/storage-vault-smoke.yml` — blob `fd3e5766d8dffe1ceb09e9e10fea1d7f4fe8dbec`.
+  - `agent/storage/vault_smoke.py` — blob `492c92fd1b2210d18af905d9f2082994d1abb2e6`.
+  - `tests/test_vault_smoke.py` — blob `700460e16fb4f25a90a6058e751f6a54e6c29b54`.
+  Re-read from the feature branch confirmed all three blob SHAs match the created blobs. Each file ends with exactly one newline. Commit message: `test(storage): manual live vault smoke check`.
+- **All seven core checks on exact PR head `1474b7ca416ed4316f1ab855f95d1e6c4cf884db` completed successfully:**
+  - `brain-tests` [run #47480427966](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47480427966) — **success**.
+  - `checks` [run #47480427977](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47480427977) — **success**.
+  - `console-browser-smoke` [run #47480427950](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47480427950) — **success**.
+  - CodeQL [check #145549967159](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145549967159) — final **success**, output: `No new alerts in code changed by this pull request`. It initially reported `neutral` while two configurations were missing, then one, and changed to success on re-read.
+  - `Analyze (actions)` [check #145549783663](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145549783663), `Analyze (javascript-typescript)` [check #145549783432](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145549783432), and `Analyze (python)` [check #145549783617](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145549783617) — all **success**.
+  No test failed and no traceback was reported on this head.
+- **External check suites at the merge inspection:** DeepSource (`deepsource.io`) remained **queued**, with no conclusion and no alert reported; Cloudflare Workers and Pages also remained **queued**. Neither is represented as a pass.
+- **Deploy Worker:** not required and not triggered. `.github/workflows/deploy-worker.yml` is push-to-main filtered to `src/**`, `wrangler.jsonc`, and the deploy workflow itself. This PR changed none of those paths; it changed only one workflow file unrelated to deployment and two Python files.
+- **Manual-smoke / safety boundary:** `storage-vault-smoke.yml` is `workflow_dispatch` only and was **not dispatched**. No workflow was manually dispatched or rerun. No secret values, repository variable values, gates, destinations, or Rubika settings were changed. The live vault upload/download/delete test was not performed by this task.
+
+---
+
 ## 2026-12-05 — Downloader random-cleanup flaky test PR #285 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #285 — test: prevent dl intake random cleanup flake](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/285) was squash-merged from `fix/dl-intake-flaky-random-cleanup-2026-12-05`. The branch head was `90f8fc92f45d0d8eecd8fda23c60518fda0017ea`; squash merge commit: `6499dfd49abf4f7581dacc878028d6f3b445ac1d`. PR #285 is closed/merged.
