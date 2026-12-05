@@ -1,3 +1,20 @@
+## 2026-12-05 — Storage Router A7a PR #286 opened; stopped on CodeQL configuration warning
+
+- **Branch / commits:** `feat/storage-router-a7a` contains the storage implementation commit `2313697e57605b0bdd024e93d3c70c2828958766` and test commit `a5f3c4be53add2364e3e4de780547b3776069880`. The test commit adds exactly one new file, `tests/test_storage_router.py`; its Git blob SHA is `f95b5c90e431858f99e939347f20d89fb524f38d` and was verified after reading it back from the branch.
+- **PR:** [#286 — test(storage): A7a router and vault tests](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/286), base `main`, head SHA `a5f3c4be53add2364e3e4de780547b3776069880`. PR remains **open and not merged**. The PR contains three paths relative to main: `agent/storage/rubika_vault.py`, `agent/storage/router.py`, and `tests/test_storage_router.py` (the first two came from the preceding implementation commit).
+- **Core checks observed on exact PR head:**
+  - `brain-tests`: **success**, workflow run [#47477705681](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47477705681).
+  - `Analyze (actions)`: **success**, job in workflow run [#47477702741](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47477702741).
+  - `CodeQL`: **neutral / warning**, check [#145541184726](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145541184726). Exact output: “Code scanning cannot determine the alerts introduced by this pull request, because 2 configurations present on refs/heads/main were not found: Default setup /language:javascript-typescript /language:python”. This is a configuration warning, not a specific vulnerability alert. Per owner instruction, stop here; do not merge and do not change code.
+  - `checks`: **in progress** at stop, workflow run [#47477705634](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47477705634).
+  - `console-browser-smoke`: **in progress** at stop, workflow run [#47477705683](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47477705683).
+  - `Analyze (javascript-typescript)` and `Analyze (python)`: **in progress** at stop, workflow run [#47477702741](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47477702741).
+- **External check suites at stop:** DeepSource (deepsource.io) was **queued**, with no conclusion or alert output; Cloudflare Workers and Pages was also queued. Do not treat either as passed.
+- **Deploy Worker:** **not needed** for this change. Read-only inspection of `.github/workflows/deploy-worker.yml` confirms its push trigger is restricted to `src/**`, `wrangler.jsonc`, and that workflow file; this PR changes only `agent/storage/**` and `tests/**`.
+- **Workflow / settings boundary:** checks were started automatically by opening the PR. No workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker deployment, or Rubika message/publishing action was changed or initiated. The feature branch and PR remain open pending owner review of the CodeQL configuration warning.
+
+---
+
 ## 2026-12-05 — Downloader random-cleanup flaky test PR #285 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #285 — test: prevent dl intake random cleanup flake](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/285) was squash-merged from `fix/dl-intake-flaky-random-cleanup-2026-12-05`. The branch head was `90f8fc92f45d0d8eecd8fda23c60518fda0017ea`; squash merge commit: `6499dfd49abf4f7581dacc878028d6f3b445ac1d`. PR #285 is closed/merged.
