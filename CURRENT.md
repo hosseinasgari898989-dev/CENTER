@@ -1,3 +1,26 @@
+## 2026-12-05 — Daily D1 vault backup and restore SQL generator PR #299 squash-merged
+
+- **Branch baseline / PR:** `feat/d1-backup-job` was created from latest `rubika-agent/main` SHA `407381c2883424e164c5ffe02383122a79b7e9bf`. [PR #299 — feat(d1): daily D1 backup to the vault channel and restore SQL generator](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/299) was squash-merged.
+- **PR head / merge:** final PR head `d92606180cb1e3d2daede95188591ba496d4caad`; squash merge commit and resulting `rubika-agent/main` SHA: `e45309668c1482fe35d4852bbf9201472c253458`. PR state is closed/merged; main was re-read and matched the merge SHA.
+- **Exact scope:** exactly five new files, **780 additions / 0 deletions**, with no existing files changed:
+  - `agent/storage/d1_backup.py` — daily 19-table D1 export using the authenticated backup paging/state API, gzip compression, Rubika vault upload, and a seven-entry retention index; blob `33dcfab00859677da08eda782aeef94bdd6ee3c7`, 236 lines.
+  - `agent/storage/d1_restore.py` — validates a backup document and generates reviewable SQL to stdout; never connects to or executes against a database; blob `25b36deb05ff0257c7296b7b2fd060bf1a759030`, 134 lines.
+  - `tests/test_d1_backup.py` — backup paging, upload, retention, failure, size-limit and safe-output tests; blob `3e4df4b816c2892789e796e1fa76a4a8010cc1b7`, 250 lines.
+  - `tests/test_d1_restore.py` — SQL quoting, allowlist/name validation, table filter, SQLite round-trip and CLI tests; blob `4c6068cd0f38a140d2add3dccb86c29ac7a7226a`, 125 lines.
+  - `.github/workflows/d1-backup.yml` — daily schedule at 03:17 UTC; blob `a909c571c145ee6b4d129ced54a5d813b288b7ef`, 35 lines.
+  All five files were re-read from the feature branch; every blob SHA matched and every file ended with exactly one newline. The final compare contained only those five paths.
+- **All seven core PR checks on exact head `d92606180cb1e3d2daede95188591ba496d4caad` completed with success:**
+  - `brain-tests` — **success**, [run #47564367114](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47564367114).
+  - `checks` — **success**, [run #47564367061](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47564367061). Main Python suite ran 940 tests in 18.337s; result `OK (skipped=1)`. All 15 `test_d1_backup` cases and all 7 `test_d1_restore` cases reported `ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47564367064](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47564367064).
+  - CodeQL — initially returned neutral while default configurations were settling; a later re-read on the same head returned **success**, [check #145812817908](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145812817908), with output `No new alerts in code changed by this pull request`.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47564365197](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47564365197).
+- **DeepSource:** no DeepSource check or alert was present in the PR check list or commit status; it is not counted as a pass.
+- **Deploy Worker:** **not required and not triggered**. The PR changed only Python source/tests and `.github/workflows/d1-backup.yml`; no `src/**`, `wrangler.jsonc`, or `.github/workflows/deploy-worker.yml` path changed. The Deploy Worker push filter was verified to include only those three path groups, and no Deploy Worker run appeared for merge SHA `e45309668c1482fe35d4852bbf9201472c253458`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun; the new daily backup workflow itself was not manually triggered. No secret, variable, gate, destination, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — Daily vault backup API PR #298 squash-merged; Worker deployed successfully
 
 - **Branch baseline / PR:** `feat/d1-backup-worker` was created from latest `rubika-agent/main` SHA `134e9bc89696a49bd13b5dc1176082a59d879742`. [PR #298 — feat(d1): backup API for the daily vault backup](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/298) was squash-merged.
