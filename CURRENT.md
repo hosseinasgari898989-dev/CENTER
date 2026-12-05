@@ -1,3 +1,19 @@
+## 2026-12-05 — yt-dlp float and Termux official mirror fallback PR #290 squash-merged; all seven core checks green
+
+- **PR / branch:** [PR #290 — Fix yt-dlp floating version and Termux mirror fallback](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/290) was squash-merged from `fix/ytdlp-float-termux-mirror`. The branch started from `rubika-agent/main` SHA `cb45fb5547c2ff84241890359aa9fe42a0935458`; final PR head was `735fb8cf921a63bf1c34a8f6b128aaaf9c1ff3a2`; squash merge commit and resulting `rubika-agent/main` SHA: `59a5201032acdde6f053e10b8f8c1239e482fdbf`. PR #290 is closed/merged.
+- **Exact scope:** exactly these seven files changed, with 43 additions and 8 deletions: `requirements-lock.txt`, `requirements.txt`, `.github/workflows/mob-x-free-live-check.yml`, `.github/workflows/termux-docker-discovery.yml`, `.github/workflows/termux-docker-smoke.yml`, `termux/pkg_index_retry.sh`, and `tests/test_termux_pkg_index_retry.py`. The lock no longer pins yt-dlp; `requirements.txt` now requires `yt-dlp>=2026.8.19`; the three requested workflow installs use unpinned `yt-dlp`. The Termux retry script falls back to the two requested official mirrors on retry attempts one and two. The test helper accepts an optional `PREFIX`, and the two requested mirror fallback/preservation tests were added. The PR diff was re-read and matched the requested edits; no other path changed.
+- **All seven core checks on exact head `735fb8cf921a63bf1c34a8f6b128aaaf9c1ff3a2` completed with success:**
+  - `brain-tests` — success, [run #47503902992](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47503902992), check #145623772637.
+  - `checks` — success, [run #47503902973](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47503902973), check #145623772531. Unit tests, subtitle tools, Mob X subtitle pipeline, audio decode, speech gate, Cloudflare Worker unit tests, and self-test all succeeded. The live Worker smoke and Rubika credential verification steps were skipped.
+  - `console-browser-smoke` — success, [run #47503902975](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47503902975), check #145623774113.
+  - CodeQL — initially reported neutral while two language configurations were not found; a later re-read on the same head showed **success**, check #145623930495, with zero annotations. No CodeQL alert was reported in the final check result.
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all success in workflow run [#47503901114](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47503901114); checks #145623769955, #145623770105, and #145623770118 respectively.
+- **DeepSource:** no DeepSource check appeared in the PR check list; it is not counted as passed. No DeepSource alert was returned.
+- **Deploy Worker:** not needed. The deploy workflow's `push` path filter is limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none of the seven changed files match.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. The PR triggered the normal automatic PR checks only. No secret, variable, gate, destination, Worker source, or Rubika publishing/message action was changed or initiated.
+
+---
+
 ## 2026-12-05 — Downloader random-cleanup flaky test PR #285 squash-merged; all seven core checks green
 
 - **PR / branch:** [PR #285 — test: prevent dl intake random cleanup flake](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/285) was squash-merged from `fix/dl-intake-flaky-random-cleanup-2026-12-05`. The branch head was `90f8fc92f45d0d8eecd8fda23c60518fda0017ea`; squash merge commit: `6499dfd49abf4f7581dacc878028d6f3b445ac1d`. PR #285 is closed/merged.
