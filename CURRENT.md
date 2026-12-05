@@ -10,6 +10,7 @@
   - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all success in workflow run [#47503901114](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47503901114); checks #145623769955, #145623770105, and #145623770118 respectively.
 - **DeepSource:** no DeepSource check appeared in the PR check list; it is not counted as passed. No DeepSource alert was returned.
 - **Deploy Worker:** not needed. The deploy workflow's `push` path filter is limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none of the seven changed files match.
+- **Post-merge automatic health smoke:** [run #47504027517](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47504027517) completed with success. Its only operational step was the read-only `Verify deployed Worker health and D1 connection`; this is not a Worker deployment. No `Deploy Worker` run was triggered.
 - **Workflow / settings boundary:** no workflow was manually dispatched or rerun. The PR triggered the normal automatic PR checks only. No secret, variable, gate, destination, Worker source, or Rubika publishing/message action was changed or initiated.
 
 ---
