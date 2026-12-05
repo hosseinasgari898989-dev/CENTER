@@ -1,3 +1,26 @@
+## 2026-12-05 — D1 vault-backup Actions expression fix PR #300 squash-merged
+
+- **Branch baseline / PR:** `fix/d1-backup-env-expressions` was created from `rubika-agent/main` SHA `e45309668c1482fe35d4852bbf9201472c253458`. [PR #300 — fix(d1-backup): remove escaping from Actions expressions](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/300) was squash-merged after all seven required checks succeeded.
+- **PR head / merge:** final PR head `06bb7d285f0e73867545ef8196db336d23c68462`; squash merge commit and resulting `rubika-agent/main` SHA: `2dce2329a1c2d04063addd9a447398d5910d20b4`. PR is closed/merged; main was re-read and matched the merge SHA.
+- **Exact scope:** exactly one existing file changed, **3 additions / 3 deletions**: `.github/workflows/d1-backup.yml`. Only the unintended leading backslash was removed from these three GitHub Actions expressions:
+  - `AGENT_API_TOKEN: ${{ secrets.AGENT_API_TOKEN }}`
+  - `RUBIKA_TOKEN: ${{ secrets.RUBIKA_TOKEN }}`
+  - `STORAGE_PROVIDERS_JSON: ${{ vars.STORAGE_PROVIDERS_JSON || '' }}`
+  All three old lines matched exactly once before editing; all three corrected lines appear exactly once after editing. Post-merge compare showed only this one path.
+- **All seven required PR checks on exact head `06bb7d285f0e73867545ef8196db336d23c68462` completed with success:**
+  - `brain-tests` — **success**, [run #47565637387](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47565637387).
+  - `checks` — **success**, [run #47565637408](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47565637408).
+  - `console-browser-smoke` — **success**, [run #47565637419](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47565637419).
+  - CodeQL — **success**, [check #145816851090](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145816851090); output: `No new alerts in code changed by this pull request`.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47565634844](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47565634844).
+- **External check suites:** Cloudflare Workers and Pages and DeepSource were still **queued** with zero check runs at the final pre-merge review; they are not counted as passes.
+- **Deploy Worker:** **not required and not triggered**. The Deploy Worker push filter includes only `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; this PR changed none of those paths. The post-merge Actions run list contained no Deploy Worker run.
+- **D1 backup execution:** the workflow was **not manually dispatched or rerun**. Its triggers are the daily schedule and `workflow_dispatch`; merging the workflow-file fix did not run the D1 backup. No backup upload or Rubika vault message was initiated.
+- **Settings boundary:** no GitHub Secret, Variable, D1 data, Rubika destination, Worker configuration, gate, or publishing state was changed.
+- **Rollback:** this squash merge can be reversed safely with a separate Git revert commit; no history rewrite or force-push is needed.
+
+---
+
 ## 2026-12-05 — Daily D1 vault backup and restore SQL generator PR #299 squash-merged
 
 - **Branch baseline / PR:** `feat/d1-backup-job` was created from latest `rubika-agent/main` SHA `407381c2883424e164c5ffe02383122a79b7e9bf`. [PR #299 — feat(d1): daily D1 backup to the vault channel and restore SQL generator](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/299) was squash-merged.
