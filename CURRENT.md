@@ -1,3 +1,24 @@
+## 2026-12-05 — Media probe whitespace parsing and Cobalt HTTP 400 error details PR #294 squash-merged; all seven core checks green
+
+- **Branch baseline:** `fix/media-probe-split-cobalt-error` was created from the latest `rubika-agent/main` SHA `b64731ef4ffa3f9c46d18e238db2c6649b0278d6`.
+- **PR / merge:** [PR #294 — Fix media probe URL splitting and Cobalt error reporting](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/294) was squash-merged. Commit message: `fix(media-probe): split links on whitespace and keep Cobalt error codes`. Final PR head: `d534410339ff2ce6a8bb0b9264a45425cf34c48c`; squash merge commit and resulting `rubika-agent/main` SHA: `27c39a46139c1a0baea6882010df73f7339a3aa1`.
+- **Exact scope:** exactly three existing files changed, **18 additions / 9 deletions**:
+  - `.github/workflows/media-probe.yml` — blob `d3e96383326850dc1ba3381dfb67ec5b05b99da5`
+  - `agent/source/media_probe.py` — blob `30a6ffbcd1939426d206f29bdbe6a6883d450eeb`
+  - `tests/test_media_probe.py` — blob `0e5e2f5c71bb013d58fcd1af828c57f212f313d7`
+  The requested parsing change now splits on whitespace and commas; the Cobalt probe preserves structured JSON error details even when the response is HTTP 400; tests cover both cases; the workflow input description now says links may be separated by spaces. The diff was re-read, and all three main-branch blob SHAs match the final PR head. No other path changed.
+- **All seven core checks on exact PR head `d534410339ff2ce6a8bb0b9264a45425cf34c48c` completed with success:**
+  - `brain-tests` — **success**, [run #47510415209](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47510415209), check #145644144766.
+  - `checks` — **success**, [run #47510415218](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47510415218), check #145644144968. Unit tests, subtitle tools tests, Mob X subtitle pipeline tests, audio decode tests, speech gate tests, Cloudflare Worker unit tests, and self-test completed successfully; live Worker smoke and bot/channel credential verification were skipped by workflow conditions.
+  - `console-browser-smoke` — **success**, [run #47510415206](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47510415206), check #145644144977.
+  - CodeQL — initially **neutral** because two language configurations were reported missing; a later re-read on the same head showed **success**, check #145644267376, with zero annotations and no alert.
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all **success** in workflow run [#47510414305](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47510414305); checks #145644144881, #145644144696, and #145644144909 respectively.
+- **DeepSource / external checks:** DeepSource remained **queued**, with no check-run conclusion or alert returned; it is not counted as a pass. Cloudflare Workers and Pages also remained queued and are not among the seven core checks.
+- **Deploy Worker:** not needed. Its push path filter is limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none of the three changed paths match.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun; only the normal automatic PR checks ran. No secret, variable, gate, destination, Worker source, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — Media probe manual evidence PR #293 squash-merged; all seven core checks green
 
 - **Branch baseline:** feat/media-probe was created from the latest rubika-agent/main SHA a0e2f744964a1ee4260abb56e51d86e3783b1d3d.
