@@ -1,3 +1,27 @@
+## 2026-12-05 — Cobalt photo-post downloader PR #296 squash-merged; all seven core checks green; Worker deploy not required
+
+- **Branch baseline:** `feat/dl-photo-python` was created from the latest `rubika-agent/main` SHA `af1a9dc555a201a12d35c662adabdf51874a7836`.
+- **PR / merge:** [PR #296 — feat(dl): photo posts (Instagram carousels, TikTok slideshows) through Cobalt](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/296) was squash-merged. Final PR head: `bbdfb34c0ea688f85e56d874c7c9b386422bbcfb`; squash merge commit and resulting `rubika-agent/main` SHA: `8b573aa48cf709e7212808891cde13f3e669e72a`.
+- **Exact scope:** exactly two new files and three existing files changed, **418 additions / 3 deletions**:
+  - `agent/source/media_photos.py` — new Cobalt-backed photo-post fetcher; blob `a36cc7d360c04429626b05e7495836aa3911f9dc`, 146 lines.
+  - `tests/test_media_photos.py` — new helper/start/fetch tests; blob `dae1a39b834400a115ce5ed028379a4bafccd483`, 152 lines.
+  - `agent/source/media_download.py` — photo-post classification and separate multi-image upload flow; blob `bc7005998a544f00e90a1cbb076d674f532dee77`.
+  - `tests/test_media_download.py` — classification and photo-process regression coverage; blob `bb97c69a59863f2114c60071ffc50ac3765712f4`.
+  - `.github/workflows/media-download.yml` — Node.js 22, pnpm 9.6.0, pinned Cobalt checkout, requests install, workflow name and timeout updates; blob `375c86c74626a9adda987265e0124dac4465f6c0`.
+  Both new files were verified to end with exactly one newline. All ten OLD-text edit anchors were checked to occur exactly once before changes. The final compare contained only these five paths.
+- **All seven core PR checks on exact head `bbdfb34c0ea688f85e56d874c7c9b386422bbcfb` completed with success:**
+  - `brain-tests` — **success**, [run #47532511227](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47532511227).
+  - `checks` — **success**, [run #47532511266](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47532511266). Main Python suite ran 916 tests successfully; the log explicitly shows all 14 `test_media_photos` tests passed. Additional subtitle/audio/Worker checks and self-test also completed successfully; live Worker smoke and Rubika credential verification were skipped by workflow conditions.
+  - `console-browser-smoke` — **success**, [run #47532511222](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47532511222).
+  - CodeQL — initially **neutral** while the two default language configurations were unavailable; a later re-read on the same head returned **success**, [check #145712757705](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145712757705), with zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47532508948](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47532508948).
+- **DeepSource:** no DeepSource check run or alert was present in the PR check list; it is not counted as a pass. No real CodeQL alert was reported in the final CodeQL check.
+- **Non-failing test warnings:** the log includes Python `ResourceWarning` messages for unclosed temporary image-file writers in the supplied test helpers; the unit suite still completed successfully. No test traceback or failed test was reported.
+- **Deploy Worker:** **not required and not triggered**. The PR changed only Python source/tests and `.github/workflows/media-download.yml`; it changed no `src/**`, `wrangler.jsonc`, or `.github/workflows/deploy-worker.yml`. The current Deploy Worker workflow's push path filter is limited to those three paths, and no Deploy Worker run appeared for merge SHA `8b573aa48cf709e7212808891cde13f3e669e72a`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — TikTok photo-post intake and no-cache handling PR #295 squash-merged; all seven core checks green; Worker deployed
 
 - **Branch baseline:** `feat/dl-photo-worker` was created from the latest `rubika-agent/main` SHA `b6cef0526b9a11472f88efc7ca5eca2ec0bf04be` at branch creation.
