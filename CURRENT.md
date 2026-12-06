@@ -1,3 +1,24 @@
+## 2026-12-06 — Song source manual evidence probe PR #301 squash-merged
+
+- **Branch baseline / PR:** `feat/song-probe` was created from latest `rubika-agent/main` SHA `aaf936eb0aed34ffaecddbf3f79d660ad7002a38`. [PR #301 — feat(song): manual evidence probe for song sources](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/301) was squash-merged after all seven required core checks succeeded.
+- **PR head / merge:** final PR head `6f75c14ae08e0d25e8f0556dd984aeb577256789`; squash merge commit and resulting `rubika-agent/main` SHA: `332b0acb978a038e647c6ca80c60e01a168441c5`. PR is closed/merged; main was re-read and matched the merge SHA.
+- **Exact scope:** exactly three new files, **433 additions / 0 deletions**, with no existing files changed:
+  - `agent/source/song_probe.py` — manual yt-dlp source delivery probe, optional temporary Cobalt attempt, sample metadata and optional Shazam recognition; blob `a9f3db0826ed8375cdee2dc33ca212de77b34177`, 191 lines.
+  - `.github/workflows/song-probe.yml` — manual-only `workflow_dispatch` workflow; blob `76c4ea52c27e4860738850aa66589c397e8d132b`, 110 lines.
+  - `tests/test_song_probe.py` — focused probe/source/Cobalt/sample tests; blob `9c84f652c90c96ac99b63aeefc524d74e41c9400`, 132 lines.
+  All three files were re-read from the feature branch and again from main. Each ends with exactly one newline and the blob SHAs match. The YAML was independently re-read from GitHub after push and after merge; it contains **zero backslash characters**. The pre-merge and post-merge compares showed only these three paths.
+- **All seven core PR checks on exact head `6f75c14ae08e0d25e8f0556dd984aeb577256789` completed with success:**
+  - `brain-tests` — **success**, [run #47622187276](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47622187276).
+  - `checks` — **success**, [run #47622187332](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47622187332). Main Python suite ran 951 tests in 23.143s; all 11 `test_song_probe` tests reported `ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47622187331](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47622187331).
+  - CodeQL — initially **neutral**; a later re-read on the same head returned **success**, [check #145995666594](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/145995666594), output: `No new alerts in code changed by this pull request`, zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47622184986](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47622184986).
+- **External check suites:** Cloudflare Workers and Pages and DeepSource remained **queued**, with no check runs or alert details available at the final pre-merge read; they are not counted as passes.
+- **Deploy Worker:** **not required and not triggered**. The PR changed only Python source/tests and the manual song-probe workflow. The Deploy Worker push filter covers only `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none changed. The Actions run list for merge SHA `332b0acb978a038e647c6ca80c60e01a168441c5` contained no Deploy Worker run.
+- **Workflow / settings boundary:** the song-probe workflow was not manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-05 — D1 vault-backup Actions expression fix PR #300 squash-merged
 
 - **Branch baseline / PR:** `fix/d1-backup-env-expressions` was created from `rubika-agent/main` SHA `e45309668c1482fe35d4852bbf9201472c253458`. [PR #300 — fix(d1-backup): remove escaping from Actions expressions](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/300) was squash-merged after all seven required checks succeeded.
