@@ -1,3 +1,23 @@
+## 2026-12-06 — Song finder CodeQL fix PR #303 squash-merged
+
+- **Requested exact edits:** On the existing branch `feat/song-finder-module` / [PR #303](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/303), both OLD texts in `tests/test_song_finder.py` were verified to occur exactly once before editing. Only these two replacements were made:
+  - Added `from urllib.parse import urlparse` immediately after `from unittest import mock`.
+  - Replaced `if "api.deezer.com" in url:` with `if urlparse(url).hostname == "api.deezer.com":`.
+  No other code edits were made. The resulting file was re-read from GitHub; the new import and exact hostname condition each occur once, the old condition occurs zero times, and the file retains its trailing newline.
+- **Commit / branch:** commit `d2913a816f3f1741ee02e47ced485fabc0ff8318` on the same branch, message `test(song): compare the Deezer host exactly (CodeQL py/incomplete-url-sanitization)`. The commit diff contains exactly one file, `tests/test_song_finder.py`, with exactly one import addition and one condition replacement.
+- **PR / merge:** [PR #303 — feat(song): song_finder module (identify and fetch the real audio file)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/303) was **squash-merged** after all seven core checks succeeded on exact head `d2913a816f3f1741ee02e47ced485fabc0ff8318`. Squash merge commit and resulting `rubika-agent/main` SHA: `f2899c5a61cbb2c46f690300398827cb7fcc8a2d`; main was re-read and matched the merge SHA. PR changed exactly two paths: `agent/source/song_finder.py` and `tests/test_song_finder.py`; 834 additions / 0 deletions.
+- **All seven core checks on exact head `d2913a816f3f1741ee02e47ced485fabc0ff8318` completed with success:**
+  - `brain-tests` — **success**, [run #47680180172](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47680180172).
+  - `checks` — **success**, [run #47680179962](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47680179962). Main Python suite ran 988 tests in 14.517s (`OK (skipped=1)`); all 33 `test_song_finder` test cases reported `ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47680180050](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47680180050).
+  - CodeQL — initially **neutral** because two default configurations were not found; a subsequent re-read returned **success**, [check #146179318408](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/146179318408), output: `No new alerts in code changed by this pull request`, zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47680172765](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47680172765).
+- **DeepSource:** no separate DeepSource check/status context or alert was present in the inspected check-run and commit-status lists; it is not counted as a pass.
+- **Deploy Worker:** **not required and not triggered**. The Deploy Worker workflow push filter includes only `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; neither changed path matches. The post-merge push-run list for merge SHA `f2899c5a61cbb2c46f690300398827cb7fcc8a2d` contained Cloud bootstrap checks and Console Playwright only, with no Deploy Worker run.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-06 — Song finder module PR #303 opened; stopped on CodeQL alert
 
 - **Branch baseline / PR:** `feat/song-finder-module` was created from latest `rubika-agent/main` SHA `c5e53d223b7ab78fae2a1d98bb6d0edff0e082d9`. [PR #303 — feat(song): song_finder module (identify and fetch the real audio file)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/303) is **open and not merged**.
