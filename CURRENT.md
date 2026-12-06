@@ -1,3 +1,23 @@
+## 2026-12-06 — Song finder module PR #303 opened; stopped on CodeQL alert
+
+- **Branch baseline / PR:** `feat/song-finder-module` was created from latest `rubika-agent/main` SHA `c5e53d223b7ab78fae2a1d98bb6d0edff0e082d9`. [PR #303 — feat(song): song_finder module (identify and fetch the real audio file)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/303) is **open and not merged**.
+- **Commit / head:** one commit `d707d6ae4e6b2cd4e8da0796427aa94197b553ee`, message `feat(song): song_finder module (identify and fetch the real audio file)`.
+- **Exact scope:** compare against main shows exactly two new files, **833 additions / 0 deletions**, no existing app files changed:
+  - `agent/source/song_finder.py` — blob `cc5a33827fb234b175e6cf06cccb5be45ddb7e47`, 433 lines.
+  - `tests/test_song_finder.py` — blob `220ba11c7d7acd49941247c7a2271dae986ff493`, 400 lines.
+  Both files were re-read from the branch; their Git blob SHAs matched the created blobs and each ends with exactly one newline.
+- **Seven core checks on exact head `d707d6ae4e6b2cd4e8da0796427aa94197b553ee`:**
+  - `brain-tests` — **success**, [run #47679443661](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47679443661).
+  - `checks` — **success**, [run #47679443595](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47679443595). Main Python suite ran 988 tests in 18.261s (`OK (skipped=1)`); all 33 `test_song_finder` tests reported `ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47679443734](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47679443734).
+  - CodeQL — initially **neutral** while default configurations were missing; subsequent re-read reported **failure** due to one new **High** severity alert, [check #146177031166](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/146177031166). Rule: `py/incomplete-url-sanitization`; title: `Incomplete URL substring sanitization`; annotation: `tests/test_song_finder.py:103`; message: `The string api.deezer.com may be at an arbitrary position in the sanitized URL.` The highlighted test-double condition is `if "api.deezer.com" in url:`. No code was changed after this alert. PR merge was stopped as requested.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47679440064](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47679440064).
+- **DeepSource:** no separate DeepSource alert/check was present in the inspected check-run/status list before stopping; not counted as a pass.
+- **Deploy Worker:** **not required and not triggered**; the PR is Python-only and changes no Worker source/configuration.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-06 — Song probe V2 PR #302 squash-merged
 
 - **Branch baseline / PR:** `feat/song-probe-v2` was created from latest `rubika-agent/main` SHA `993216e40aa7f01df14c5d1c26b79872ff40096f`. [PR #302 — feat(song): probe v2 with ffmpeg and non-YouTube sources](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/302) was squash-merged after all seven required core checks succeeded.
