@@ -1,3 +1,24 @@
+## 2026-12-06 — Song probe V2 PR #302 squash-merged
+
+- **Branch baseline / PR:** `feat/song-probe-v2` was created from latest `rubika-agent/main` SHA `993216e40aa7f01df14c5d1c26b79872ff40096f`. [PR #302 — feat(song): probe v2 with ffmpeg and non-YouTube sources](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/302) was squash-merged after all seven required core checks succeeded.
+- **PR head / merge:** feature commit and final PR head `af53d44bb1b6e0b7d8cb792a4ff903ebafa78220`; squash merge commit and resulting `rubika-agent/main` SHA `f2f2f0a56cd7d798bd167a08948d86430ed5320a`. PR #302 is merged; main was re-read and matched the merge SHA.
+- **Exact scope:** exactly three existing files changed, **174 additions / 2 deletions**:
+  - `.github/workflows/song-probe.yml` — added the ffmpeg installation step before tool-version output; blob `74b4d2704c9ff280ac62bc9281a4cba57f9ab858`.
+  - `agent/source/song_probe.py` — added read-only byte-count probes for Deezer preview, Saavn, Piped, and Invidious; streamed chunks are counted and not saved; blob `1dfa969f252245c2bea64728c6945f1c91f4d3fa`.
+  - `tests/test_song_probe.py` — added routed HTTP fake-session coverage and expanded run-output assertions; blob `6229bba33b076ee1ae433833ac045a9fbe15cd24`.
+  All requested OLD anchors were verified to occur exactly once before editing. The pre-merge and post-merge compares show only these three paths. All three files were re-read from GitHub and end with exactly one newline. The YAML was re-read after editing and after merge: **zero backslashes**, one ffmpeg step, and all eight `${{` expressions preserved.
+- **All seven core PR checks on exact head `af53d44bb1b6e0b7d8cb792a4ff903ebafa78220` completed with success:**
+  - `brain-tests` — **success**, [run #47646765640](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47646765640).
+  - `checks` — **success**, [run #47646765751](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47646765751). Main Python suite ran 958 tests; all 18 `test_song_probe` cases reported `ok`; no traceback or failed test.
+  - `console-browser-smoke` — **success**, [run #47646765528](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47646765528).
+  - CodeQL — initially **neutral**; a later re-read on the same head returned **success**, [check #146073597128](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/146073597128), output: `No new alerts in code changed by this pull request`, zero annotations.
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all **success** in [run #47646762669](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47646762669).
+- **DeepSource:** no separate DeepSource check or status context was present in the final PR check/status lists; it is not counted as a pass and no alert was reported.
+- **Deploy Worker:** **not required and not triggered**. The Deploy Worker push filter covers only `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`; none changed. The post-merge push-run list contained Cloud bootstrap checks and Console Playwright only, with no Deploy Worker run.
+- **Workflow / settings boundary:** `song-probe.yml` remains manual-only (`workflow_dispatch`) and was not manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-06 — Song source manual evidence probe PR #301 squash-merged
 
 - **Branch baseline / PR:** `feat/song-probe` was created from latest `rubika-agent/main` SHA `aaf936eb0aed34ffaecddbf3f79d660ad7002a38`. [PR #301 — feat(song): manual evidence probe for song sources](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/301) was squash-merged after all seven required core checks succeeded.
