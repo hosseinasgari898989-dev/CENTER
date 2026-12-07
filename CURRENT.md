@@ -1,3 +1,25 @@
+## 2026-12-07 — Song Worker PR #304 opened; stopped on failing unit tests
+
+- **Branch / base / commit:** `feat/song-worker` was created from `rubika-agent/main` SHA `8b9b944804d3303691b6d0b8e352685decbc30de`. Commit: `19a2ed754fd90e9e4e71e1ad6a3af884b933e9bf`, message `feat(song): // song finder Worker side (intake, API, limits, real progress)`.
+- **Exact requested scope:** exactly 9 new files and 4 modified files (13 paths total). All 8 OLD edit anchors occurred exactly once before replacement; each replacement occurred exactly once. The 9 new files were re-read from the branch: all Git blob SHAs matched the created blobs and each file had exactly one trailing newline.
+- **PR:** [#304 — feat(song): // song finder Worker side (intake, API, limits, real progress)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/304), base `main`, exact head `19a2ed754fd90e9e4e71e1ad6a3af884b933e9bf`; **open, not merged**.
+- **Seven core checks observed on that exact head before stopping:**
+  - `brain-tests` — **success**.
+  - `checks` — **failure**; Actions run [#47809830243](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/47809830243).
+  - `console-browser-smoke` — **pending** at the stopping snapshot.
+  - CodeQL — **neutral** on both reads; summary says two default configurations were not found (`/language:javascript-typescript` and `/language:python`), with zero annotations. This is not a reported alert finding.
+  - `Analyze (actions)` — **success**.
+  - `Analyze (javascript-typescript)` — **pending** at the stopping snapshot.
+  - `Analyze (python)` — **pending** at the stopping snapshot.
+- **Exact test failures from the `checks` run:** the Python suite ran 991 tests and ended `FAILED (failures=2, skipped=1)`.
+  1. `tests/test_song_api.py::SongApiTest.test_node_checks`: `tests/song_api_check.mjs:148` produced `SyntaxError: Unexpected token ')'` while parsing the `for (const [label, body] of ...` validation loop. Python traceback location: `tests/test_song_api.py:20`, `self.assertEqual(res.returncode, 0, res.stdout + res.stderr)`.
+  2. `tests/test_song_links.py::SongLinksTest.test_node_checks`: assertion output `FAIL: text without link refused with a reason`; `1 of 44 checks failed`. Python traceback location: `tests/test_song_links.py:20`, same `assertEqual`.
+  - A subsequent artifact step also reported no files for `/home/runner/work/_temp/subtitle-layout-matrix/*.png`; this is an additional job error, not another Python test.
+- **Action taken:** stopped immediately after observing the test failure; no code was changed after the failure and PR #304 was not merged. Because it was not merged, the automatic Deploy Worker run has not been triggered/checked yet.
+- **Settings/workflow boundary:** no workflow was manually dispatched or rerun; no secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated. DeepSource did not appear as a separate check in the inspected check-run list and is not reported as passed.
+
+---
+
 ## 2026-12-06 — Song finder CodeQL fix PR #303 squash-merged
 
 - **Requested exact edits:** On the existing branch `feat/song-finder-module` / [PR #303](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/303), both OLD texts in `tests/test_song_finder.py` were verified to occur exactly once before editing. Only these two replacements were made:
