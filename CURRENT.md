@@ -1,3 +1,27 @@
+## 2026-12-08 — Song Worker PR #304 targeted fixes; stopped on CodeQL alert
+
+- **Branch / commit:** Existing branch `feat/song-worker`; parent `19a2ed754fd90e9e4e71e1ad6a3af884b933e9bf`. Created commit `b46ad22fa694c42527a0d56dbfc0eea1e8ec4843` with the exact requested message: `fix(song): close the array bracket in the API test; text without a link gets an invalid_link reply`.
+- **Exact edits:** Both OLD anchors were verified to occur exactly once before editing. Replaced only:
+  - `tests/song_api_check.mjs`: `["non-string file_id", { file_id: 5 }]) {` → `["non-string file_id", { file_id: 5 }]]) {`.
+  - `src/song_links.js`: `if (!r || !r.request) return null;` → the requested object return with `reason: "invalid_link"`.
+  Both files were re-read from the new commit: each new text is present and each OLD text is absent.
+- **Commit scope:** GitHub reports exactly two changed paths: `src/song_links.js` and `tests/song_api_check.mjs`. No other code path was changed.
+- **PR:** [#304](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/304) remains **open, not merged**; head is exactly `b46ad22fa694c42527a0d56dbfc0eea1e8ec4843`.
+- **Seven core checks observed on that exact head:**
+  - `brain-tests` — **success**, [run #48003420004](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48003420004).
+  - `checks` — **success**, [run #48003419905](https://github.com/hosseinasgara898989-dev/rubika-agent/actions/runs/48003419905). No test failure or traceback was reported.
+  - `console-browser-smoke` — **pending** (still in progress at the stop snapshot), [run #48003419996](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48003419996).
+  - `CodeQL` — **failure**, one annotation, check [#147264051720](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/147264051720).
+  - `Analyze (actions)` — **success**.
+  - `Analyze (javascript-typescript)` — **success**.
+  - `Analyze (python)` — **success**.
+- **Exact CodeQL blocker:** Rule/title `Incomplete URL substring sanitization`; path `tests/song_intake_check.mjs`, line 36; code: `if (String(url).includes("api.github.com")) {`. GitHub Advanced Security's PR annotation says: `'api.github.com' can be anywhere in the URL, and arbitrary hosts may come before or after it.` [Code-scanning alert #20](https://github.com/hosseinasgari898989-dev/rubika-agent/security/code-scanning/20). This is outside the two authorized edits and was not changed.
+- **DeepSource:** No separate DeepSource check or alert was present in the inspected check-run / PR discussion data; it is not counted as passed.
+- **Decision / deployment:** Stopped on the CodeQL failure as instructed; PR was **not** squash-merged. Because there was no merge, the automatic Deploy Worker run has not been triggered or checked. The PR changes `src/**`, so the deploy workflow remains expected only after a future merge.
+- **Workflow / settings boundary:** No workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-07 — Song Worker PR #304 opened; stopped on failing unit tests
 
 - **Branch / base / commit:** `feat/song-worker` was created from `rubika-agent/main` SHA `8b9b944804d3303691b6d0b8e352685decbc30de`. Commit: `19a2ed754fd90e9e4e71e1ad6a3af884b933e9bf`, message `feat(song): // song finder Worker side (intake, API, limits, real progress)`.
