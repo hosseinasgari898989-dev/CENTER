@@ -1,3 +1,19 @@
+## 2026-12-08 — Song Runner PR #305 squash-merged
+
+- **Pre-merge gate re-read:** Immediately before merge, PR #305 was open, not draft, mergeable, and its head was exactly `b70c88a054b4d879c5310d5d3d0bd9c19a0d9194`. All seven requested checks on that exact head were completed with **success**: `brain-tests`, `checks`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Branch / history:** Existing branch `feat/song-runner`; no new branch or PR. The three commits on the PR branch were:
+  - `c64bcdfdebb16c6094dab95254ef14b8fe947d48` — `feat(song): song runner (Python job + workflow)`.
+  - `faffce4b5e83a8f2c66202ff21e6dd976b589010` — `test(song): build the NUL test input with chr(0) instead of a raw byte`.
+  - `b70c88a054b4d879c5310d5d3d0bd9c19a0d9194` — `test(song): build special characters with chr() instead of text escapes`.
+- **Root cause:** When the test file was written, textual escapes such as backslash-n and backslash-u2028 were converted into real characters. This left actual newlines inside quoted Python strings and initially a raw NUL byte, causing the test module import/compile failures. The tests were corrected by constructing special characters with `chr()` (including `chr(0)`, `chr(10)`, and `chr(0x2028)`). The existing assertions and test intent were preserved; no assertion was deleted or weakened.
+- **Merge:** PR [#305 — feat(song): song runner (Python job + workflow)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/305) was squash-merged with title `feat(song): song runner (Python job + workflow)`. Merge commit: `b39840bd4974f64b4eb7e42a4ed0cd937fb17768`. PR was re-read as closed/merged, and `rubika-agent/main` was re-read at the same SHA.
+- **Changed paths:** Exactly `agent/source/song_download.py`, `.github/workflows/song-download.yml`, and `tests/test_song_download.py`; no `src/**` path changed.
+- **Post-merge automation:** No Deploy Worker run appeared in the push-triggered workflow runs observed on merge SHA `b39840bd4974f64b4eb7e42a4ed0cd937fb17768`; the observed runs were Cloud bootstrap checks and Console Playwright smoke only. No Deploy Worker run is expected because the PR changed no `src/**` path.
+- **Next step:** `.github/workflows/song-download.yml` is a **manual** `workflow_dispatch` workflow. It has **NOT been run yet**. Owner must explicitly choose when to run it; this task did not dispatch or rerun any workflow.
+- **Settings boundary:** No secret, variable, gate, Worker configuration, or publishing setting was changed. No workflow was manually dispatched or rerun.
+
+---
+
 ## 2026-12-08 — Song Runner PR #305 opened; stopped on test import error
 
 - **Base / precondition:** Read `CENTER/CURRENT.md` first. Verified latest `rubika-agent/main` is exactly `46b6f70ff4a28c800b86eafd4b62f687a00e98f3` (the successful PR #304 merge). Confirmed `src/song_api.js` exists on main (blob `13a5706fd4ff373895af299f595be72888bac99d`) and `src/song_intake.js` exists on main (blob `2c5dd2e6b2fa7401b16d689b29fe8a9585fee853`).
