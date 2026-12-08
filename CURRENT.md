@@ -1,3 +1,43 @@
+## 2026-12-08 — Song Runner PR #305 opened; stopped on test import error
+
+- **Base / precondition:** Read `CENTER/CURRENT.md` first. Verified latest `rubika-agent/main` is exactly `46b6f70ff4a28c800b86eafd4b62f687a00e98f3` (the successful PR #304 merge). Confirmed `src/song_api.js` exists on main (blob `13a5706fd4ff373895af299f595be72888bac99d`) and `src/song_intake.js` exists on main (blob `2c5dd2e6b2fa7401b16d689b29fe8a9585fee853`).
+- **Branch / commit:** Created `feat/song-runner` from that exact main SHA. Commit `c64bcdfdebb16c6094dab95254ef14b8fe947d48`, message `feat(song): song runner (Python job + workflow)`.
+- **Exact file scope:** Added exactly three NEW files, and GitHub's commit diff reports exactly these three paths:
+  - `agent/source/song_download.py`
+  - `.github/workflows/song-download.yml`
+  - `tests/test_song_download.py`
+  All three files were re-read from GitHub and have exactly one trailing newline. The YAML was re-read after push: it contains **zero backslash characters**, all three exact expressions `${{ secrets.AGENT_API_TOKEN }}`, `${{ secrets.RUBIKA_TOKEN }}`, `${{ secrets.YT_COOKIES }}`, and no placeholder text.
+- **PR:** [#305 — feat(song): song runner (Python job + workflow)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/305), base `main`, exact head `c64bcdfdebb16c6094dab95254ef14b8fe947d48`; **open, not merged**.
+- **Seven core checks on exact head `c64bcdfdebb16c6094dab95254ef14b8fe947d48`:**
+  - `brain-tests` — **success**, [run #48063246910](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063246910).
+  - `checks` — **failure**, [run #48063246765](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063246765).
+  - `console-browser-smoke` — **success**, [run #48063246883](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063246883).
+  - CodeQL — initially **neutral** while default configurations were missing; after the required re-read, **success** with zero annotations, [check #147466860259](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/147466860259).
+  - `Analyze (actions)` — **success**, job [#147466479256](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063240899/job/147466479256).
+  - `Analyze (javascript-typescript)` — **success**, job [#147466479305](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063240899/job/147466479305).
+  - `Analyze (python)` — **success**, job [#147466478575](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48063240899/job/147466478575).
+- **Exact test failure:** In `checks` run #48063246765, Python unittest reported:
+  ```
+  ERROR: test_song_download (unittest.loader._FailedTest.test_song_download)
+  ImportError: Failed to import test module: test_song_download
+  Traceback (most recent call last):
+    File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+      module = self._get_module_from_name(name)
+    File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+      __import__(name)
+  SyntaxError: source code string cannot contain null bytes
+
+  Ran 992 tests in 19.207s
+  FAILED (errors=1, skipped=1)
+  ```
+  Re-reading `tests/test_song_download.py` from the exact head confirmed it contains an actual NUL byte. The failing area is the last line inside `CaptionTests.test_limits_and_cleanup`: the intended escaped test string for `Line1\nLine2\x00 \u2028x` became literal control characters in the committed source. This import error is the direct cause. Per instruction, **no code was changed after the failure**.
+- **Additional CI artifact error:** The same `checks` job then failed `Upload real libass subtitle layout matrix PNGs`: `No files were found with the provided path: /home/runner/work/_temp/subtitle-layout-matrix/*.png. No artifacts will be uploaded.` The earlier `subtitle-bidi/*.png` upload also warned that no files were found, but used `if-no-files-found: warn`.
+- **CodeQL / DeepSource:** CodeQL completed **success** with zero annotations. At the final inspection, the DeepSource check suite was still `queued` with zero check runs; no DeepSource alert was observed. It is not counted as passed.
+- **Decision / deployment:** Stopped on the `checks` test failure as instructed; PR #305 was **not** squash-merged. No Deploy Worker run is expected or required for these changes because the PR contains only Python, test, and workflow files and no `src/**` path. No merge occurred, so no deployment was triggered.
+- **Workflow / settings boundary:** No workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-08 — Song Worker PR #304 CodeQL fix, squash-merged and deployed
 
 - **CodeQL exact edit:** On the existing `feat/song-worker` / PR #304 branch, OLD text `    if (String(url).includes("api.github.com")) {` was verified to occur exactly once in `tests/song_intake_check.mjs`. Replaced only that line with `    if (new URL(String(url)).hostname === "api.github.com") {`. The file was re-read from commit `c6618e3adf1c8e4ef811cd508f405dafedf2dcc5`: new text occurs exactly once and OLD text zero times.
