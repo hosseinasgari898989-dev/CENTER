@@ -9,7 +9,7 @@
 - **PR:** [#304](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/304) remains **open, not merged**; head is exactly `b46ad22fa694c42527a0d56dbfc0eea1e8ec4843`.
 - **Seven core checks observed on that exact head:**
   - `brain-tests` — **success**, [run #48003420004](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48003420004).
-  - `checks` — **success**, [run #48003419905](https://github.com/hosseinasgara898989-dev/rubika-agent/actions/runs/48003419905). No test failure or traceback was reported.
+  - `checks` — **success**, [run #48003419905](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48003419905). No test failure or traceback was reported.
   - `console-browser-smoke` — **pending** (still in progress at the stop snapshot), [run #48003419996](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48003419996).
   - `CodeQL` — **failure**, one annotation, check [#147264051720](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/147264051720).
   - `Analyze (actions)` — **success**.
