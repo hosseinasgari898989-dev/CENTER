@@ -1,3 +1,23 @@
+## 2026-12-08 — Song Worker PR #304 CodeQL fix, squash-merged and deployed
+
+- **CodeQL exact edit:** On the existing `feat/song-worker` / PR #304 branch, OLD text `    if (String(url).includes("api.github.com")) {` was verified to occur exactly once in `tests/song_intake_check.mjs`. Replaced only that line with `    if (new URL(String(url)).hostname === "api.github.com") {`. The file was re-read from commit `c6618e3adf1c8e4ef811cd508f405dafedf2dcc5`: new text occurs exactly once and OLD text zero times.
+- **Commit:** `c6618e3adf1c8e4ef811cd508f405dafedf2dcc5`, message `test(song): compare the GitHub host exactly (CodeQL incomplete URL substring sanitization)`. GitHub reports exactly one changed path: `tests/song_intake_check.mjs`.
+- **Seven core checks on exact head `c6618e3adf1c8e4ef811cd508f405dafedf2dcc5`: all success.**
+  - `brain-tests` — **success**, [run #48061998862](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061998862).
+  - `checks` — **success**, [run #48061998777](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061998777).
+  - `console-browser-smoke` — **success**, [run #48061998726](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061998726).
+  - CodeQL — initially **neutral** while the default JavaScript/TypeScript and Python configurations were missing; after the required re-read, **success** with zero annotations, [check #147462439596](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/147462439596).
+  - `Analyze (actions)` — **success**, job [#147462165486](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061986418/job/147462165486).
+  - `Analyze (javascript-typescript)` — **success**, job [#147462165928](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061986418/job/147462165928).
+  - `Analyze (python)` — **success**, job [#147462165915](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48061986418/job/147462165915).
+- **DeepSource:** its check suite was still queued and had zero check runs at final pre-merge inspection; no DeepSource alert or PR discussion finding was reported. It is not counted as a pass.
+- **Merge:** PR [#304](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/304) was squash-merged. Merge commit: `46b6f70ff4a28c800b86eafd4b62f687a00e98f3`. PR state re-read as closed/merged. Commit diff contains the expected 13 PR paths, including `src/**`.
+- **Main verification:** `rubika-agent/main` was re-read and matched the merge commit exactly: `46b6f70ff4a28c800b86eafd4b62f687a00e98f3`.
+- **Automatic Deploy Worker:** expected because the PR changed `src/**`; push-triggered run [#48062400127](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48062400127) completed **success** on merge SHA `46b6f70`. All deployment steps completed successfully, including `Deploy Worker`.
+- **Workflow / settings boundary:** no workflow was manually dispatched or rerun. No secret, variable, gate, destination, Worker configuration, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-08 — Song Worker PR #304 targeted fixes; stopped on CodeQL alert
 
 - **Branch / commit:** Existing branch `feat/song-worker`; parent `19a2ed754fd90e9e4e71e1ad6a3af884b933e9bf`. Created commit `b46ad22fa694c42527a0d56dbfc0eea1e8ec4843` with the exact requested message: `fix(song): close the array bracket in the API test; text without a link gets an invalid_link reply`.
