@@ -1,3 +1,21 @@
+## 2026-12-09 — Song rejection diagnostics PR #312 squash-merged
+
+- **Branch / base / head:** Read `CENTER/CURRENT.md` before starting. Created new branch `feat/song-why` from the exact `rubika-agent/main` SHA `8c652345281fc7dfcc795e3b2c421f6edee34a43`. Final PR head: `bb5981a555dd9f2a49c2e110f9baf0b3019745ac`.
+- **Exact requested edits:** Applied all five requested edits only. Added `_strip_brackets` and `_why` before `_search_source`; changed bracket stripping in `_rank` and `_simple_query`; added rejection-reason diagnostics for up to five entries when ranking is empty and diagnostics are enabled; inserted `test_why_codes` and `test_strip_brackets` immediately before the untouched `test_youtube_uses_node_runtime`. Every OLD anchor occurred exactly once before replacement.
+- **Scope / source verification:** Compared branch against main: exactly two paths changed — `agent/source/song_finder.py` (+35, -2) and `tests/test_song_finder.py` (+9, -0). Branch was two commits ahead, zero behind. Re-read both files from `feat/song-why`; all requested additions/replacements were present once, and the original `test_youtube_uses_node_runtime` and `test_preview_fallback` remained present. Character scan found no code point below U+0020 except LF and no U+2028/U+2029.
+- **PR / merge:** [PR #312 — feat(song): explain rejected search candidates](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/312) was squash-merged after all seven core checks on exact head `bb5981a555dd9f2a49c2e110f9baf0b3019745ac` completed **success**. PR is closed/merged. Merge commit: `77119d22c267390c06baaf625dc1a97ab87cec80`; `rubika-agent/main` was re-read at the same SHA.
+- **Seven core checks on exact PR head — all success:**
+  - `checks` — **success**, [run #48270149422](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48270149422). Log confirms `test_why_codes ... ok` and `test_strip_brackets ... ok`; main unit-test batch: `Ran 1024 tests in 16.574s`. The workflow completed successfully.
+  - `brain-tests` — **success**, [run #48270149242](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48270149242).
+  - `console-browser-smoke` — **success**, [run #48270149294](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48270149294).
+  - CodeQL — initially **neutral** (`2 configurations not found`, later `1 configuration not found`); after waiting and re-reading, final status was **success**, title `No new alerts in code changed by this pull request`, 0 annotations; [check #148185952427](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148185952427).
+  - `Analyze (actions)`, `Analyze (python)`, and `Analyze (javascript-typescript)` — all **success** in [workflow run #48270142348](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48270142348). Job IDs: `148185612391`, `148185611884`, and `148185612483`, respectively.
+- **External check suites:** DeepSource — **queued**, 0 check runs, no alert and no PR comment/finding in the available data. Cloudflare Workers and Pages — **queued**, 0 check runs. Neither is counted as a passed core check.
+- **Deploy Worker:** **Not needed and not run.** The merged commit changes only `agent/source/song_finder.py` and `tests/test_song_finder.py`. Re-read `.github/workflows/deploy-worker.yml`: its push path filter covers only `src/**`, `wrangler.jsonc`, and the deploy workflow itself. No Deploy Worker run appeared on merge SHA `77119d22c267390c06baaf625dc1a97ab87cec80`.
+- **Settings / workflow boundary:** No workflow was manually dispatched or rerun; no secret, repository variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-09 — Song YouTube Node runtime PR #311 squash-merged
 
 - **Branch / base / head:** Created new branch `feat/song-yt-node` from current `rubika-agent/main` SHA `81c0d4d4b2ad38484b04d090a030b466c3c84bf3`. Final PR head: `2b229bbc36d19607dc3a31477aec779f18cdc0b9`.
