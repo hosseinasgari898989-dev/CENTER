@@ -1,3 +1,23 @@
+## 2026-12-10 — PR #318: رفع آماده‌سازی DB تست‌ها، ادغام و Deploy موفق
+
+- **وضعیت PR:** [PR #318 — feat(download): ask YouTube quality in group](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/318) روی شاخهٔ موجود `feat/yt-ask-quality`، پس از اصلاح تست‌ها و موفقیت هر هفت check اصلی با روش **squash** ادغام شد. PR بسته/merged است. head نهایی PR: `caafee02c098ac8543d2a03cfb833c4ed054d035`؛ merge commit و SHA نهایی `rubika-agent/main`: `a5a89692d233596342d1855390b3c288c8ef36ae`. شاخهٔ main پس از merge دقیقاً به همین SHA بازخوانی شد.
+- **علت قطعی خطای تست و اصلاح محدود:** در `src/dl_intake.js` پرچم ماژولی `tablesReady` بین environmentهای in-memory به اشتراک گذاشته می‌شود. در نتیجه، محیط تازه ممکن بود با پرچم true وارد شود، در حالی که دیتابیس مستقل آن هنوز جدول‌های `dl_*` را نداشت. روی همان PR فقط دو فایل تست اصلاح شدند:
+  1. `tests/dl_intake_check.mjs`: helper تستی `freshWithDlTables()` پس از ساخت هر environment تازه در تست‌های جدید، ابتدا `resetDlTablesFlagForTests()` و سپس `await ensureDlTables(env)` را اجرا می‌کند. تمام ۱۴ استفادهٔ جدید از `fresh()` به این helper منتقل شدند؛ مورد cooldown که پیش از ارسال درخواست مستقیماً در `dl_members` درج می‌کرد هم پوشش داده شد. assertion «نه» بدون pending دست‌نخورده ماند: خروجی false، تعداد `dl_jobs` برابر صفر و تعداد `dl_pending` برابر صفر.
+  2. `tests/song_intake_check.mjs`: آماده‌سازی جدول‌های downloader از helper مشترک استفاده می‌کند و پیش از سناریوی «نه» بدون سؤال معلق نیز reset و ensure اجرا می‌شود؛ تست صریحاً صفر بودن `dl_jobs` و `dl_pending` را بررسی می‌کند.
+- **Commit اصلاح تست:** `caafee02c098ac8543d2a03cfb833c4ed054d035` با پیام `test: initialize downloader tables in fresh test databases`، فرزند مستقیم head قبلی PR بود. diff این commit فقط دو فایل تست بالا را تغییر داد؛ هیچ فایل `src/**` یا `agent/**` در commit اصلاح تست تغییر نکرد. اسکن کاراکترهای کنترلی روی هر دو فایل بدون مورد غیرمجاز بود.
+- **هفت check اصلی روی head دقیق PR — همگی success:**
+  - `checks` — **success**، [run #48427212676](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48427212676). مرحلهٔ `Run unit tests` موفق شد؛ subtitle tools، artifactهای libass، Mob X، audio decode، speech gate، Cloudflare Worker unit tests و self-test نیز success شدند.
+  - `brain-tests` — **success**، [run #48427212703](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48427212703).
+  - `console-browser-smoke` — **success**، [run #48427212690](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48427212690).
+  - CodeQL — ابتدا `neutral` با پیام `2 configurations not found` بود؛ پس از انتظار و بازخوانی، نتیجهٔ نهایی **success** شد: `No new alerts in code changed by this pull request`، صفر annotation؛ [check #148744230303](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148744230303).
+  - `Analyze (actions)` — **success**، [check #148743895828](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148743895828).
+  - `Analyze (javascript-typescript)` — **success**، [check #148743896314](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148743896314).
+  - `Analyze (python)` — **success**، [check #148743896385](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148743896385).
+- **Deploy Worker پس از merge:** به‌علت تغییرات `src/**` در خود PR، push خودکار به main، [Deploy Cloudflare Worker run #48427591547](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48427591547) را روی merge SHA `a5a89692d233596342d1855390b3c288c8ef36ae` اجرا کرد. نتیجهٔ job برابر **success** است؛ هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق شدند.
+- **مرز تغییرات و عملیات:** هیچ secret، repository variable، gate یا workflow فایلی تغییر نکرد. هیچ workflow دستی dispatch یا rerun نشد. اصلاح اضافه‌شده به PR فقط در دو فایل تست بود. هیچ پیام روبیکا، عملیات انتشار به کانال یا اقدام روی MAIN انجام نشد.
+
+---
+
 ## 2026-12-09 — درخواست آهنگ همراه ویدیو؛ PR #317 ادغام و Deploy شد
 
 - **Branch / base / head:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/song-with-video` از SHA دقیق `rubika-agent/main` یعنی `047c89db2a88c795217f10f725c13b2f6d2a1590` ساخته شد. commit شاخه `b230b71e413d31eeb1f46b3064ad73fddb95faee` بود.
