@@ -1461,3 +1461,25 @@ source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1
   ```
   The same job also failed its `Upload real libass subtitle layout matrix PNGs` step because no files matched `/home/runner/work/_temp/subtitle-layout-matrix/*.png`. The unit-test failure above is independently sufficient to block this PR.
 - **Decision / deployment:** Stopped after the failed test; no code was changed after the failure and PR #306 was not merged. Deploy Worker is **not needed** because the only changed paths are Python and workflow files and no `src/**` path changed. No workflow was manually dispatched or rerun. No secret, variable, or gate was changed.
+
+
+## 2026-12-09 — Song diagnostics gated fix PR #306 squash-merged
+
+- **Starting state:** Read `CENTER/CURRENT.md` first. Worked on the existing `rubika-agent/feat/song-diag` branch and existing PR #306; the previous head was `c4e4f319f79007e8f0ff10076801cecf09ea5409`.
+- **Exact requested edits:** Verified each of the six OLD anchors occurred exactly once before editing. Made only the six requested replacements/additions across exactly these three files:
+  - `agent/source/song_finder.py`: gate `_diag` on `state.get("diag")`, pass `state` to both diagnostic call sites, and initialize the flag only when `SONG_DIAG == "1"`.
+  - `.github/workflows/song-download.yml`: add `SONG_DIAG: "1"` next to the existing `YT_COOKIES` environment entry.
+  - `tests/test_song_finder.py`: add only `test_diag_codes_only_when_enabled` immediately before the untouched `test_mutagen_missing_is_silent`; no existing test or assertion was changed/weakened.
+- **Commit / branch:** Committed and pushed to the same `feat/song-diag` branch: `9e2a9dfb8a2374802e51bd48277802b0285ffba5`, message `fix(song): enable diagnostics only with SONG_DIAG=1`. Its parent is the previous PR head `c4e4f319f79007e8f0ff10076801cecf09ea5409`. Re-read commit diff verified exactly three changed paths and only the requested edits.
+- **PR #306:** [feat(song): add safe downloader diagnostics](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/306) was squash-merged on 2026-12-09. Merge commit: `6ca28503e4b5e07389ecf6592540fc3dab56fa30`. PR was re-read as **closed/merged**; `rubika-agent/main` was re-read at the exact same SHA.
+- **Seven core checks on exact head `9e2a9dfb8a2374802e51bd48277802b0285ffba5`: all completed with success.**
+  - `checks` — **success**, [run #48255799564](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255799564). Unit tests, subtitle tools, Mob X subtitle pipeline, audio decode, speech gate, Worker unit tests and self-test all completed successfully; live Worker smoke and credential verification were skipped by the workflow.
+  - `brain-tests` — **success**, [run #48255799484](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255799484).
+  - `console-browser-smoke` — **success**, [run #48255799488](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255799488).
+  - CodeQL — initially **neutral** because default setup could not find two language configurations; after re-reading the same check, final status was **success**, 0 annotations; [check #148137336278](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148137336278).
+  - `Analyze (actions)` — **success**, [job #148137056222](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255790545/job/148137056222).
+  - `Analyze (javascript-typescript)` — **success**, [job #148137056760](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255790545/job/148137056760).
+  - `Analyze (python)` — **success**, [job #148137056642](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48255790545/job/148137056642).
+- **DeepSource / external checks:** DeepSource remained **queued**, with 0 check runs and no conclusion at the pre-merge read; no DeepSource alert or PR discussion finding was present in the inspected data. Cloudflare Workers and Pages also remained queued. Per owner instruction, these external pending suites were not represented as successful; all seven core checks above were successful before merge.
+- **Deploy Worker:** **Not needed and not run.** The merged commit changes only `.github/workflows/song-download.yml`, `agent/source/song_finder.py`, and `tests/test_song_finder.py`; no `src/**`, `wrangler.jsonc`, or deploy workflow path changed. Re-read `.github/workflows/deploy-worker.yml`: its push trigger is path-limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`. No Deploy Worker run appeared on the merge SHA.
+- **Settings / workflow boundary:** No secret, repository variable, gate, or Worker setting was changed. No workflow was manually dispatched or rerun. The PR's automatic CI ran normally.
