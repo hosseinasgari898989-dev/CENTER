@@ -1,3 +1,21 @@
+## 2026-12-09 — Song simple-query fallback PR #310 squash-merged
+
+- **Branch / base / head:** Created new branch `feat/song-simple-query` from current `rubika-agent/main` SHA `bfb326334e8aa60b800118a53c3482436402c199`. Final PR head: `5b71c2e878b8920c11389ae4cdcf231e825fa7c3`.
+- **Exact requested edits:** Applied the three requested exact-text edits only: added `_simple_query` and cookie-safe `_yt_search` immediately before `_preview`; added the simplified SoundCloud/YouTube retry before preview fallback in `_pipeline`; inserted `test_dirty_title_retries_with_simple_query` immediately before the untouched `test_song_not_found`. No backslash escape sequences were introduced in the supplied additions.
+- **Scope / source verification:** Compared branch with the exact base: only `agent/source/song_finder.py` (+25, -0) and `tests/test_song_finder.py` (+7, -0) changed. Re-read both files from `feat/song-simple-query`; both passed the control-character scan (no code point below U+0020 except LF; no U+2028/U+2029). Existing `test_song_not_found` remains present and unchanged.
+- **PR / merge:** [PR #310 — feat(song): retry dirty titles with simplified search](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/310) was squash-merged after all seven core checks on exact head `5b71c2e878b8920c11389ae4cdcf231e825fa7c3` completed **success**. PR is closed/merged. Merge commit: `1ecc735cf76e399f0e341eb836139a24f881adea`; `rubika-agent/main` was re-read at the same SHA.
+- **Seven core checks on exact PR head — all success:**
+  - `checks` — **success**, [run #48266226411](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48266226411). The new test `test_dirty_title_retries_with_simple_query` explicitly reported `ok`; unit tests reported `Ran 1021 tests` and `OK (skipped=1)`. Remaining CI suite batches completed without failure.
+  - `brain-tests` — **success**, [run #48266226173](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48266226173).
+  - `console-browser-smoke` — **success**, [run #48266226227](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48266226227).
+  - CodeQL — initially **neutral** because two default configurations were not found; after waiting and re-reading, final status was **success**, title `No new alerts in code changed by this pull request`, 0 annotations; [check #148172647199](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148172647199).
+  - `Analyze (actions)`, `Analyze (python)`, and `Analyze (javascript-typescript)` — all **success** in [workflow run #48266218833](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48266218833).
+- **External check suites:** DeepSource — **queued**, 0 check runs, no alert reported in the available data. Cloudflare Workers and Pages — **queued**, 0 check runs. Neither is counted as a passed core check.
+- **Deploy Worker:** **Not needed and not run.** The squash-merge changes only `agent/source/song_finder.py` and `tests/test_song_finder.py`. Re-read `.github/workflows/deploy-worker.yml`: its push path filter covers only `src/**`, `wrangler.jsonc`, and the deploy workflow itself. The push-triggered runs observed on merge SHA `1ecc735cf76e399f0e341eb836139a24f881adea` did not include Deploy Worker.
+- **Settings / workflow boundary:** No source code was changed after the PR edits. No workflow was manually dispatched or rerun; no secret, variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-09 — Song tools PR #309 squash-merged; Deploy Worker succeeded
 
 - **PR / merge:** [PR #309 — feat(song): add owner tools and configurable daily cap](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/309) was squash-merged after the six owner-approved core checks on exact head `e18591519c706b012531b650637eeb497638f9d8` were re-read as **success**. PR is closed/merged. Merge commit: `bfb326334e8aa60b800118a53c3482436402c199`; `rubika-agent/main` was re-read at the same SHA.
