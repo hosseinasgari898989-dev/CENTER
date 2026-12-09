@@ -1,3 +1,23 @@
+## 2026-12-09 — درخواست آهنگ همراه ویدیو؛ PR #317 ادغام و Deploy شد
+
+- **Branch / base / head:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/song-with-video` از SHA دقیق `rubika-agent/main` یعنی `047c89db2a88c795217f10f725c13b2f6d2a1590` ساخته شد. commit شاخه `b230b71e413d31eeb1f46b3064ad73fddb95faee` بود.
+- **PR / merge:** [PR #317 — feat(song): send linked video alongside song](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/317) پس از موفقیت همهٔ هفت بررسی اصلی با روش squash ادغام شد. merge commit برابر `ad3098f5f1b196a3528e7b4a22fd1a7b99ba0374` است. PR بسته/merged و `rubika-agent/main` پس از merge دقیقاً روی همین SHA بازخوانی شد.
+- **تغییرات دقیق:** compare با مبنای دقیق، فقط سه مسیر زیر را تغییرکرده نشان داد:
+  1. `src/dl_intake.js`: `processRequest` گزینهٔ `alongsideSong` می‌گیرد؛ پیام‌های رد/محدودیت downloader در این حالت خاموش‌اند؛ limiter معمول اینستاگرام/تیک‌تاک و refund آن برای درخواست همراه آهنگ رد می‌شوند، اما limiter مستقل YouTube با کلید `yt|<sender>` و فاصلهٔ ۳۰ دقیقه همچنان اعمال می‌شود. پیام وضعیت مخصوص و تابع exportشدهٔ `sendVideoAlongsideSong` اضافه شد.
+  2. `src/song_intake.js`: درخواست لینک موفق `//`، بعد از dispatch آهنگ و نیز در song-cache hit، همان لینک canonical را به downloader می‌دهد. خطای downloader جداگانه گرفته می‌شود تا job آهنگ خراب نشود؛ درخواست‌های file mode (ریپلای به voice/video) و درخواست‌های ردشده به downloader نمی‌رسند.
+  3. `tests/song_intake_check.mjs`: تست‌های همراه برای ساخت job آهنگ/ویدیو با URL و شناسهٔ پیام مشترک، bypass نشدن limiter مستقل YouTube، خاموش بودن پیام‌های downloader در refusal، عدم اثر روی file mode، ارسال هر دو فایل از cache و ایزوله ماندن خطای downloader اضافه شد. هیچ assertion قبلی حذف یا تضعیف نشد.
+- **کنترل محدوده و کاراکترها:** compare با base دقیق، فقط همان سه فایل بالا را نشان داد؛ هیچ workflow فایلی تغییر نکرد. هر سه فایل از شاخه پس از commit دوباره خوانده شدند. اسکن فایل‌ها هیچ کاراکتر کنترلی غیر از LF و هیچ U+2028/U+2029 پیدا نکرد.
+- **هفت بررسی اصلی روی head دقیق PR `b230b71e413d31eeb1f46b3064ad73fddb95faee` — همگی success:**
+  - `checks` — **success**، [run #48364426307](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48364426307). اجرای unit tests، subtitle tools، Mob X subtitle، audio decode، speech gate، Cloudflare Worker unit tests و self-test موفق شد.
+  - `brain-tests` — **success**، [run #48364426379](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48364426379).
+  - `console-browser-smoke` — **success**، [run #48364426428](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48364426428).
+  - CodeQL — ابتدا `queued` بود؛ نتیجهٔ نهایی **success** شد: `No new alerts in code changed by this pull request`، صفر annotation؛ [check #148519825775](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148519825775).
+  - `Analyze (actions)`، `Analyze (python)` و `Analyze (javascript-typescript)` — هر سه **success** در [workflow run #48364414147](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48364414147).
+- **Deploy Worker:** به علت تغییر `src/**`، اجرای خودکار push فعال شد و [Deploy Cloudflare Worker run #48365027456](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48365027456) روی merge SHA `ad3098f5f1b196a3528e7b4a22fd1a7b99ba0374` با نتیجهٔ **success** پایان یافت. مرحلهٔ اعتبارسنجی Cloudflare API token و مرحلهٔ Deploy Worker هر دو موفق بودند. Workflow دستی dispatch یا rerun نشد.
+- **مرز تنظیمات:** هیچ workflow file، secret، repository variable یا gate تغییر نکرد. هیچ پیام روبیکا، عملیات انتشار یا اقدام روی کانال انجام نشد.
+
+---
+
 ## 2026-12-09 — YouTube downloader Stage 2a؛ کیفیت انتخابی و محدودیت جداگانه ادغام و Deploy شد
 
 - **Branch / base / head:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/yt-quality` از SHA دقیق `rubika-agent/main` یعنی `8397b512fd979638b286070b5b8c77314672cd86` ساخته شد. commit نهایی شاخه `0769efe18f49b965a1437b675d132bd58416d569` بود.
