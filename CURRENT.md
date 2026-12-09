@@ -1,3 +1,21 @@
+## 2026-12-09 — Song rank fix PR #308 squash-merged
+
+- **Branch / base:** Created new branch `feat/song-rank-fix` from then-current `rubika-agent/main` SHA `b5c28815d2054eeb9543aaaaa203541727953e75`. While CI was running, main advanced by two commits that changed only `artifacts/termux_collection_state.json` and `artifacts/termux_discovery.json`; both requested target files were unchanged. Rebased the feature branch onto the updated main `6b837873bfe0f7cb7787e05417cf645c69100b80`, preserving the same two target-file blob contents. Final PR head: `17ffa88f99b15a812ee68d333e2db9565a11d5d4`.
+- **Exact requested edits:** Applied the five exact-text edits to only `agent/source/song_finder.py` and `tests/test_song_finder.py`. All five OLD anchors matched exactly once before replacement. The new ranking regression test was inserted immediately before the existing `test_listing_with_nonzero_exit_is_still_used`; that existing test and all other tests remain present and were not weakened.
+- **Scope / character verification:** Final compare against main showed exactly two changed paths: `agent/source/song_finder.py` and `tests/test_song_finder.py`; one commit ahead and zero behind. Re-read both files from the final branch and scanned every code point: no character below U+0020 except LF, and no U+2028/U+2029.
+- **PR / merge:** [PR #308 — fix(song): improve ranking for bracketed titles and artist lists](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/308) was squash-merged. Merge commit: `e2cb4ddcf24f53d18fc2c7802a32c1c898339547`. PR was re-read as closed/merged and `rubika-agent/main` was re-read at that exact SHA. The merge diff contains only the two expected paths.
+- **Seven core checks on exact final head `17ffa88f99b15a812ee68d333e2db9565a11d5d4` — all success:**
+  - `checks` — **success**, [run #48261686431](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48261686431). Unit tests, subtitle tools, libass matrix upload, Mob X subtitle pipeline, audio decode, speech gate, Worker unit tests, and self-test all succeeded. Live Worker smoke and credential verification were skipped by the workflow.
+  - `brain-tests` — **success**, [run #48261686135](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48261686135).
+  - `console-browser-smoke` — **success**, [run #48261686104](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48261686104).
+  - CodeQL — initially **neutral** because two default configurations were not found; after re-reading, final status was **success**, title `No new alerts in code changed by this pull request`, zero annotations; [check #148157184607](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148157184607).
+  - `Analyze (actions)`, `Analyze (python)`, and `Analyze (javascript-typescript)` — all **success** in [run #48261678363](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48261678363).
+- **DeepSource / Cloudflare external checks:** Both remained **queued**, with no alert or finding reported in the available check data at the final pre-merge read. They are not represented as passed.
+- **Deploy Worker:** **Not needed and not run.** The PR changes only Python files; no `src/**`, `wrangler.jsonc`, or deploy-workflow path changed. Re-read `.github/workflows/deploy-worker.yml`: its push path filter covers only `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`. No Deploy Worker run appeared on the merge SHA.
+- **Workflow / settings boundary:** No workflow was manually dispatched or rerun. No secret, repository variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-09 — Song name-only fallback PR #307 squash-merged
 
 - **Base / branch / commit:** Read this file first. Created feat/song-name-only from the exact rubika-agent/main SHA 6ca28503e4b5e07389ecf6592540fc3dab56fa30. Created one commit 61db80051a195d44bd3ee2d25c8352a48affbca5, message: feat(song): send identified name when audio is unavailable.
