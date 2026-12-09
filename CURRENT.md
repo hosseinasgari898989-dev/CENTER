@@ -1,3 +1,21 @@
+## 2026-12-09 — Song candidate seconds diagnostics PR #314 squash-merged
+
+- **Branch / base / head:** Read CENTER/CURRENT.md first. Created feat/song-secs from the exact rubika-agent/main SHA b86897f1eeb85f417634b9c2d5acc7545548c282. Final PR head: d04521c6b339b4622ef36d2515190d3961581777.
+- **Exact requested edits:** Applied all three exact-text edits only. Added _secs(e) immediately before _why; added the song_diag duration-seconds line inside the rejection-reason loop; added test_secs immediately before the untouched test_strip_brackets. The new helper returns int(float(duration)) or 0 for invalid values. No existing test was edited or weakened.
+- **Scope / source verification:** Compared against the exact base SHA: exactly two paths changed — agent/source/song_finder.py (+8, -0) and tests/test_song_finder.py (+5, -0). Branch was two commits ahead, zero behind. Re-read both files from feat/song-secs; requested additions and all three assertions were present. Character scan found no code point below U+0020 except LF, and no U+2028/U+2029.
+- **PR / merge:** [PR #314 — feat(song): include candidate seconds in diagnostics](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/314) was squash-merged after all seven core checks on exact head d04521c6b339b4622ef36d2515190d3961581777 completed success. PR is closed/merged. Merge commit: 3700a370218b0589de3e79752c2d5ecc6966e13f; rubika-agent/main was re-read at the exact same SHA.
+- **Seven core checks on exact PR head — all success:**
+  - checks — success, [run #48275179774](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48275179774). The new test test_secs explicitly reported ok; the main unit-test batch reported Ran 1026 tests in 23.581s. The complete workflow succeeded.
+  - brain-tests — success, [run #48275179799](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48275179799).
+  - console-browser-smoke — success, [run #48275179780](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48275179780).
+  - CodeQL — initially neutral (1 configuration not found); after waiting and re-reading, final status was success, title No new alerts in code changed by this pull request, 0 annotations; [check #148203351627](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148203351627).
+  - Analyze (actions), Analyze (python), and Analyze (javascript-typescript) — all success in [workflow run #48275175476](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48275175476). Job IDs: 148202959667, 148202960211, and 148202960132, respectively.
+- **External check suites:** DeepSource — queued, 0 check runs, no alert/finding visible in the inspected data. Cloudflare Workers and Pages — queued, 0 check runs. Neither is counted as a passed core check.
+- **Deploy Worker:** Not needed and not run. The squash-merge changes only the two Python paths above. Re-read .github/workflows/deploy-worker.yml: its push path filter covers only src/**, wrangler.jsonc, and .github/workflows/deploy-worker.yml. No push-triggered workflow run was returned for the merge SHA, and no Deploy Worker run appeared.
+- **Settings / workflow boundary:** No workflow was manually dispatched or rerun; no secret, repository variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-09 — Song duration PR #313 squash-merged
 
 - **Branch / base / head:** Read \`CENTER/CURRENT.md\` before starting. Created new branch \`feat/song-duration\` from the exact \`rubika-agent/main\` SHA \`703b00bb5f10022643b0ee4e3f112c5bc9335006\`. Final PR head: \`ec038bfe845c5c5dfb69bb4bae2cd52e892ac45f\`.
