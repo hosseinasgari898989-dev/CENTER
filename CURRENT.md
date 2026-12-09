@@ -1,3 +1,30 @@
+## 2026-12-09 — Song name-only fallback PR #307 squash-merged
+
+- **Base / branch / commit:** Read this file first. Created feat/song-name-only from the exact rubika-agent/main SHA 6ca28503e4b5e07389ecf6592540fc3dab56fa30. Created one commit 61db80051a195d44bd3ee2d25c8352a48affbca5, message: feat(song): send identified name when audio is unavailable.
+- **Exact requested edit scope:** Applied the five provided exact-text edits across exactly two files: agent/source/song_download.py and tests/test_song_download.py. EDIT 6 was reserved and made no change. OLD anchors for edits 1–5 each matched exactly once. The two requested new tests were inserted before the existing test_no_secrets_printed; existing tests/assertions were not removed or weakened.
+- **Pre-merge verification:** Compared the branch against main: exactly two changed paths, one commit ahead, zero commits behind. Re-read both files from feat/song-name-only; scanned every code point and found no control character below U+0020 except LF, and no U+2028/U+2029. The original test_no_secrets_printed remained present.
+- **PR / merge:** PR #307 — feat(song): send identified name when audio is unavailable (https://github.com/hosseinasgari898989-dev/rubika-agent/pull/307) was opened against main, then squash-merged only after all seven core checks on exact head 61db80051a195d44bd3ee2d25c8352a48affbca5 reported success. Merge commit: b5c28815d2054eeb9543aaaaa203541727953e75. PR was re-read as closed/merged and rubika-agent/main was re-read at the exact same SHA. The merge diff contains only the two paths listed above.
+- **Seven core checks on exact PR head — all success:**
+  - brain-tests — success, run #48258630727 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48258630727).
+  - checks — success, run #48258630465 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48258630465). The Run unit tests step completed successfully; no test traceback/failure was reported.
+  - console-browser-smoke — success, run #48258630544 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48258630544).
+  - CodeQL — initially neutral because one default configuration (javascript-typescript) was not found; after re-reading, final status was success, zero annotations; check #148146835941 (https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148146835941).
+  - Analyze (actions), Analyze (javascript-typescript), and Analyze (python) — all success in run #48258628562 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48258628562).
+- **DeepSource / external checks:** DeepSource remained queued, with no check-run result or alert reported at the final read; it is not counted as passed. Cloudflare Workers and Pages also remained queued.
+- **Deploy Worker:** Not needed and not run. The merged commit changes only Python files and contains no src/** path. Re-read .github/workflows/deploy-worker.yml: its push path filter is limited to src/**, wrangler.jsonc, and .github/workflows/deploy-worker.yml. The push-triggered runs observed on merge SHA b5c28815d2054eeb9543aaaaa203541727953e75 were Cloud bootstrap checks and Console Playwright smoke only; no Deploy Worker run appeared.
+- **PR #306:** Confirmed PR #306 (https://github.com/hosseinasgari898989-dev/rubika-agent/pull/306) is closed/merged; merge commit and then-current main SHA: 6ca28503e4b5e07389ecf6592540fc3dab56fa30.
+- **Song download diagnostic log lines:** No cookie value is included below.
+  - Run #48256432187 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48256432187):
+        2026-12-09T07:58:50.7382243Z song_diag soundcloud results_10
+        2026-12-09T07:58:58.8966735Z song_diag youtube results_5
+        2026-12-09T07:59:10.6718947Z song_diag soundcloud results_3
+        2026-12-09T07:59:19.3650972Z song_diag youtube results_5
+  - Latest observed Song download run #48257916406, run number 31 (https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48257916406):
+        2026-12-09T08:08:20.8532395Z song_diag soundcloud results_10
+- **Workflow / settings boundary:** This task did not manually dispatch or rerun any workflow. No secret, repository variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated. Cookie values were not printed.
+
+---
+
 ## 2026-12-08 — Song Runner PR #305 squash-merged
 
 - **Pre-merge gate re-read:** Immediately before merge, PR #305 was open, not draft, mergeable, and its head was exactly `b70c88a054b4d879c5310d5d3d0bd9c19a0d9194`. All seven requested checks on that exact head were completed with **success**: `brain-tests`, `checks`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
@@ -9,7 +36,7 @@
 - **Merge:** PR [#305 — feat(song): song runner (Python job + workflow)](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/305) was squash-merged with title `feat(song): song runner (Python job + workflow)`. Merge commit: `b39840bd4974f64b4eb7e42a4ed0cd937fb17768`. PR was re-read as closed/merged, and `rubika-agent/main` was re-read at the same SHA.
 - **Changed paths:** Exactly `agent/source/song_download.py`, `.github/workflows/song-download.yml`, and `tests/test_song_download.py`; no `src/**` path changed.
 - **Post-merge automation:** No Deploy Worker run appeared in the push-triggered workflow runs observed on merge SHA `b39840bd4974f64b4eb7e42a4ed0cd937fb17768`; the observed runs were Cloud bootstrap checks and Console Playwright smoke only. No Deploy Worker run is expected because the PR changed no `src/**` path.
-- **Next step:** `.github/workflows/song-download.yml` is a **manual** `workflow_dispatch` workflow. It has **NOT been run yet**. Owner must explicitly choose when to run it; this task did not dispatch or rerun any workflow.
+- **Run status update (2026-12-09):** `.github/workflows/song-download.yml` is a manual `workflow_dispatch` workflow and has since been run by the owner on `main` SHA `6ca28503e4b5e07389ecf6592540fc3dab56fa30`. Runs #27–#31 (`48256432187`, `48256552513`, `48256906001`, `48257251321`, `48257916406`) all completed **success**. The old note saying the workflow had not been run is stale. This report did not dispatch or rerun the workflow.
 - **Settings boundary:** No secret, variable, gate, Worker configuration, or publishing setting was changed. No workflow was manually dispatched or rerun.
 
 ---
