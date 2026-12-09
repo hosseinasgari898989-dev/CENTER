@@ -1,3 +1,20 @@
+## 2026-12-09 — Song tools PR #309 squash-merged; Deploy Worker succeeded
+
+- **PR / merge:** [PR #309 — feat(song): add owner tools and configurable daily cap](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/309) was squash-merged after the six owner-approved core checks on exact head `e18591519c706b012531b650637eeb497638f9d8` were re-read as **success**. PR is closed/merged. Merge commit: `bfb326334e8aa60b800118a53c3482436402c199`; `rubika-agent/main` was re-read at the same SHA.
+- **Core checks on exact PR head — six success:**
+  - `checks` — **success**, [run #48263702599](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48263702599).
+  - `console-browser-smoke` — **success**, [run #48263702474](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48263702474).
+  - CodeQL — **success**, no new alerts and 0 annotations; [check #148163925893](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148163925893).
+  - `Analyze (actions)` — **success**, check #148163651840.
+  - `Analyze (python)` — **success**, check #148163651992.
+  - `Analyze (javascript-typescript)` — **success**, check #148163651536.
+  - The three Analyze jobs above belong to [workflow run #48263697884](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48263697884).
+  - `brain-tests` — **not run (path filter, accepted)**. This was an src-only PR changing only `src/song_intake.js`; the owner explicitly accepted the path-filter omission for src-only PRs.
+- **Deploy Worker:** Automatically triggered by the merge push and completed **success** on merge commit `bfb326334e8aa60b800118a53c3482436402c199`: [Deploy Cloudflare Worker run #48264880934](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48264880934). Both `Validate Cloudflare API token` and `Deploy Worker` steps succeeded. Wrangler reported `Uploaded rubika-agent`, `Deployed rubika-agent triggers`, and Worker Version ID `4719aedd-347d-43d8-b2f6-0348bcc45540`. Worker URL: https://rubika-agent.h98609294.workers.dev
+- **Scope / settings:** PR changed only `src/song_intake.js` (27 additions, 3 deletions). No source code was changed during this verification. No workflow was manually dispatched or rerun; no secret, variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated. This entry is the verification record for the previously documented open PR #309; the earlier pending-merge note below is superseded by this result.
+
+---
+
 ## 2026-12-09 — Song tools PR #309 opened; merge held for untriggered brain-tests
 
 - **Branch / base / commit:** Read this file first. Created new branch `feat/song-tools` from the exact `rubika-agent/main` SHA `e2cb4ddcf24f53d18fc2c7802a32c1c898339547`. Commit: `e18591519c706b012531b650637eeb497638f9d8`, message `feat(song): add owner tools and configurable daily cap`.
