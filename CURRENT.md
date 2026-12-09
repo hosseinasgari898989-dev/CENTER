@@ -1428,3 +1428,36 @@ source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1
 - **External check suites still pending:** Cloudflare Workers and Pages — queued, zero check runs; DeepSource — queued, zero check runs. They have no conclusion; they are not reported as passed.
 - **Scope boundary:** PR not merged. No workflows were manually run, dispatched, or rerun. No secrets, variables, gates, pins, or destinations were changed. No Rubika message or publishing action occurred.
 2026-12-09 — report delivered to owner
+
+
+## 2026-12-09 — Song diagnostics PR #306 stopped on unit-test failure
+
+- **Base / branch / commit:** Read this file first. The current `rubika-agent/main` head was `f1cd250336032c039e289714cc1048996fd6c153`. Created `feat/song-diag` from that exact SHA. Commit: `c4e4f319f79007e8f0ff10076801cecf09ea5409` (`feat(song): add safe downloader diagnostics`).
+- **Exact scope verification:** All six OLD text anchors across the requested YAML/Python replacements were present exactly once before editing. The commit changes exactly two files: `.github/workflows/song-download.yml` and `agent/source/song_finder.py` (31 additions, 1 deletion). The commit diff was re-read; no other path changed.
+- **PR:** [#306 — feat(song): add safe downloader diagnostics](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/306), base `main`, head `c4e4f319f79007e8f0ff10076801cecf09ea5409`; **open, not merged**.
+- **Seven core checks on that exact head (latest observed state):**
+  - `brain-tests` — **success** (1 annotation); [run #48254930379](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48254930379).
+  - `checks` — **failure**; [run #48254930447](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48254930447).
+  - `console-browser-smoke` — **pending / in_progress**; [run #48254930439](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48254930439).
+  - `CodeQL` — initially **neutral** because default setup could not find `/language:python`; subsequent completed result is **success**, title `No new alerts in code changed by this pull request`, 0 annotations; [check #148134438477](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148134438477).
+  - `Analyze (actions)` — **success**.
+  - `Analyze (javascript-typescript)` — **success**.
+  - `Analyze (python)` — **success**.
+- **DeepSource:** Check Suite remained **queued**, with 0 check runs and no conclusion at the latest read. No DeepSource alert was present in the available check data; this is **not** counted as passed. Cloudflare Workers and Pages also remained queued, 0 check runs.
+- **Exact unit-test failure:** `checks` completed the unit-test step with one failure. The failing test is `test_song_finder.TestRobustness.test_no_secret_or_url_in_output`, at `tests/test_song_finder.py:359`. Exact traceback/output:
+  ```
+  FAIL: test_no_secret_or_url_in_output (test_song_finder.TestRobustness.test_no_secret_or_url_in_output)
+  Traceback (most recent call last):
+    File "/home/runner/work/rubika-agent/rubika-agent/tests/test_song_finder.py", line 359, in test_no_secret_or_url_in_output
+      self.assertEqual(out, "")
+  AssertionError: 'song_diag soundcloud results_1\\nsong_diag[87 chars]er\\n' != ''
+  - song_diag soundcloud results_1
+  - song_diag soundcloud_dl error_other
+  - song_diag youtube results_1
+  - song_diag youtube_dl error_other
+
+  Ran 1016 tests in 18.155s
+  FAILED (failures=1, skipped=1)
+  ```
+  The same job also failed its `Upload real libass subtitle layout matrix PNGs` step because no files matched `/home/runner/work/_temp/subtitle-layout-matrix/*.png`. The unit-test failure above is independently sufficient to block this PR.
+- **Decision / deployment:** Stopped after the failed test; no code was changed after the failure and PR #306 was not merged. Deploy Worker is **not needed** because the only changed paths are Python and workflow files and no `src/**` path changed. No workflow was manually dispatched or rerun. No secret, variable, or gate was changed.
