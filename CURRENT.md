@@ -1,3 +1,21 @@
+## 2026-12-09 — Song duration PR #313 squash-merged
+
+- **Branch / base / head:** Read \`CENTER/CURRENT.md\` before starting. Created new branch \`feat/song-duration\` from the exact \`rubika-agent/main\` SHA \`703b00bb5f10022643b0ee4e3f112c5bc9335006\`. Final PR head: \`ec038bfe845c5c5dfb69bb4bae2cd52e892ac45f\`.
+- **Exact requested edits:** Applied all nine exact-text edits. \`agent/source/song_finder.py\` now carries Deezer \`duration\` through \`_canon\`, validates it in \`_want\` (30–1200 seconds), derives the selection window in \`_dur_window\`, uses that window in \`_rank\` and \`_why\`, retries with the legacy 90–900 second window if the duration-constrained ranking returns no candidates, and passes \`want\` through the diagnostic state. Added \`test_duration_window_follows_deezer_length\` immediately before the untouched \`test_youtube_uses_node_runtime\`. No existing test was edited or weakened.
+- **Scope / source verification:** Compared against the exact base SHA: exactly two paths changed — \`agent/source/song_finder.py\` (+27, -8) and \`tests/test_song_finder.py\` (+7, -0). Branch was two commits ahead, zero behind. Re-read both files from \`feat/song-duration\`; all requested additions were present. Character scan found no code point below U+0020 except LF, and no U+2028/U+2029.
+- **PR / merge:** [PR #313 — feat(song): rank candidates using canonical duration](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/313) was squash-merged after all seven core checks on exact head \`ec038bfe845c5c5dfb69bb4bae2cd52e892ac45f\` completed **success**. PR is closed/merged. Merge commit: \`b86897f1eeb85f417634b9c2d5acc7545548c282\`; \`rubika-agent/main\` was re-read at the exact same SHA.
+- **Seven core checks on exact PR head — all success:**
+  - \`checks\` — **success**, [run #48272454459](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48272454459). The new test \`test_duration_window_follows_deezer_length\` explicitly reported \`ok\`; the main unit-test batch reported \`Ran 1025 tests in 23.504s\`. The complete workflow succeeded.
+  - \`brain-tests\` — **success**, [run #48272454251](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48272454251).
+  - \`console-browser-smoke\` — **success**, [run #48272454454](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48272454454).
+  - CodeQL — initially **neutral** (\`2 configurations not found\`); after waiting and re-reading, final status was **success**, title \`No new alerts in code changed by this pull request\`, 0 annotations; [check #148193784690](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148193784690).
+  - \`Analyze (actions)\`, \`Analyze (python)\`, and \`Analyze (javascript-typescript)\` — all **success** in [workflow run #48272449244](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48272449244). Job IDs: \`148193506324\`, \`148193506340\`, and \`148193505909\`, respectively.
+- **External check suites:** DeepSource — **queued**, 0 check runs, no alert reported in the available data. Cloudflare Workers and Pages — **queued**, 0 check runs. Neither is counted as a passed core check.
+- **Deploy Worker:** **Not needed and not run.** The squash-merge changes only the two Python paths above. Re-read \`.github/workflows/deploy-worker.yml\`: its push path filter covers only \`src/**\`, \`wrangler.jsonc\`, and \`.github/workflows/deploy-worker.yml\`. The push-triggered workflow runs observed on merge SHA \`b86897f1eeb85f417634b9c2d5acc7545548c282\` were Cloud bootstrap checks and Console Playwright smoke; no Deploy Worker run appeared.
+- **Settings / workflow boundary:** No workflow was manually dispatched or rerun; no secret, repository variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated. Local clone/test execution was unavailable because the runtime could not resolve \`github.com\`; the automatic PR CI test run verified the new regression test and full suite.
+
+---
+
 ## 2026-12-09 — Song rejection diagnostics PR #312 squash-merged
 
 - **Branch / base / head:** Read `CENTER/CURRENT.md` before starting. Created new branch `feat/song-why` from the exact `rubika-agent/main` SHA `8c652345281fc7dfcc795e3b2c421f6edee34a43`. Final PR head: `bb5981a555dd9f2a49c2e110f9baf0b3019745ac`.
