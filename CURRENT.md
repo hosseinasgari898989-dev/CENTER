@@ -1,3 +1,21 @@
+## 2026-12-09 — Song YouTube Node runtime PR #311 squash-merged
+
+- **Branch / base / head:** Created new branch `feat/song-yt-node` from current `rubika-agent/main` SHA `81c0d4d4b2ad38484b04d090a030b466c3c84bf3`. Final PR head: `2b229bbc36d19607dc3a31477aec779f18cdc0b9`.
+- **Exact requested edits:** Applied only the four requested edits: updated the song-download pip install to `"yt-dlp[default]"` and added the Node version step; added `--js-runtimes node` to the YouTube search call in `_pipeline` and the one in `_yt_search`; inserted `test_youtube_uses_node_runtime` immediately before the untouched `test_preview_fallback`.
+- **Scope / source verification:** Compared branch with the exact base: only `.github/workflows/song-download.yml` (+3, -1), `agent/source/song_finder.py` (+2, -2), and `tests/test_song_finder.py` (+9, -0) changed. Re-read all three files from `feat/song-yt-node`; each passed the control-character scan (no code point below U+0020 except LF; no U+2028/U+2029). Existing `test_preview_fallback` remains present and unchanged.
+- **PR / merge:** [PR #311 — fix(song): configure yt-dlp Node runtime](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/311) was squash-merged after all seven core checks on exact head `2b229bbc36d19607dc3a31477aec779f18cdc0b9` completed **success**. PR is closed/merged. Merge commit: `8c652345281fc7dfcc795e3b2c421f6edee34a43`; `rubika-agent/main` was re-read at the same SHA.
+- **Seven core checks on exact PR head — all success:**
+  - `checks` — **success**, [run #48268222737](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48268222737). Unit tests reported `Ran 1022 tests` and `OK (skipped=1)`. The explicit dependency-pin tests both passed: `test_every_workflow_pip_install_is_pinned` and `test_lock_file_has_only_exact_pins`. No test traceback or dependency-pin failure occurred.
+  - `brain-tests` — **success**, [run #48268222724](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48268222724).
+  - `console-browser-smoke` — **success**, [run #48268222780](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48268222780).
+  - CodeQL — **success**, title `No new alerts in code changed by this pull request`, 0 annotations; [check #148179358885](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148179358885).
+  - `Analyze (actions)`, `Analyze (python)`, and `Analyze (javascript-typescript)` — all **success** in [workflow run #48268216789](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48268216789).
+- **External check suites:** DeepSource — **queued**, 0 check runs, no alert reported in the available data. Cloudflare Workers and Pages — **queued**, 0 check runs. Neither is counted as a passed core check.
+- **Deploy Worker:** **Not needed and not run.** The squash-merge changes only `.github/workflows/song-download.yml`, `agent/source/song_finder.py`, and `tests/test_song_finder.py`. Re-read `.github/workflows/deploy-worker.yml`: its push path filter covers only `src/**`, `wrangler.jsonc`, and the deploy workflow itself. The push-triggered runs observed on merge SHA `8c652345281fc7dfcc795e3b2c421f6edee34a43` did not include Deploy Worker.
+- **Settings / workflow boundary:** No source code was changed after the PR edits. No workflow was manually dispatched or rerun; no secret, variable, gate, Worker setting, Rubika message, or publishing action was changed or initiated.
+
+---
+
 ## 2026-12-09 — Song simple-query fallback PR #310 squash-merged
 
 - **Branch / base / head:** Created new branch `feat/song-simple-query` from current `rubika-agent/main` SHA `bfb326334e8aa60b800118a53c3482436402c199`. Final PR head: `5b71c2e878b8920c11389ae4cdcf231e825fa7c3`.
