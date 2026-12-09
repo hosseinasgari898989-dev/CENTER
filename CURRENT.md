@@ -1,3 +1,29 @@
+## 2026-12-09 — افزودن پشتیبانی دانلود YouTube، PR #315 با موفقیت squash-merge شد
+
+- **شاخه و مبنا:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/yt-downloader-1` از SHA دقیق `rubika-agent/main` یعنی `f3b3c67547a188f8c4ee8e5699c6440a0a8b289e` ساخته شد. شاخه یک commit جلوتر از مبنا و صفر commit عقب‌تر بود.
+- **Commit و PR:** commit شاخه `27afeb72722a27b69896419d93db96cc99e65033` با پیام `feat(download): add YouTube media support` ساخته شد. [PR #315](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/315) با squash ادغام شد. merge commit برابر `8397b512fd979638b286070b5b8c77314672cd86` است؛ PR بسته/merged و `rubika-agent/main` پس از merge دقیقاً روی همین SHA بازخوانی شد.
+- **تغییرات دقیق:** فقط پنج مسیر تغییر کردند:
+  1. `src/dl_links.js`: میزبان‌ها و شناسهٔ ۱۱ کاراکتری YouTube اضافه شد؛ مسیرهای watch، youtu.be، shorts، embed، live و v پشتیبانی می‌شوند و کلید `yt:` ساخته می‌شود.
+  2. `agent/source/media_download.py`: دامنه‌های YouTube به allowlist اضافه شد؛ `DEFAULT_FORMAT` و `YT_FORMAT`، تابع `is_youtube`، انتخاب فرمت مخصوص YouTube، Node JS runtime، کوکی اختیاری `YT_COOKIES` با مجوز فایل 0600، کلید `yt:` و جلوگیری از هدایت خطای YouTube به مسیر عکس‌ها اضافه شدند.
+  3. `.github/workflows/media-download.yml`: ورودی محیطی `YT_COOKIES: ${{ secrets.YT_COOKIES }}` و نصب `"yt-dlp[default]"` اضافه شد. هیچ secret جدیدی ایجاد یا مقداردهی نشد.
+  4. `tests/test_media_download_youtube.py`: تست `test_hosts_and_keys` با import header و sys.path هم‌سبک `tests/test_song_download.py` ایجاد شد.
+  5. `tests/test_dl_links.py`: فقط URL مورد قدیمی YouTube که انتظار `unsupported_platform` داشت، به Facebook تغییر کرد؛ انتظار همان ماند و هیچ تست دیگری تضعیف یا تغییر نکرد.
+- **بررسی کد Worker پیش از commit (فقط خواندنی):**
+  - `src/dl_intake.js`: متن `unsupported_platform` هنوز می‌گوید فقط Instagram و TikTok پشتیبانی می‌شوند؛ متن از نظر فهرست پلتفرم‌ها قدیمی است، اما لینک معتبر YouTube توسط parser قبول می‌شود و به این پیام نمی‌رسد. بنابراین این فایل تغییر نکرد.
+  - `src/dl_api.js`: `KEY_RE` هنوز فقط `ig:` و `tt:` را برای `resolved_key` اضافی قبول می‌کند؛ با این حال کلید پایهٔ صف، یعنی `row.key` با پیشوند `yt:`، از ابتدا وارد مجموعهٔ cache می‌شود و به‌تنهایی حذف یا رد نمی‌شود. متن `login_required` هم Instagram را نام می‌برد و ممکن است برای خطای ورود YouTube گمراه‌کننده باشد، اما باعث رد لینک معتبر نمی‌شود. این فایل نیز تغییر نکرد.
+- **کنترل محدوده و کاراکترها:** compare با مبنای دقیق، فقط همان پنج فایل بالا را نشان داد. تمام پنج فایل از شاخه پس از commit دوباره خوانده شدند. اسکن هر فایل هیچ کاراکتر زیر U+0020 به‌جز LF و هیچ U+2028/U+2029 پیدا نکرد.
+- **هفت بررسی اصلی روی head دقیق PR — همگی success:**
+  - `checks` — **success**، [run #48292417930](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48292417930). تست جدید `test_hosts_and_keys ... ok` ثبت شد؛ unit tests شامل `Ran 1027 tests` و `OK (skipped=1)` بود. بقیهٔ مرحله‌های workflow نیز موفق شدند؛ live Worker smoke و credential verification طبق workflow با وضعیت skipped اجرا نشدند.
+  - `brain-tests` — **success**، [run #48292417719](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48292417719).
+  - `console-browser-smoke` — **success**، [run #48292417821](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48292417821).
+  - CodeQL — ابتدا **neutral** با عنوان `2 configurations not found` بود؛ پس از انتظار و بازخوانی نتیجهٔ نهایی **success** شد: `No new alerts in code changed by this pull request`، صفر annotation؛ [check #148263429987](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148263429987).
+  - `Analyze (actions)`، `Analyze (python)` و `Analyze (javascript-typescript)` — هر سه **success** در [workflow run #48292413018](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48292413018). شناسه‌ها: `148263035190`، `148263035812` و `148263035639`.
+- **فراخوان‌های خارجی:** DeepSource و Cloudflare Workers and Pages در آخرین بررسی هر دو `queued` و دارای صفر check run بودند؛ هیچ alert یا failureای در دادهٔ قابل مشاهده نبود. این دو مورد جزو هفت بررسی اصلی success‌شده حساب نشده‌اند.
+- **Deploy Worker:** به علت تغییر `src/dl_links.js`، اجرای خودکار push فعال شد و [Deploy Cloudflare Worker run #48292793521](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48292793521) روی merge SHA `8397b512fd979638b286070b5b8c77314672cd86` با نتیجهٔ **success** پایان یافت. مرحلهٔ اعتبارسنجی Cloudflare API token و مرحلهٔ Deploy Worker هر دو موفق بودند.
+- **مرز تنظیمات و اجرا:** هیچ workflowای دستی dispatch یا rerun نشد؛ هیچ secret، repository variable، gate یا تنظیم Worker تغییر نکرد. هیچ پیام روبیکا، عملیات انتشار یا اقدام روی کانال انجام نشد.
+
+---
+
 ## 2026-12-09 — Song candidate seconds diagnostics PR #314 squash-merged
 
 - **Branch / base / head:** Read CENTER/CURRENT.md first. Created feat/song-secs from the exact rubika-agent/main SHA b86897f1eeb85f417634b9c2d5acc7545548c282. Final PR head: d04521c6b339b4622ef36d2515190d3961581777.
