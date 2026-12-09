@@ -1,3 +1,30 @@
+## 2026-12-09 — YouTube downloader Stage 2a؛ کیفیت انتخابی و محدودیت جداگانه ادغام و Deploy شد
+
+- **Branch / base / head:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/yt-quality` از SHA دقیق `rubika-agent/main` یعنی `8397b512fd979638b286070b5b8c77314672cd86` ساخته شد. commit نهایی شاخه `0769efe18f49b965a1437b675d132bd58416d569` بود.
+- **PR / merge:** [PR #316 — feat(download): add selectable YouTube qualities](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/316) پس از موفقیت همهٔ هفت بررسی اصلی با روش squash ادغام شد. merge commit برابر `189ff5d586803f9b724f62782b722c49fc0e7ed2` است. PR بسته/merged و `rubika-agent/main` پس از merge دقیقاً روی همین SHA بازخوانی شد.
+- **تغییرات دقیق:** compare با مبنای دقیق، فقط ۹ مسیر زیر را تغییرکرده نشان داد:
+  1. `src/dl_links.js`: کیفیت YouTube از متن پس از لینک خوانده می‌شود؛ پیش‌فرض 480، مقادیر مجاز 360/480/720، پشتیبانی از پسوند `p` و ارقام فارسی/عربی؛ مقدار دیگر با reason برابر `bad_quality` رد می‌شود. Instagram و TikTok فیلد quality دریافت نمی‌کنند.
+  2. `src/dl_intake.js`: کیفیت در کلید صف/کش به صورت `yt:<id>:<quality>` وارد می‌شود؛ limiter مستقل YouTube با کلید کاربر `yt|<sender>` و فاصلهٔ ۳۰ دقیقه اضافه شد. limiter اینستاگرام/تیک‌تاک ۱۰ دقیقه ماند؛ cache lookup، cache delete، duplicate check و insert از همان `jobKey` استفاده می‌کنند. متن unsupported_platform، خطای کیفیت نامعتبر و status text نیز به‌روزرسانی شد.
+  3. `src/dl_api.js`: فیلد platform به RETURNING خطای failed اضافه شد و refund فقط شمارندهٔ مربوط به همان پلتفرم را reset می‌کند؛ برای YouTube فقط `yt|<sender>` reset می‌شود.
+  4. `agent/source/media_download.py`: `YT_KEY_RE`، `yt_quality` و `yt_format` اضافه شدند؛ `download` کیفیت را به‌عنوان آرگومان چهارم اختیاری می‌گیرد؛ فرمت انتخابی با کیفیت هماهنگ است؛ metadata انتخاب فرمت از `fmt.txt` خوانده و به‌صورت محدود log می‌شود. هنگام `too_large` برای YouTube، fallback فقط یک مرحله است: 720→480 یا 480→360؛ برای 360 retry انجام نمی‌شود.
+  5. `tests/test_dl_links.py`: کیفیت 720، پیش‌فرض 480، 720p، ارقام فارسی، رد 1080 و بی‌تأثیر بودن عدد روی Instagram/TikTok پوشش داده شد.
+  6. `tests/dl_intake_check.mjs`: تست کلید job/cache، limiter مجزای ۳۰ دقیقه‌ای، ادامهٔ مجاز Instagram بلافاصله پس از YouTube، exemption مالک و پیام کیفیت نامعتبر اضافه شد.
+  7. `tests/dl_api_check.mjs`: تست حفظ کلید کیفیت‌دار در cache و reset فقط شمارندهٔ YouTube برای failed اضافه شد.
+  8. `tests/test_media_download.py`: چهار fake downloader موجود فقط امضای خود را برای آرگومان اختیاری quality سازگار کردند؛ assertionهای قبلی تغییر نکردند.
+  9. `tests/test_media_download_youtube.py`: تست helperهای کیفیت و fallback ladder اضافه شد.
+- **بررسی تست‌های قدیمی:** در `tests/dl_intake_check.mjs`، assertion قدیمی متن `unsupported_platform` در بخش caseهای 10–11 که regex ناقص `/فقط لینک اینستاگرام/` داشت، به regex متن کامل جدید `/❌ فقط لینک اینستاگرام، تیک‌تاک و یوتیوب پشتیبانی می‌شود\./` تغییر یافت. جست‌وجو در تست‌های موجود assertionی برای `YT_FORMAT` پیدا نکرد؛ هیچ assertion دیگری تضعیف یا حذف نشد.
+- **کنترل محدوده و کاراکترها:** تمام ۹ فایل از شاخه پس از commit دوباره خوانده شدند. compare فقط همین ۹ مسیر را نشان داد و هیچ workflow فایلی تغییر نکرد. اسکن هر ۹ فایل هیچ کاراکتر زیر U+0020 به‌جز LF و هیچ U+2028/U+2029 پیدا نکرد.
+- **هفت بررسی اصلی روی head دقیق PR — همگی success:**
+  - `checks` — **success**، [run #48296639872](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48296639872). Unit tests: `Ran 1029 tests in 18.696s` و `OK (skipped=1)`. لاگ، `test_links ... ok`، `test_node_checks` برای dl_api و dl_intake، `test_process_fallback_ladder ... ok` و `test_quality_helpers ... ok` را صریحاً ثبت کرده است.
+  - `brain-tests` — **success**، [run #48296639969](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48296639969).
+  - `console-browser-smoke` — **success**، [run #48296639840](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48296639840).
+  - CodeQL — ابتدا **neutral** با عنوان `1 configuration not found` بود؛ پس از انتظار و بازخوانی نتیجهٔ نهایی **success** شد: `No new alerts in code changed by this pull request`، صفر annotation؛ [check #148278006894](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/148278006894).
+  - `Analyze (actions)`، `Analyze (python)` و `Analyze (javascript-typescript)` — هر سه **success** در [workflow run #48296636866](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48296636866). شناسه‌ها: `148277692422`، `148277692950` و `148277692991`.
+- **Deploy Worker:** به علت تغییر `src/**`، اجرای خودکار push فعال شد و [Deploy Cloudflare Worker run #48296943790](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48296943790) روی merge SHA `189ff5d586803f9b724f62782b722c49fc0e7ed2` با نتیجهٔ **success** پایان یافت. مرحلهٔ اعتبارسنجی Cloudflare API token و مرحلهٔ Deploy Worker هر دو موفق بودند. Workflow دستی dispatch یا rerun نشد.
+- **مرز تنظیمات:** هیچ workflow file، secret، repository variable یا gate تغییر نکرد. هیچ پیام روبیکا، عملیات انتشار یا اقدام روی کانال انجام نشد.
+
+---
+
 ## 2026-12-09 — افزودن پشتیبانی دانلود YouTube، PR #315 با موفقیت squash-merge شد
 
 - **شاخه و مبنا:** ابتدا `CENTER/CURRENT.md` خوانده شد. شاخهٔ تازهٔ `feat/yt-downloader-1` از SHA دقیق `rubika-agent/main` یعنی `f3b3c67547a188f8c4ee8e5699c6440a0a8b289e` ساخته شد. شاخه یک commit جلوتر از مبنا و صفر commit عقب‌تر بود.
