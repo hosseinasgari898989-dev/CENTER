@@ -1,3 +1,17 @@
+## 2026-12-10 — PR #321: دانلودر MEGA تا ۳ گیگابایت؛ squash merge و deploy موفق
+
+- **PR / merge:** [PR #321 — feat(download): ask before retrying YouTube above 3 GB](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/321) با روش **squash** ادغام شد. head نهایی PR: `2a7f0679a18b58d5fe7f87abef64931f56317f6c`؛ merge commit و SHA نهایی `rubika-agent/main`: `59612340d8db8bed19d6c17be96f70324fe09a31`.
+- **تغییرات:** سقف لینک موقت MEGA به **۳ گیگابایت** رسید و timeoutهای دانلود/آپلود طولانی‌تر شدند؛ برای ویدیوی یوتیوبِ بیش از سقف، عضو گروه پیش از تلاش با کیفیت پایین‌تر سؤال **بله/نه** دریافت می‌کند؛ مهلت jobهای `queued` برابر **۳۰ دقیقه** و مهلت jobهای `running` برابر **۱۱۰ دقیقه از `claimed_at`** جدا شد؛ فایل `LIMITS.md` برای ثبت محدودیت‌ها، مقادیر پیش‌فرض و محل تغییر ساخته شد.
+- **هفت check اصلی:** `checks`, `brain-tests`, `console-browser-smoke`, CodeQL و سه مورد Analyze (python/actions/javascript-typescript) همگی روی head دقیق PR **success** شدند.
+- **Deploy:** اجرای خودکار [Deploy Cloudflare Worker #48638617024](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48638617024) روی `main` و دقیقاً merge SHA بالا **success** شد. هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق بودند.
+- **کارهای باقی‌مانده:**
+  1. **مورد A:** افزودن وضعیت `sending` به شمارش active و تشخیص duplicate/dedup.
+  2. **مورد B:** رفع کلید مشترک جدول `dl_pending` بین سه نوع سؤال با namespace/key مستقل.
+  3. افزودن محدودیت‌های آرت و آهنگ به `LIMITS.md` در یک PR جداگانه.
+- **مرز عملیات:** هیچ secret، gate، `wrangler.jsonc` یا تنظیم workflow تغییر نکرد. PR پس از تأیید MERGE مالک squash-merge شد؛ deploy فقط از trigger خودکار push روی main اجرا شد.
+
+---
+
 ## 2026-12-10 — PR #320: انقضای مطمئن پرسش‌های بی‌پاسخ
 
 - **تشخیص مسیر زمان‌بندی:** Worker از `wrangler.jsonc` با cron برابر `*/30 * * * *` (هر ۳۰ دقیقه) فعال می‌شود. `base.scheduled()` در `src/index.js` فقط `runWorkflowCron(...)` را برمی‌گرداند؛ پرچم‌های dispatch آن، `finally` در `src/worker_entry.js` را مسدود نمی‌کنند و آن بلوک در هر tick تلاش می‌کند `expirePendingQuestions(env)` را اجرا کند. cronهای GitHub Actions، این تابع را صدا نمی‌زنند و جایگزین Worker cron نیستند.
