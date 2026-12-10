@@ -1,4 +1,4 @@
-## 2026-12-10 — PR #322: جلوگیری از ارسال ویدیوی بی‌صدای YouTube؛ squash merge و Deploy موفق
+## 2026-12-11 — PR #322: جلوگیری از ارسال ویدیوی بی‌صدای YouTube؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #322 — fix(download): prevent silent YouTube videos](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/322) با روش **squash** ادغام شد. head نهایی PR: `bd0d35ea0ad6b7902415f40f68f8e7ece4c427b6`؛ merge commit و SHA نهایی `rubika-agent/main`: `139615cfd2b62ff95a9c35dad0901ec9debaa75c`.
 - **تغییرات:** workflow دانلود در `.github/workflows/media-download.yml` مرحلهٔ `Install ffmpeg` را برای در دسترس بودن `ffmpeg` و `ffprobe` نصب می‌کند. در `agent/source/media_download.py` فقط فایل نهایی انتخاب می‌شود: فایل ادغام‌شدهٔ `video.mp4` در اولویت است و streamهای جداگانهٔ `video.fNNN.*` پذیرفته نمی‌شوند؛ در صورت نبود فایل ادغام‌شده، یک خروجی تک‌فایلی نهایی قابل قبول است. `ffprobe` نوع streamها را می‌خواند؛ اگر URL یوتیوب باشد و probe با موفقیت انجام شود ولی stream صوتی وجود نداشته باشد، دانلود با کد خطای `no_audio` رد می‌شود. در صورت شکست/در دسترس نبودن `ffprobe`، نتیجه `unknown` ثبت و فایل مسدود نمی‌شود. متن خطای `no_audio` در `src/dl_api.js` اضافه شد.
