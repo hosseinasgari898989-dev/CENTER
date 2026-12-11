@@ -1,3 +1,17 @@
+## 2026-12-11 — PR #326: جایگزینی سؤال pending و پرسش کیفیت ویدیوی همراه YouTube Shorts؛ squash merge و Deploy موفق
+
+- **PR / merge:** [PR #326 — feat(download,song): replaced-question notice and quality question after yes on YouTube Shorts](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/326) با روش **squash** ادغام شد. head نهایی PR: `73de3b7f20fbdb21dbf4199fd4f20d15a085ea24`؛ merge commit و SHA نهایی `rubika-agent/main`: `69d42aa0d3dc5de1be95045a9858523f8631cb2b`.
+- **هفت check اصلی روی head دقیق PR:** هر هفت مورد **success** شدند: [checks](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800468871/job/150036797074)، [brain-tests](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800468955/job/150036797286)، [console-browser-smoke](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800468888/job/150036796281)، [CodeQL](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/150037166444)، و سه مورد [Analyze (actions)](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800465810/job/150036796895)، [Analyze (javascript-typescript)](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800465810/job/150036796926)، [Analyze (python)](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48800465810/job/150036796324).
+- **تست‌های unit:** در workflow `checks`: `Ran 1071 tests in 21.146s` و `OK (skipped=1)`. تست‌های subtitle tools (۱۷)، Mob X subtitle pipeline (۳۳)، audio decode (۴ مورد، ۱ skipped)، speech gate (۸)، Cloudflare Worker unit tests و self-test نیز موفق شدند.
+- **Deploy Cloudflare Worker:** اجرای خودکار [Deploy Cloudflare Worker #48870006251](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48870006251) روی merge SHA دقیق `69d42aa0d3dc5de1be95045a9858523f8631cb2b` با نتیجهٔ **success** کامل شد. هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق بودند.
+- **Audit item B:** بسته شد. `savePending` اکنون ردیف قبلی عضو را با کلید `(chat_id, sender)` حذف می‌کند و پیام سؤال قبلی را با متن «↪️ این سؤال با درخواست جدیدت جایگزین شد.» ویرایش می‌کند؛ سپس ردیف سؤال جدید را درج می‌کند. هیچ تغییر schema انجام نشد.
+- **قابلیت جدید آهنگ/ویدیو:** پس از پاسخ «بله» به درخواست `//` برای YouTube Shorts، همان پیام سؤال به پرسش کیفیت `۳۶۰/۴۸۰/۷۲۰` تبدیل می‌شود. نوع pending جدید `songvideoq` است و آهنگ و ویدیو فقط پس از پاسخ کیفیت شروع می‌شوند؛ Instagram و TikTok تغییر نکردند.
+- **محدودیت زمان پاسخ:** این مسیر می‌تواند در مجموع حدود **۶ دقیقه** طول بکشد، چون دو پنجرهٔ جداگانهٔ پاسخ ۳ دقیقه‌ای دارد (ابتدا بله/نه، سپس انتخاب کیفیت). پنجرهٔ هر سؤال همچنان ۳ دقیقه است.
+- **یادداشت LIMITS.md:** هنوز باید محدودیت این مسیرِ دو مرحله‌ای/حداکثر حدود ۶ دقیقه و یادداشت قدیمی `WINDOW_MS` در یک PR بعدی ثبت/اصلاح شوند؛ در این PR تغییر نکردند.
+- **Audit:** مورد **B** بسته شد؛ موارد باز باقی‌مانده: **D، E، F، G، H**.
+- **مرز عملیات:** هیچ gate، secret، کانال مقصد، group ID یا `wrangler.jsonc` تغییر نکرد. Deploy فقط با trigger خودکار push انجام شد؛ هیچ workflowای دستی dispatch یا rerun نشد.
+
+---
 ## 2026-12-11 — PR #325: شمارش jobهای sending و تعیین تکلیف ارسال‌های متوقف‌شده؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #325 — fix(download): count 'sending' jobs as active and settle stuck sending jobs from the cron](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/325) با روش **squash** ادغام شد. head نهایی PR: `dfe46ca05eb8b3faf26bc9df8c43c8dba3144225`؛ merge commit و SHA نهایی `rubika-agent/main`: `82c3d2c7f229763df281bc78d4c2b834226ed3d0`.
