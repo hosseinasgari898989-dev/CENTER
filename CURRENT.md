@@ -1,3 +1,16 @@
+## 2026-12-11 — PR #325: شمارش jobهای sending و تعیین تکلیف ارسال‌های متوقف‌شده؛ squash merge و Deploy موفق
+
+- **PR / merge:** [PR #325 — fix(download): count 'sending' jobs as active and settle stuck sending jobs from the cron](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/325) با روش **squash** ادغام شد. head نهایی PR: `dfe46ca05eb8b3faf26bc9df8c43c8dba3144225`؛ merge commit و SHA نهایی `rubika-agent/main`: `82c3d2c7f229763df281bc78d4c2b834226ed3d0`.
+- **Checkها:** هر ۷ check اصلی روی head دقیق بالا موفق شدند: `checks`، `brain-tests`، `console-browser-smoke`، CodeQL و سه مورد Analyze (python / actions / javascript-typescript).
+- **تست‌های unit:** در check اصلی `checks`، نتیجهٔ دقیق `Ran 1071 tests in 20.060s` و `OK (skipped=1)` ثبت شد. تست‌های اضافهٔ subtitle tools (۱۷)، subtitle pipeline (۳۳)، audio decode (۴ مورد، ۱ skipped) و speech gate (۸) نیز موفق شدند؛ تست‌های Worker و self-test هم موفق شدند.
+- **Deploy Cloudflare Worker:** اجرای خودکار [Deploy Cloudflare Worker #48749375697](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48749375697) روی merge SHA دقیق بالا با نتیجهٔ **success** کامل شد. هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق بودند.
+- **رفتار دانلودر:** وضعیت `sending` اکنون با ثابت مشترک `ACTIVE_JOB_SQL` در تشخیص duplicate، سقف حداکثر **۳ job فعال** و شمارش فرمان `/دانلود وضعیت` لحاظ می‌شود. پنجرهٔ `sending` برابر **۹۰ دقیقه** (`SENDING_WINDOW_MS`) است، نه ۳۰ دقیقه. تابع `settleStuckSending` هم از `/api/dl/next` و هم از Worker cron اجرا می‌شود؛ jobهای متوقف‌شده را به `uncertain` تبدیل می‌کند و هرگز خودکار دوباره نمی‌فرستد. دو fixture قدیمی تست از **۳۱** به **۹۱ دقیقه** تغییر کردند.
+- **یادداشت LIMITS.md:** ردیف `WINDOW_MS` هنوز عبارت «رفتارهای صف/ارسال وابسته به آن» را دارد؛ این توصیف دیگر دقیق نیست و باید در PR بعدی اصلاح شود.
+- **Audit:** مورد **A** انجام شد؛ موارد باز باقی‌مانده: **B، D، E، F، G، H**. موارد **C** و **I** در PR #323 بسته شدند و مورد **J** در PR #324 بسته شد.
+- **مرز تغییرات:** هیچ gate، secret، کانال مقصد، group ID یا `wrangler.jsonc` تغییر نکرد. Deploy فقط با trigger خودکار push انجام شد؛ هیچ workflowای دستی dispatch یا rerun نشد.
+
+---
+
 ## 2026-12-11 — PR #324: پاک‌سازی زمان‌بندی‌شدهٔ dl_cache و song_cache؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #324 — feat(cache): 60-day cleanup for dl_cache and song_cache + one-time purge of old YouTube cache](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/324) با روش **squash** ادغام شد. head نهایی PR: `586a17074547a6bdb89719c5c4be98c47105841d`؛ merge commit و SHA نهایی `rubika-agent/main`: `538ae2c65033e5cc5e810a9f6e46fba839573ebb`.
