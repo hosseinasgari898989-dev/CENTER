@@ -1,3 +1,15 @@
+## 2026-12-11 — PR #324: پاک‌سازی زمان‌بندی‌شدهٔ dl_cache و song_cache؛ squash merge و Deploy موفق
+
+- **PR / merge:** [PR #324 — feat(cache): 60-day cleanup for dl_cache and song_cache + one-time purge of old YouTube cache](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/324) با روش **squash** ادغام شد. head نهایی PR: `586a17074547a6bdb89719c5c4be98c47105841d`؛ merge commit و SHA نهایی `rubika-agent/main`: `538ae2c65033e5cc5e810a9f6e46fba839573ebb`.
+- **Checkها:** هر ۷ check روی head دقیق PR موفق شدند: `checks`، `brain-tests`، `console-browser-smoke`، CodeQL و سه مورد Analyze (python / actions / javascript-typescript).
+- **تست‌های unit:** در check اصلی `checks`، نتیجهٔ دقیق `Ran 1071 tests in 19.301s` و `OK (skipped=1)` ثبت شد.
+- **Deploy Cloudflare Worker:** اجرای خودکار [Deploy Cloudflare Worker #48744401880](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48744401880) روی merge SHA دقیق بالا با نتیجهٔ **success** کامل شد. هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق بودند.
+- **رفتار کش:** Worker cron ردیف‌های `dl_cache` و `song_cache` قدیمی‌تر از **۶۰ روز** را حذف می‌کند؛ حداکثر **۵۰۰ ردیف برای هر حذف** و حداکثر **۱۵۰۰ ردیف در هر اجرا**، با اجرای حداکثر یک بار در هر ساعت. پاک‌سازی یک‌باره، ردیف‌های `dl_cache` با کلید `yt:` و `created_at` پیش از `2026-12-11T01:30:00Z` را حذف می‌کند و اتمام آن با پرچم `dl_cache_yt_purged_v1` در `panel_state` ثبت می‌شود. ایندکس‌های جدید: `idx_dl_cache_created` و `song_cache_created`.
+- **Audit:** مورد **J** انجام شد؛ موارد باز باقی‌مانده: **A، B، D، E، F، G، H**.
+- **مرز تغییرات:** هیچ gate، secret، کانال مقصد، group ID یا `wrangler.jsonc` تغییر نکرد. Deploy فقط از trigger خودکار push انجام شد؛ هیچ workflowای دستی dispatch یا rerun نشد.
+
+---
+
 ## 2026-12-11 — PR #323: محدودسازی لینک‌های آهنگ به YouTube Shorts؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #323 — feat(song): allow only YouTube Shorts for //, fix daily count](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/323) با روش **squash** ادغام شد. head نهایی PR: `290679be1674a6699f502c1687737f97c009e31a`؛ merge commit و SHA نهایی `rubika-agent/main`: `a234bc600bfa648849540309b9163325edca5f33`.
