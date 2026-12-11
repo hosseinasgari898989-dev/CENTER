@@ -1,3 +1,16 @@
+## 2026-12-11 — PR #323: محدودسازی لینک‌های آهنگ به YouTube Shorts؛ squash merge و Deploy موفق
+
+- **PR / merge:** [PR #323 — feat(song): restrict song links to supported short-video sources](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/323) با روش **squash** ادغام شد. head نهایی PR: `290679be1674a6699f502c1687737f97c009e31a`؛ merge commit و SHA نهایی `rubika-agent/main`: `a234bc600bfa648849540309b9163325edca5f33`.
+- **Checkها:** هر ۷ check روی head دقیق PR موفق شدند: `checks`، `brain-tests`، `console-browser-smoke`، CodeQL و سه مورد Analyze (python / actions / javascript-typescript).
+- **تست‌های unit:** در check اصلی `checks`، نتیجهٔ دقیق `Ran 1071 tests in 16.119s` و `OK (skipped=1)` ثبت شد.
+- **Deploy Cloudflare Worker:** اجرای خودکار [Deploy Cloudflare Worker #48736845797](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/48736845797) روی merge SHA دقیق بالا با نتیجهٔ **success** کامل شد. هر دو مرحلهٔ `Validate Cloudflare API token` و `Deploy Worker` موفق بودند.
+- **رفتار لینک آهنگ:** لینک‌های `//` اکنون فقط Instagram، TikTok و YouTube Shorts را می‌پذیرند؛ YouTube معمولی و `youtu.be` پیش از مصرف quota رد می‌شوند.
+- **محاسبهٔ سقف روزانهٔ song:** بازهٔ «امروز» از نیمه‌شب UTC شروع می‌شود و فقط `dispatch_failed` از محاسبهٔ سقف روزانه مستثنا است. این تغییر بخش شمارش روزانه از audit item I را پوشش می‌دهد.
+- **Audit item C:** به روش متفاوتی حل شد: Shorts مجاز است و سایر لینک‌های YouTube رد می‌شوند.
+- **موارد باقی‌ماندهٔ audit:** A، B، D، E، F، G، H و J. پاک‌سازی `song_cache` همچنان باز است (مورد J).
+
+---
+
 ## 2026-12-11 — PR #322: جلوگیری از ارسال ویدیوی بی‌صدای YouTube؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #322 — fix(download): prevent silent YouTube videos](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/322) با روش **squash** ادغام شد. head نهایی PR: `bd0d35ea0ad6b7902415f40f68f8e7ece4c427b6`؛ merge commit و SHA نهایی `rubika-agent/main`: `139615cfd2b62ff95a9c35dad0901ec9debaa75c`.
