@@ -1,3 +1,10 @@
+## 2026-12-12 — PR #330: ffmpeg install retry and verification
+
+- **PR / merge:** [PR #330 — fix(workflows): fail clearly when ffmpeg install is unavailable](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/330) was squash-merged. PR head SHA: `980da13564ea4eb6047160f04d131bdb01e799bc`; merge commit SHA: `5ce7ab2b6324fabcc121630611cf297130391903`.
+- PR #330 merged: the 'Install ffmpeg' step in media-download.yml and song-download.yml now retries install after a failed update, and fails with ffmpeg_missing if ffmpeg/ffprobe are absent. Cause: Actions run 48919352102 passed this step silently without ffmpeg. No limit changed. Next: repeat the big YouTube request in the group and read the 'Install ffmpeg' step log; PR #329 (ffmpeg merge fallback) is still open and needs its own review.
+
+---
+
 ## 2026-12-12 — PR #328: second-account MEGA temporary links merged
 
 - **PR / merge:** [PR #328](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/328) was squash-merged. PR head SHA: `ba0c93087de8ad162495cba3beb9e4902ca8bdd7`; merge commit SHA: `f009648bde0890ad2aaac12b6f6490b9cf3eebbb`.
