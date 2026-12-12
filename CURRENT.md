@@ -1,3 +1,12 @@
+## 2026-12-12 — PR #328: second-account MEGA temporary links merged
+
+- **PR / merge:** [PR #328](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/328) was squash-merged. PR head SHA: `ba0c93087de8ad162495cba3beb9e4902ca8bdd7`; merge commit SHA: `f009648bde0890ad2aaac12b6f6490b9cf3eebbb`.
+- PR #328: downloader temp MEGA links now use only the second account (`MEGA_DL_EMAIL` / `MEGA_DL_PASSWORD`, no fallback to the Vault account); `ensure_folders()` creates `/Rubika-Agent/tmp-links` on a new account; no limit value changed; temp links created on the old account before the merge are not cleaned automatically and must be deleted by hand from its `tmp-links` folder.
+- **Deploy Worker:** did not run; no files under `src/**` changed in PR #328, so a Worker deployment was not expected.
+- **Next:** live test with a big file in the group, then Step 3 (AI token protection).
+
+---
+
 ## 2026-12-12 — PR #327: بستن موارد audit و به‌روزرسانی LIMITS.md؛ squash merge و Deploy موفق
 
 - **PR / merge:** [PR #327 — fix(download,art,docs): no resend after unknown send result, reply for expired-link notices, art owner-help cleanup, LIMITS.md](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/327) با روش **squash** ادغام شد. head دقیق PR: `3c543ef5abfa31659dc09a9f851f4a45f69dd469`؛ merge commit و SHA نهایی `rubika-agent/main`: `dcecfe1b4a644e3fa2e12539983056f1e592f1a7`. توضیحات PR به‌طور کامل به‌عنوان بدنهٔ commit حفظ شد؛ PR صریحاً ثبت کرده بود: **Combined PR because the owner explicitly asked for it.**
