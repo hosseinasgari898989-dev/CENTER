@@ -1,3 +1,12 @@
+## 2026-12-12 — PR #329 closed by owner decision; YouTube live test recorded
+
+- **PR #329:** [PR #329 — verified FFmpeg fallback for split YouTube streams](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/329) was closed without merge by owner decision. The root cause (FFmpeg not installed) was fixed by PR #330, so the fallback is not needed.
+- **Owner-reported live test:** A ~1.16 GB 720p YouTube video (with sound) opened via the second-account MEGA link.
+- **Owner-reported one-off failure:** Another 40-minute video (`KkolDM7emNo`) failed once in run `127` with the exact error `Failed to extract any player response`; run `128` succeeded. The cause is unknown. Take no action unless it repeats.
+- **Next:** Step 3 — AI token protection. The plan has not yet been approved.
+
+---
+
 ## 2026-12-12 — PR #330: ffmpeg install retry and verification
 
 - **PR / merge:** [PR #330 — fix(workflows): fail clearly when ffmpeg install is unavailable](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/330) was squash-merged. PR head SHA: `980da13564ea4eb6047160f04d131bdb01e799bc`; merge commit SHA: `5ce7ab2b6324fabcc121630611cf297130391903`.
