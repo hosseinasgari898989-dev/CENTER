@@ -1,3 +1,441 @@
+## 2026-12-14 — Phase 2: code inventory for the combined bridge+SelfBot PR
+
+**Inventory baseline:** `hosseinasgari898989-dev/rubika-agent/main`, commit `6e2a7335596c28ec1c66f9a9ab1734eaea8ec548`. This is a read-only source inventory. No rubika-agent file, branch, secret, variable, gate, destination, group ID or Wrangler configuration was changed by this task.
+
+### 1) Owner invite code: creation and use
+
+Creation is in `src/console_api.js`, under `sub === "/owners/invite"` and POST. Exact code:
+
+```js
+if (sub === "/owners/invite" && m === "POST") {
+  const parsed = await readJson(request);
+  if (!parsed.ok) return fail(parsed.error, parsed.status);
+  const inviteCode = "INV-" + randomHex(16).toUpperCase();
+  const codeHash = await sha256Hex(inviteCode);
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  await auditMutation([
+    env.DB.prepare("INSERT INTO console_owner_invites (code_hash, expires_at) VALUES (?, ?)").bind(codeHash, expiresAt),
+  ], "console_owner_invite", { expires_at: expiresAt, lifetime_minutes: 60 });
+  return json({ ok: true, invite_code: inviteCode, expires_at: expiresAt }, 201);
+}
+```
+
+The plaintext code is returned once by the console API; only its SHA-256 hash is stored in `console_owner_invites`. It expires after 60 minutes.
+
+The only consumer found is `tryClaim(env, ev)` in `src/owner_panel.js`. It is reached when a private text message matches `/claim <code>`. Exact lookup and grant transaction:
+
+```js
+const codeHash = await sha256Hex(supplied);
+const now = new Date().toISOString();
+const invite = await env.DB.prepare("SELECT id FROM console_owner_invites WHERE code_hash = ? AND used_at IS NULL AND expires_at > ?")
+  .bind(codeHash, now).first();
+if (!invite) {
+  await setState(env, "claim_fails", Number(await getState(env, "claim_fails", "0")) + 1);
+  await send(env, ev.chat, "❌ کد دعوت نامعتبر یا منقضی شده است.");
+  return;
+}
+const label = "ناظر " + idTail(ev.chat);
+const results = await env.DB.batch([
+  env.DB.prepare("UPDATE console_owner_invites SET used_at = ?, used_by = ? WHERE id = ? AND used_at IS NULL AND expires_at > ?")
+    .bind(now, ev.chat, invite.id, now),
+  env.DB.prepare("INSERT INTO console_owners (chat_id, label, role, enabled, claimed_at, last_seen_at) SELECT ?, ?, 'viewer', 1, ?, ? WHERE changes() = 1")
+    .bind(ev.chat, label, now, now),
+  env.DB.prepare("INSERT INTO brain_events (item_id, level, code, details_json) SELECT NULL, 'info', 'console_owner_claim', ? WHERE changes() > 0")
+    .bind(JSON.stringify({ method: "invite", role: "viewer" })),
+]);
+```
+
+This requires the original owner to have been set already. A valid invite is marked used and linked to the claiming chat; a `viewer` row is inserted into `console_owners`. It is one-use. No use of `console_owner_invites` for browser-console login was found.
+
+### 2) Webhook registration and getUpdates
+
+Worker constants in `src/owner_panel.js`:
+
+```js
+const RUBIKA_API = "https://botapi.rubika.ir/v3";
+const HOOK_TYPES = ["ReceiveUpdate", "ReceiveInlineMessage", "ReceiveQuery"];
+```
+
+Webhook registration is `registerWebhook(env, origin)`:
+
+```js
+async function registerWebhook(env, origin) {
+  const s = await hookSecret(env);
+  for (const type of HOOK_TYPES) await rubika(env, "updateBotEndpoints", { url: `${origin}/panel/hook/${s}/${type}`, type });
+  return HOOK_TYPES;
+}
+```
+
+It is called by the owner command `/register` and by the authenticated/setup-guarded GET route `/panel/setup`. The latter returns the registered hook types. Incoming POSTs are accepted at `/panel/hook/<40-hex-secret>/<ReceiveUpdate|ReceiveInlineMessage|ReceiveQuery>`, validated, normalized, then passed to `processEvent`.
+
+No call to `setEndpoint`, no endpoint-removal/delete call, and no webhook deletion function were found in current `src/*.js` or `agent/**/*.py`. The Worker uses `updateBotEndpoints` as shown above.
+
+The only `getUpdates` implementation/caller found is Python `agent/brain/owner_console.py`:
+
+```py
+def get_updates(self, offset_id: str | None) -> dict[str, Any]:
+    payload = {"limit": MAX_UPDATES_PER_POLL}
+    if offset_id:
+        payload["offset_id"] = offset_id
+    return self.call("getUpdates", payload)
+```
+
+`MAX_UPDATES_PER_POLL = 20`. Its caller is `OperationsConsole.poll_once()`:
+
+```py
+def poll_once(self) -> dict[str, Any]:
+    state = self.control.get_state()
+    offset_id, mode = decode_console_state(state.get("offset_id"))
+    self._rubika_offset = offset_id
+    self.conversation_state = mode
+    response = self.bot.get_updates(offset_id)
+    data = response.get("data")
+    if not isinstance(data, dict):
+        raise OwnerConsoleError("rubika_updates_invalid_shape")
+    updates = data.get("updates", [])
+    if not isinstance(updates, list):
+        raise OwnerConsoleError("rubika_updates_invalid_shape")
+    stats = {
+        "updates_received": len(updates),
+        "answered": 0,
+        "ignored": 0,
+        "duplicates": 0,
+        "uncertain": 0,
+        "bootstrapped": False,
+        "offset_advanced": False,
+    }
+    next_offset = data.get("next_offset_id")
+    valid_next_offset = (
+        isinstance(next_offset, str)
+        and 1 <= len(next_offset) <= MAX_UPDATE_ID_CHARS
+    )
+
+    # Baseline an existing bot cursor before handling messages from an old backlog.
+    if offset_id is None:
+        if valid_next_offset:
+            self._rubika_offset = next_offset
+            self.control.set_offset(encode_console_state(next_offset, self.conversation_state))
+            stats["offset_advanced"] = True
+        stats["bootstrapped"] = True
+        stats["ignored"] = len(updates[:MAX_UPDATES_PER_POLL])
+        return stats
+
+    for update in updates[:MAX_UPDATES_PER_POLL]:
+        if not isinstance(update, Mapping):
+            _log_update_diagnostic(update)
+            stats["ignored"] += 1
+            continue
+        result = self.process_update(update)
+        if result in {"answered", "answered_unconfirmed"}:
+            stats["answered"] += 1
+        elif result == "uncertain":
+            stats["uncertain"] += 1
+        elif result == "duplicate":
+            stats["duplicates"] += 1
+        else:
+            stats["ignored"] += 1
+
+    if valid_next_offset:
+        self._rubika_offset = next_offset
+        self.control.set_offset(encode_console_state(next_offset, self.conversation_state))
+        stats["offset_advanced"] = True
+    return stats
+```
+
+On first poll with no cursor, the code stores the returned cursor and ignores that historical batch. Later polls process at most 20 updates and persist the next cursor.
+
+`.github/workflows/owner-console-poll.yml` has `workflow_dispatch` only; it has no `schedule:` trigger. Its command is:
+
+```yaml
+- name: Poll owner console once
+  run: python -m agent.brain.owner_console --once
+```
+
+Therefore it performs one polling pass per manual workflow invocation; it is not a continuous poll and has no automatic interval configured.
+
+### 3) Worker Rubika callers in src/*.js
+
+All 32 current `src/*.js` files were checked. The Rubika transport helpers/direct caller found are:
+
+| File | Function | Base URL construction |
+|---|---|---|
+| `src/art_api.js` | `rb(env, method, payload)` | module constant `RUBIKA_API = "https://botapi.rubika.ir/v3"`; concatenates `RUBIKA_API + "/" + env.RUBIKA_TOKEN + "/" + method` |
+| `src/art_group.js` | `rb(env, method, payload)` | same module constant + token + method concatenation |
+| `src/art_ids.js` | `rb(env, method, payload)` | same module constant + token + method concatenation |
+| `src/art_intake.js` | `rb(env, method, payload)` | same module constant + token + method concatenation |
+| `src/dl_api.js` | `rb(env, method, payload)` | same module constant + token + method concatenation |
+| `src/dl_intake.js` | exported `rb(env, method, payload)` | same module constant; trims `env.RUBIKA_TOKEN`, then concatenates |
+| `src/song_intake.js` | exported `rb(env, method, payload)` | inline literal `"https://botapi.rubika.ir/v3/" + env.RUBIKA_TOKEN + "/" + method` |
+| `src/owner_panel.js` | `rubika(env, method, payload, options)` | module constant + token + method concatenation; adds event freshness checks and timing/error handling |
+| `src/d1_guard.js` | `notifyOwner(env, text)` | direct fetch to template URL `${RUBIKA_API}/${env.RUBIKA_TOKEN}/sendMessage` |
+
+Exact representative helper code from `src/dl_intake.js`:
+
+```js
+export async function rb(env, method, payload) {
+  const token = typeof env?.RUBIKA_TOKEN === "string" ? env.RUBIKA_TOKEN.trim() : "";
+  if (!token) return { ok: false, data: null };
+  try {
+    const res = await fetch(RUBIKA_API + "/" + token + "/" + method, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(10000),
+    });
+    const data = await res.json().catch(() => null);
+    return { ok: res.ok && data && data.status === "OK", data };
+  } catch { return { ok: false, data: null }; }
+}
+```
+
+The song intake exception is an inline hardcoded URL:
+
+```js
+const res = await fetch("https://botapi.rubika.ir/v3/" + env.RUBIKA_TOKEN + "/" + method, {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify(payload),
+  signal: AbortSignal.timeout(10000),
+});
+```
+
+The owner-panel transport is:
+
+```js
+async function rubika(env, method, payload, { skipFreshnessCheck = false } = {}) {
+  ...
+  res = await fetch(RUBIKA_API + "/" + env.RUBIKA_TOKEN + "/" + method, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(12_000),
+  });
+  ...
+}
+```
+
+These wrappers call Bot API methods including `sendMessage`, `editMessageText`, `editMessageKeypad`, `deleteMessage`, `sendFile`, `updateBotEndpoints`, and `setCommands` as applicable. Worker code uses `getUpdates` nowhere. Several `sendFile` calls only re-send an existing Rubika `file_id`; they are not byte uploads from the Worker.
+
+**Shared helper assessment:** one shared Worker transport helper could provide a configurable base URL (for example, read `env.RUBIKA_API_BASE_URL` and fall back to the current fixed default). The existing wrappers would still need to retain their different contracts: `owner_panel.js` event-freshness/timing behavior, the `{ok,data}` convention in downloader/song wrappers, and `d1_guard.js`'s fail-soft notification behavior. This is an inventory finding, not an implementation.
+
+### 4) Python callers and workflows
+
+The following Python modules contain Bot API / `rubka.Bot` calls, or the Rubika upload/send flow. Secret names are listed, never values.
+
+| Python file | Function(s) | Secret names used / passed |
+|---|---|---|
+| `agent/brain/owner_console.py` | `RubikaBotAPI.call/get_updates/send_message/edit_*`; `OperationsConsole.poll_once` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN` |
+| `agent/brain/owner_notify.py` | `_make_rubika_bot`, `send_owner_notification`, `send_tiktok_owner_review_notifications` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN` for Worker requests |
+| `agent/source/draft_run.py` | `main` / poll delivery using `Bot._post("sendPoll")` and `send_message` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `agent/source/art_publish.py` | `_rubika`, `_upload`, `main` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID` when selected, `AGENT_API_TOKEN` |
+| `agent/source/media_download.py` | downloader send helpers; imports `_rubika` and `_upload` from `art_publish` | `RUBIKA_TOKEN`, `AGENT_API_TOKEN`; workflow also supplies `DL_INSTAGRAM_COOKIES`, `YT_COOKIES`, `MEGA_DL_EMAIL`, `MEGA_DL_PASSWORD` for download/storage, not Rubika authentication |
+| `agent/source/song_download.py` | song job send helpers; imports `_rubika` and `_upload` | `RUBIKA_TOKEN`, `AGENT_API_TOKEN`, `YT_COOKIES` |
+| `agent/brain/rubika_publisher.py` | `RubikaPublisher.__init__`, `_send_uploaded_media`, `send_media` | `RUBIKA_TOKEN`, destination supplied by caller (`RUBIKA_CHANNEL_GUID` or selected channel value) |
+| `agent/brain/mob_x_rubika.py` | `_bot`, `upload_preview_media`, `_send_file_once`, `send_owner_preview`, `send_test_channel_once` | `RUBIKA_TOKEN`; owner destination is supplied by caller from `RUBIKA_OWNER_CHAT_ID` |
+| `agent/brain/mob_x_link_processor.py` | `process_job`, `process_one` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN`; workflow also supplies MEGA and AI credentials for those separate services |
+| `agent/brain/mob_x_link_publisher.py` | `publish_one` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `RUBIKA_CHANNEL_GUID`, `AGENT_API_TOKEN` |
+| `agent/brain/mob_official_trial.py` | `run_trial` and publisher path | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, optionally `RUBIKA_MAIN_CHANNEL_GUID`, `AGENT_API_TOKEN` |
+| `agent/brain/e2e_from_report.py` | `run_one`, via `RubikaPublisher` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `AGENT_API_TOKEN` |
+| `agent/brain/channel_read_probe.py` | `run`, `rubka.Bot.get_me/get_chat` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID` |
+| `agent/brain/main_channel_preflight.py` | `run_preflight`, `rubka.Bot.get_me/get_chat` | `RUBIKA_TOKEN`, `RUBIKA_MAIN_CHANNEL_GUID` |
+| `agent/rubika_preflight.py` | `run`, `rubka.Bot.get_me/get_chat` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID` |
+| `agent/source/quiz_publish.py` | `run`, owner notifications via `owner_notify._make_rubika_bot` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN` |
+| `agent/source/theory_publish.py` | `run`, owner notifications via `owner_notify._make_rubika_bot` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN` |
+| `agent/storage/rubika_vault.py` | `RubikaVaultProvider._call`, `upload`, `download`, `delete` | `RUBIKA_TOKEN`; vault chat ID comes from the provider configuration in `STORAGE_PROVIDERS_JSON` (repository variable, not a secret) |
+| `agent/storage/router.py` | `_parse_provider`, `build_storage`, `wrap_storage` | passes `RUBIKA_TOKEN` into the Rubika provider; reads `STORAGE_PROVIDERS_JSON` (variable) |
+| `agent/storage/d1_backup.py` | `run`, `provider.upload` | `RUBIKA_TOKEN`, `AGENT_API_TOKEN`; `STORAGE_PROVIDERS_JSON` is a variable |
+| `agent/storage/vault_smoke.py` | `find_vault`, `run`, provider upload/download/delete | `RUBIKA_TOKEN`; `STORAGE_PROVIDERS_JSON` is a variable |
+
+Other orchestration modules such as `agent/brain/queue_worker.py` and `agent/brain/e2e_batch_from_report.py` read configuration/guards or coordinate publishing; the actual Bot API send/upload occurs in the publisher modules listed above. No other `agent/**/*.py` Bot API caller was found in the repository-wide scan.
+
+Workflow inventory (schedule/manual trigger, invoked code, and Rubika-related secret names):
+
+| Workflow | Trigger | Python/inline Rubika caller | Secret names |
+|---|---|---|---|
+| `.github/workflows/art-publish.yml` | cron `23 5-20 * * *` + manual | `agent.source.art_publish` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/brain-e2e-dispatch.yml` | manual | `agent.brain.e2e_batch_from_report` / downstream e2e publisher | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `MEGA_EMAIL`, `MEGA_PASSWORD`, `RELAY_BASE_URL`, `RELAY_API_TOKEN` |
+| `.github/workflows/ci.yml` | manual dispatch for Rubika preflight job | `agent.rubika_preflight` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID` |
+| `.github/workflows/d1-backup.yml` | cron `17 3 * * *` + manual | `agent.storage.d1_backup` | `RUBIKA_TOKEN`, `AGENT_API_TOKEN` |
+| `.github/workflows/daily-queue-processor.yml` | cron `0 7 * * *` + manual | inline `rubka.Bot.get_me/get_chat`, `agent.brain.owner_notify`, `agent.brain.queue_worker` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID`, `MEGA_EMAIL`, `MEGA_PASSWORD`, `RELAY_BASE_URL`, `RELAY_API_TOKEN` |
+| `.github/workflows/media-download.yml` | manual | `agent.source.media_download` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `DL_INSTAGRAM_COOKIES`, `YT_COOKIES`, `MEGA_DL_EMAIL`, `MEGA_DL_PASSWORD` |
+| `.github/workflows/mob-official-trial.yml` | manual | `agent.brain.mob_official_trial` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID` |
+| `.github/workflows/mob-x-link-processor.yml` | cron `*/5 * * * *` + manual | `agent.brain.mob_x_link_processor`, `agent.brain.mob_x_link_publisher`, `agent.brain.owner_notify` | `AGENT_API_TOKEN`, `MEGA_EMAIL`, `MEGA_PASSWORD`, `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
+| `.github/workflows/mob-x-news-production.yml` | cron `7 */5 * * *` + manual | `agent.brain.owner_notify`, `agent.brain.mob_official_trial`, `agent.brain.mob_x_link_publisher` | `AGENT_API_TOKEN`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/owner-console-poll.yml` | manual only; no schedule | `python -m agent.brain.owner_console --once` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID`, `AGENT_API_TOKEN` |
+| `.github/workflows/owner-daily-digest.yml` | cron `5 7 * * *` + manual | `agent.brain.owner_notify --event daily_digest_start` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/owner-digest-refresh.yml` | cron `7,22,37,52 * * * *` + manual | `agent.brain.owner_notify --event digest_refresh` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/owner-notification-smoke.yml` | manual | inline Python `rubka.Bot.send_message` | `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/queue-intake.yml` | manual | `agent.brain.queue_intake` + `agent.brain.owner_notify` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/rubika-channel-read-probe.yml` | manual | `agent.brain.channel_read_probe` | `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID` |
+| `.github/workflows/rubika-main-channel-preflight.yml` | manual/push | `agent.brain.main_channel_preflight` | `RUBIKA_TOKEN`, `RUBIKA_MAIN_CHANNEL_GUID` |
+| `.github/workflows/rubika-publish-smoke.yml` | manual | inline Python publisher smoke | secret `RUBIKA_TOKEN` is mapped to env `RUBIKA_BOT_TOKEN`; also `RUBIKA_CHANNEL_GUID` |
+| `.github/workflows/song-download.yml` | manual | `agent.source.song_download` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `YT_COOKIES` |
+| `.github/workflows/source-drafts.yml` | manual | `agent.source.draft_run` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_OWNER_CHAT_ID` |
+| `.github/workflows/source-quiz-publish.yml` | cron `17 5-20 * * *` + manual | `agent.source.quiz_publish`, `agent.brain.owner_notify` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID`, `MEGA_EMAIL`, `MEGA_PASSWORD` |
+| `.github/workflows/source-theory-publish.yml` | cron `47 6-21 * * *` + manual | `agent.source.theory_publish`, `agent.brain.owner_notify` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `RUBIKA_MAIN_CHANNEL_GUID`, `RUBIKA_OWNER_CHAT_ID`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `MEGA_EMAIL`, `MEGA_PASSWORD` |
+| `.github/workflows/storage-vault-smoke.yml` | manual | `agent.storage.vault_smoke` | `RUBIKA_TOKEN`; `STORAGE_PROVIDERS_JSON` is a variable |
+| `.github/workflows/test-uncertain-media.yml` | manual | inline `RubikaPublisher` | `RUBIKA_TOKEN`, `MEGA_EMAIL`, `MEGA_PASSWORD`, `RUBIKA_CHANNEL_GUID` |
+| `.github/workflows/video-e2e-trial.yml` | manual | `agent.brain.e2e_from_report` | `AGENT_API_TOKEN`, `RUBIKA_TOKEN`, `RUBIKA_CHANNEL_GUID`, `MEGA_EMAIL`, `MEGA_PASSWORD` |
+
+The `owner-console-poll.yml` workflow is not an interval job. Each manual run invokes `--once` and performs one `getUpdates` batch (maximum 20 updates); no cron schedule exists in that workflow file.
+
+### 5) Adding a web-console navigation section and its tests
+
+In `docs/console/v2.html`, core registries are:
+
+```js
+const A={},V={};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&(el.tagName==='SELECT'||el.matches('input[type="checkbox"]')))return;if(el&&A[el.dataset.a]){e.preventDefault();Promise.resolve(A[el.dataset.a](el,e)).catch(x=>toast(em(x),'bad'))}});
+document.addEventListener('change',e=>{const el=e.target;if((el.tagName==='SELECT'||el.matches('input[type="checkbox"]'))&&el.dataset.a&&A[el.dataset.a])Promise.resolve(A[el.dataset.a](el,e)).catch(x=>toast(em(x),'bad'))});
+const NAV=[['dash','داشبورد','◈'],['items','آیتم‌ها','▤'],['queue','صف انتشار','☰'],['publishing','توقف اضطراری','⛔'],['hist','تاریخچه و لاگ','◷'],['ai','تماس‌های AI','✦'],['src','منابع و لینک‌ها','⎈'],['owners','مالک‌ها','♛'],['rules','قوانین','⚙'],['chan','کانال‌ها','⌁'],['jobs','کارها','⚡'],['d1','دیتابیس','⛁'],['soon','به‌زودی','◌'],['set','اتصال','⚿']];
+$('#nav').innerHTML=NAV.map(n=>`<button class="nv" data-id="${n[0]}" data-a="go"><span>${n[2]}</span>${n[1]}</button>`).join('');
+let cur='dash';
+A.go=el=>{location.hash='#/'+el.dataset.id};
+async function go(id){if(!V[id])id='dash';cur=id;document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.id===id));{const on=document.querySelector('.nv.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}$('#ttl').textContent=NAV.find(n=>n[0]===id)[1];const v=$('#view');v.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';try{const h=await V[id]();if(cur!==id)return;v.innerHTML=h;v.scrollTop=0;fx()}catch(e){if(cur!==id)return;v.innerHTML=card('⚠ خطا',`<div class="empty">${E(em(e))}<br><br><button class="btn g" data-a="reload">تلاش دوباره</button></div>`)}}
+```
+
+The convention is:
+1. Add an item `[id, Persian label, icon]` to `NAV`.
+2. Implement the view as `V.<id> = async () => ...`.
+3. Implement interactive handlers as `A.<action> = ...`; buttons/controls use `data-a="<action>"` (and `data-id` or other data attributes as required). The document-level delegated click/change handlers invoke `A[el.dataset.a]`.
+4. The route is `#/<id>`; `go(id)` looks up `V[id]` and renders it into `#view`.
+
+Extension example from the existing files: they obtain `const R=window.RC`, then `const {V,A,NAV,...}=R`, add `V.<id>` / `A.<action>`, add the nav row with `NAV.splice(...)`, rebuild `#nav`, and call `R.go(R.cur)`.
+
+Console-related tests in current main:
+
+| Test | What it covers |
+|---|---|
+| `tests/console_playwright_smoke.py` | Offline Playwright browser smoke with a mocked Worker; console entrypoint/legacy redirect, navigation and rendering, direct route loads, desktop/mobile layout, owner-token interactions, TikTok owner review, source/channel/rules controls, job/failed-media views, and MEGA preview restrictions. |
+| `tests/worker.test.mjs` | Node Worker suite; imports the console API/retry/failed-media/TikTok modules and exercises Worker routes including owner/invite and console API behavior. |
+| `tests/tiktok_console.test.mjs` | Node API tests for TikTok account normalization/CRUD, dedicated unsent rows, and resend guards. |
+| `tests/unsent_preview.test.mjs` | Node unit tests for the console MEGA embed URL validator (valid format and rejection cases). |
+| `tests/test_owner_console.py` | Python unit tests for the separate Rubika owner-console poller: allowlisted commands, authorization, duplicate update handling, offset persistence/bootstrap, ambiguous sends, and keypad payloads. |
+
+There is no isolated test specifically asserting the general `NAV`/`V.*`/`A.*` registration pattern; Playwright smoke verifies rendered navigation/routes and the named Node/Python suites cover their APIs and poller behavior.
+
+### 6) panel_state reads/writes and D1 write cadence
+
+In `src/owner_panel.js`, the main helpers are `getState`, `setState`, `setStates`, `writePanelStateValues`, and `nextPanelSeq`.
+
+Exact read and single-key write helpers:
+
+```js
+const getState = async (env, k, d) => {
+  const cache = env[PANEL_STATE_CACHE];
+  if (cache?.has(k)) {
+    const cached = cache.get(k);
+    return cached === PANEL_STATE_MISSING ? d : cached;
+  }
+  const value = (await env.DB.prepare("SELECT value FROM panel_state WHERE key=?").bind(k).first())?.value ?? d;
+  if (cache) cache.set(k, value);
+  return value;
+};
+const setState = async (env, k, v) => {
+  const cache = env[PANEL_STATE_CACHE];
+  cache?.delete(k);
+  try {
+    return await env.DB.prepare(
+      "INSERT INTO panel_state(key,value,updated_at) VALUES(?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+    ).bind(k, String(v)).run();
+  } finally {
+    cache?.delete(k);
+  }
+};
+```
+
+Batch helpers and the event sequence writer (exact code):
+
+```js
+async function setStates(env, entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return [];
+  const cache = env[PANEL_STATE_CACHE];
+  for (const [key] of entries) cache?.delete(key);
+  try {
+    return await env.DB.batch(entries.map(([key, value]) => env.DB.prepare(
+      "INSERT INTO panel_state(key,value,updated_at) VALUES(?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+    ).bind(key, String(value))));
+  } finally {
+    for (const [key] of entries) cache?.delete(key);
+  }
+}
+async function writePanelStateValues(env, entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return;
+  const cache = env[PANEL_STATE_CACHE];
+  for (const [key] of entries) cache?.delete(key);
+  const placeholders = entries.map(() => "(?,?,datetime('now'))").join(", ");
+  const bindings = entries.flatMap(([key, value]) => [key, String(value)]);
+  try {
+    return await env.DB.prepare(
+      "INSERT INTO panel_state(key,value,updated_at) VALUES " + placeholders +
+      " ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at"
+    ).bind(...bindings).run();
+  } finally {
+    for (const [key] of entries) cache?.delete(key);
+  }
+}
+async function nextPanelSeq(env) {
+  const cache = env[PANEL_STATE_CACHE];
+  cache?.delete("panel_seq");
+  const row = await env.DB.prepare(
+    "INSERT INTO panel_state(key,value,updated_at) VALUES('panel_seq','1',datetime('now')) " +
+    "ON CONFLICT(key) DO UPDATE SET value = CAST(panel_state.value AS INTEGER) + 1, updated_at = datetime('now') RETURNING value",
+  ).first();
+  cache?.delete("panel_seq");
+  const seq = Number(row && row.value);
+  if (!Number.isSafeInteger(seq) || seq < 1) throw new PanelError("panel_seq_unavailable");
+  return seq;
+}
+```
+
+`recordPanelTiming` uses `writePanelStateValues` to persist `last_timings` and, when available, `last_event`.
+
+Cron cadence: `wrangler.jsonc` currently triggers every 30 minutes (48 scheduled invocations/day). `src/d1_guard.js::runD1Guard` runs once per UTC day and writes `d1_guard_day` once; if the D1 size measurement succeeds it also writes `d1_size_bytes`; if the warning threshold is crossed it additionally writes `d1_warn_day`. That is 1–3 `panel_state` writes/day from this guard. `src/dl_cron.js::runDlLinkCleanupDispatch` writes `dl_cleanup_dispatched_at` only when expired temp links are due and the prior dispatch is at least 10 minutes old; with the 30-minute Worker cron, its theoretical maximum is 48 additional writes/day, but often zero. The workflow dispatcher reads `bot_off` and does not itself write `panel_state`.
+
+Webhook cadence is not a fixed daily count. For accepted/processed owner events, `nextPanelSeq` writes once; `recordPanelTiming` usually writes one or two state keys; conditional channel/group probes and changed owner identity add writes; individual commands/screens can write further keys. Webhook traffic volume and event types determine the total. The code therefore does not support a single fixed “D1 writes/day” number for webhook activity.
+
+### 7) Rubika upload paths: Vault, MEGA temp links, downloader
+
+**Generic publisher / Art:** `agent/source/art_publish.py` uses the REST Bot API: `_rubika(token, "requestSendFile", ...)` to obtain `upload_url`; `_upload(upload_url, body, filename)` posts multipart bytes to that URL and receives a `file_id`; then `_rubika(token, "sendFile", ...)` sends that ID to the configured destination. `agent/source/media_download.py` and `agent/source/song_download.py` import/reuse `_rubika` and `_upload`.
+
+Exact upload/send sequence from Art publisher:
+
+```py
+upload_url = _rubika(token, "requestSendFile", {"type": "Image"}).get("upload_url")
+new_file_id = _upload(str(upload_url), body, "art" + str(art_id) + ".png")
+sent = _rubika(token, "sendFile", {
+    "chat_id": channel, "file_id": new_file_id, "text": build_caption(item.get("username")),
+})
+```
+
+**Instagram/TikTok/YouTube downloader:** `agent/source/media_download.py` calls the same `requestSendFile` → `_upload` → `sendFile` path for files sent directly to the group. Current configured send cap is `RUBIKA_DL_MAX_MB` (default 40 MB, clamped to 5–100 MB). Files above that cap and within `RUBIKA_DL_LINK_MAX_MB` (default 3000 MB) go through `agent/source/dl_mega_link.py::make_link`, which uploads to MEGA `/Rubika-Agent/tmp-links` and exports a temporary URL. The Worker then posts link text through `sendMessage`; the oversized media bytes are not sent to Rubika. Temporary links are cleaned through the existing cleanup workflow.
+
+**Song downloader:** `agent/source/song_download.py` has `MAX_FILE = 50 * 1024 * 1024` and uses the same REST `requestSendFile` → multipart `_upload` → `sendFile` pipeline; no MEGA temp-link fallback was found in this song runner.
+
+**Mob X preview/publisher:** `agent/brain/rubika_publisher.py::RubikaPublisher._send_uploaded_media` uses the installed `rubka.Bot` methods `get_upload_url(media_type)`, `upload_media_file(upload_url, filename, path)`, then `_post("sendFile", payload)`. `agent/brain/mob_x_rubika.py::upload_preview_media` uses the same upload helpers for an owner preview and returns a reusable file ID; `_send_file_once` sends that file ID once.
+
+**Rubika Vault:** `agent/storage/rubika_vault.py::RubikaVaultProvider.upload` performs `requestSendFile` → multipart upload to the returned host → `sendFile` to the configured private vault chat. It currently rejects images above 10 MiB and videos/other file types above 50 MiB. `agent/storage/router.py::_parse_provider` constructs this provider using `RUBIKA_TOKEN` and the chat setting in the `STORAGE_PROVIDERS_JSON` repository variable. `agent/storage/d1_backup.py::run` calls `provider.upload(..., "backup")`; `agent/storage/vault_smoke.py::run` does an upload/download/hash-check/delete round trip.
+
+For later bridge planning, the byte-upload points to cap are the Python `_upload` helper path, the SDK `upload_media_file` paths in the publisher/Mob preview modules, and `RubikaVaultProvider.upload`. Worker-side `sendFile` calls in art/downloader/song/owner-panel intake often re-use an existing Rubika `file_id` rather than uploading raw bytes; those should be distinguished from actual upload streams when designing the relay limit.
+
+### Owner decisions and proposed bridge requirements (not implemented)
+
+- Both `diag/actions-tunnel-reach` and `diag/rubika-reach` were deleted manually by the owner. The current read-only branch inventory for `rubika-agent` has no remaining `diag/` branches.
+- Everything must be manageable from the web console.
+- Two bots: the main Bot API bot and a SelfBot built on maxrubika.
+- When Rubika accepts foreign IPs again, both bots must work without the phone. The SelfBot then runs as a GitHub Actions polling job, not in real time.
+- While Rubika blocks foreign IPs, the Termux bridge is the fallback.
+- Default route remains `direct`.
+- One combined PR, with separate commits for each part. This is an owner decision and was reviewed in a separate conversation.
+- In bridge mode, files pass through the phone (owner estimate: about 2x the file size in data transfer). Plan: lower the direct-send cap while bridge mode is active; add a configurable relay daily MB cap (proposed 300 MB/day, changeable); send big files as MEGA link text only.
+- The 300 MB/day relay cap and the bridge-specific direct-send cap are proposals/requirements, not current implemented limits.
+
+### Termux test results
+
+Termux tests (owner ran, Iran IP, 2026-12-14):
+- pip install maxrubika==1.22.1 works in Termux (Python 3.14); import OK; pycryptodome OK.
+- rubka==8.1.7 hardcodes API_URL = https://botapi.rubika.ir/v3 in rubka/api.py, rubka/config.py and rubka/asynco.py (BASE_URLS dict has only the key "botapi"); there is no setting to change the base URL. The combined PR must override the constant (monkeypatch) and add a test that proves the URL really changed.
+- From the phone: getMe OK; getUpdates returned data (webhook registration state NOT checked, so 'getUpdates works while a webhook is set' is still UNVERIFIED; before enabling the bridge the relay/console must check the webhook and handle it); requestSendFile OK; upload host messengerg2f1.rubika.ir reachable from the phone (HTTP 500 to a bare GET, i.e. the server answered).
+- Not tested yet: Worker reaching the trycloudflare URL; SelfBot login/session; real file upload size limit (owner-reported ~100 MB, unverified).
+
+---
+
 ## 2026-12-14 — Phase 2: bridge tests passed, build order set (no code changed on main)
 
 a) **Tunnel test (PR #332):**
