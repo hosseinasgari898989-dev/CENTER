@@ -1,3 +1,13 @@
+## 2026-12-13 — Phase 2: P0 tests done, phone relay plan APPROVED by owner (no code changed on main)
+- For any AI continuing: read PROJECT_RULES.md, END_OF_WORK_PROMPTS.md, the newest RUBIKA_HANDOFF_*.md and PHASE2_TERMUX_SELFBOT_BACKUP_2026-12-13.md in the Claude project, then this file. Owner is not a programmer: short simple Persian.
+- Test PR rubika-agent #331 (closed, not merged): from GitHub Actions, botapi.rubika.ir and messengerg2f1.rubika.ir (upload host) resolve DNS but HTTPS times out. So all Rubika traffic, files included, must go through the phone. Branch diag/rubika-reach may still need deleting.
+- Phone (Iran IP): v2 VPN per-app bypass for Termux works (loc=IR; Worker and botapi return 200) while the VPN stays on for Claude/ChatGPT. cloudflared quick tunnel works with --protocol http2 (QUIC blocked); the test page opened from the browser over VPN.
+- URL inventory: botapi.rubika.ir hardcoded in 9 src/*.js files, agent/source/art_publish.py, agent/storage/rubika_vault.py, agent/brain/owner_console.py, .github/workflows/owner-notification-smoke.yml; other code uses rubka==8.1.7 (URL override unverified). Upload/download URLs are returned by Rubika at runtime.
+- Approved design: relay in Termux behind the tunnel, default route stays "direct". Separate small PRs: (1) Termux relay + incoming updates + phone URL registration; (2) Worker outgoing + console switch direct/phone + phone status (panel_state keys, no new table, about 300 D1 writes/day); (3) Python/Actions outgoing. New secret PHONE_RELAY_SECRET approved (owner creates it, never in chat). Unknown send result = uncertain, never resend.
+- Unverified: whether getUpdates delivers inline button presses; getUpdates while a webhook is set; Worker and Actions reaching the trycloudflare URL.
+- Still to confirm with owner: Vault only for backups; backup MEGA secret names; SelfBot account.
+- Next: test incoming updates and inline buttons from Termux, then PR 1.
+
 ## 2026-12-13 — Incident: Rubika Bot API unreachable from outside Iran; Phase 2 planned (no code changed)
 - Evidence (2026-12-12): Worker rubika-agent healthy (353 webhook POSTs all 200, zero Worker errors, D1 about 10.9% rows read / 1.3% rows written, Workers about 1.2%). Last incoming webhook 2026-12-12 08:07:04 UTC. GitHub Actions failed on getMe: NameResolutionError for botapi.rubika.ir (run 48958319535, manual workflow_dispatch).
 - Owner-reported: Rubika currently accepts the Bot API only from Iranian IPs (also affects foreign-IP accounts); believed temporary. From the owner's phone (Iran IP, Termux) both the Worker URL and https://botapi.rubika.ir/ returned HTTP 200. cloudflared quick tunnel on the phone: QUIC blocked, HTTP/2 needed (retry result not confirmed).
