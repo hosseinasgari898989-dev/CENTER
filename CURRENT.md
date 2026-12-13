@@ -1,3 +1,10 @@
+## 2026-12-13 — Incident: Rubika Bot API unreachable from outside Iran; Phase 2 planned (no code changed)
+- Evidence (2026-12-12): Worker rubika-agent healthy (353 webhook POSTs all 200, zero Worker errors, D1 about 10.9% rows read / 1.3% rows written, Workers about 1.2%). Last incoming webhook 2026-12-12 08:07:04 UTC. GitHub Actions failed on getMe: NameResolutionError for botapi.rubika.ir (run 48958319535, manual workflow_dispatch).
+- Owner-reported: Rubika currently accepts the Bot API only from Iranian IPs (also affects foreign-IP accounts); believed temporary. From the owner's phone (Iran IP, Termux) both the Worker URL and https://botapi.rubika.ir/ returned HTTP 200. cloudflared quick tunnel on the phone: QUIC blocked, HTTP/2 needed (retry result not confirmed).
+- Decision: no code, secret, gate or variable was changed. Owner has no budget for paid servers/proxies.
+- Phase 2 plan (not approved, not built): console section "Activate bot" (Bot API or maxrubika SelfBot; direct route or phone/Termux Iran-IP route), SelfBot as backup of the main bot, second MEGA account for D1 + MEGA backups with automatic retention cycle, Vault channel kept only for backups (assumption, to confirm). Plan file in the Claude project: PHASE2_TERMUX_SELFBOT_BACKUP_2026-12-13.md. First step is P0: read-only inventory of all Rubika URLs and Termux tests.
+- Next: owner confirms assumptions; then P0.
+
 ## 2026-12-12 — PR #329 closed by owner decision; YouTube live test recorded
 
 - **PR #329:** [PR #329 — verified FFmpeg fallback for split YouTube streams](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/329) was closed without merge by owner decision. The root cause (FFmpeg not installed) was fixed by PR #330, so the fallback is not needed.
