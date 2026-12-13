@@ -344,6 +344,14 @@ For later bridge planning, the byte-upload points to cap are the Python `_upload
 - In bridge mode, files pass through the phone (owner estimate: about 2x the file size in data transfer). Plan: lower the direct-send cap while bridge mode is active; add a configurable relay daily MB cap (proposed 300 MB/day, changeable); send big files as MEGA link text only.
 - The 300 MB/day relay cap and the bridge-specific direct-send cap are proposals/requirements, not current implemented limits.
 
+### Termux test results
+
+Termux tests (owner ran, Iran IP, 2026-12-14):
+- pip install maxrubika==1.22.1 works in Termux (Python 3.14); import OK; pycryptodome OK.
+- rubka==8.1.7 hardcodes API_URL = https://botapi.rubika.ir/v3 in rubka/api.py, rubka/config.py and rubka/asynco.py (BASE_URLS dict has only the key "botapi"); there is no setting to change the base URL. The combined PR must override the constant (monkeypatch) and add a test that proves the URL really changed.
+- From the phone: getMe OK; getUpdates returned data (webhook registration state NOT checked, so 'getUpdates works while a webhook is set' is still UNVERIFIED; before enabling the bridge the relay/console must check the webhook and handle it); requestSendFile OK; upload host messengerg2f1.rubika.ir reachable from the phone (HTTP 500 to a bare GET, i.e. the server answered).
+- Not tested yet: Worker reaching the trycloudflare URL; SelfBot login/session; real file upload size limit (owner-reported ~100 MB, unverified).
+
 ---
 
 ## 2026-12-14 — Phase 2: bridge tests passed, build order set (no code changed on main)
