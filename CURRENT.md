@@ -83,28 +83,63 @@ def get_updates(self, offset_id: str | None) -> dict[str, Any]:
 `MAX_UPDATES_PER_POLL = 20`. Its caller is `OperationsConsole.poll_once()`:
 
 ```py
-state = self.control.get_state()
-offset_id, mode = decode_console_state(state.get("offset_id"))
-self._rubika_offset = offset_id
-self.conversation_state = mode
-response = self.bot.get_updates(offset_id)
-...
-next_offset = data.get("next_offset_id")
-...
-if offset_id is None:
+def poll_once(self) -> dict[str, Any]:
+    state = self.control.get_state()
+    offset_id, mode = decode_console_state(state.get("offset_id"))
+    self._rubika_offset = offset_id
+    self.conversation_state = mode
+    response = self.bot.get_updates(offset_id)
+    data = response.get("data")
+    if not isinstance(data, dict):
+        raise OwnerConsoleError("rubika_updates_invalid_shape")
+    updates = data.get("updates", [])
+    if not isinstance(updates, list):
+        raise OwnerConsoleError("rubika_updates_invalid_shape")
+    stats = {
+        "updates_received": len(updates),
+        "answered": 0,
+        "ignored": 0,
+        "duplicates": 0,
+        "uncertain": 0,
+        "bootstrapped": False,
+        "offset_advanced": False,
+    }
+    next_offset = data.get("next_offset_id")
+    valid_next_offset = (
+        isinstance(next_offset, str)
+        and 1 <= len(next_offset) <= MAX_UPDATE_ID_CHARS
+    )
+
+    # Baseline an existing bot cursor before handling messages from an old backlog.
+    if offset_id is None:
+        if valid_next_offset:
+            self._rubika_offset = next_offset
+            self.control.set_offset(encode_console_state(next_offset, self.conversation_state))
+            stats["offset_advanced"] = True
+        stats["bootstrapped"] = True
+        stats["ignored"] = len(updates[:MAX_UPDATES_PER_POLL])
+        return stats
+
+    for update in updates[:MAX_UPDATES_PER_POLL]:
+        if not isinstance(update, Mapping):
+            _log_update_diagnostic(update)
+            stats["ignored"] += 1
+            continue
+        result = self.process_update(update)
+        if result in {"answered", "answered_unconfirmed"}:
+            stats["answered"] += 1
+        elif result == "uncertain":
+            stats["uncertain"] += 1
+        elif result == "duplicate":
+            stats["duplicates"] += 1
+        else:
+            stats["ignored"] += 1
+
     if valid_next_offset:
         self._rubika_offset = next_offset
         self.control.set_offset(encode_console_state(next_offset, self.conversation_state))
-    stats["bootstrapped"] = True
-    stats["ignored"] = len(updates[:MAX_UPDATES_PER_POLL])
+        stats["offset_advanced"] = True
     return stats
-...
-for update in updates[:MAX_UPDATES_PER_POLL]:
-    result = self.process_update(update)
-...
-if valid_next_offset:
-    self._rubika_offset = next_offset
-    self.control.set_offset(encode_console_state(next_offset, self.conversation_state))
 ```
 
 On first poll with no cursor, the code stores the returned cursor and ignores that historical batch. Later polls process at most 20 updates and persist the next cursor.
@@ -246,10 +281,13 @@ In `docs/console/v2.html`, core registries are:
 
 ```js
 const A={},V={};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&(el.tagName==='SELECT'||el.matches('input[type="checkbox"]')))return;if(el&&A[el.dataset.a]){e.preventDefault();Promise.resolve(A[el.dataset.a](el,e)).catch(x=>toast(em(x),'bad'))}});
+document.addEventListener('change',e=>{const el=e.target;if((el.tagName==='SELECT'||el.matches('input[type="checkbox"]'))&&el.dataset.a&&A[el.dataset.a])Promise.resolve(A[el.dataset.a](el,e)).catch(x=>toast(em(x),'bad'))});
 const NAV=[['dash','داشبورد','◈'],['items','آیتم‌ها','▤'],['queue','صف انتشار','☰'],['publishing','توقف اضطراری','⛔'],['hist','تاریخچه و لاگ','◷'],['ai','تماس‌های AI','✦'],['src','منابع و لینک‌ها','⎈'],['owners','مالک‌ها','♛'],['rules','قوانین','⚙'],['chan','کانال‌ها','⌁'],['jobs','کارها','⚡'],['d1','دیتابیس','⛁'],['soon','به‌زودی','◌'],['set','اتصال','⚿']];
 $('#nav').innerHTML=NAV.map(n=>`<button class="nv" data-id="${n[0]}" data-a="go"><span>${n[2]}</span>${n[1]}</button>`).join('');
+let cur='dash';
 A.go=el=>{location.hash='#/'+el.dataset.id};
-async function go(id){if(!V[id])id='dash';cur=id; ... const h=await V[id](); ...}
+async function go(id){if(!V[id])id='dash';cur=id;document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.id===id));{const on=document.querySelector('.nv.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}$('#ttl').textContent=NAV.find(n=>n[0]===id)[1];const v=$('#view');v.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';try{const h=await V[id]();if(cur!==id)return;v.innerHTML=h;v.scrollTop=0;fx()}catch(e){if(cur!==id)return;v.innerHTML=card('⚠ خطا',`<div class="empty">${E(em(e))}<br><br><button class="btn g" data-a="reload">تلاش دوباره</button></div>`)}}
 ```
 
 The convention is:
@@ -302,7 +340,51 @@ const setState = async (env, k, v) => {
 };
 ```
 
-Batch writes are performed by `setStates` (D1 batch of UPSERT statements) and `writePanelStateValues` (one multi-row UPSERT). `nextPanelSeq` performs one atomic UPSERT/increment of `panel_seq` for a processed owner-panel event. `recordPanelTiming` uses `writePanelStateValues` to persist `last_timings` and, when available, `last_event`.
+Batch helpers and the event sequence writer (exact code):
+
+```js
+async function setStates(env, entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return [];
+  const cache = env[PANEL_STATE_CACHE];
+  for (const [key] of entries) cache?.delete(key);
+  try {
+    return await env.DB.batch(entries.map(([key, value]) => env.DB.prepare(
+      "INSERT INTO panel_state(key,value,updated_at) VALUES(?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+    ).bind(key, String(value))));
+  } finally {
+    for (const [key] of entries) cache?.delete(key);
+  }
+}
+async function writePanelStateValues(env, entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return;
+  const cache = env[PANEL_STATE_CACHE];
+  for (const [key] of entries) cache?.delete(key);
+  const placeholders = entries.map(() => "(?,?,datetime('now'))").join(", ");
+  const bindings = entries.flatMap(([key, value]) => [key, String(value)]);
+  try {
+    return await env.DB.prepare(
+      "INSERT INTO panel_state(key,value,updated_at) VALUES " + placeholders +
+      " ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at"
+    ).bind(...bindings).run();
+  } finally {
+    for (const [key] of entries) cache?.delete(key);
+  }
+}
+async function nextPanelSeq(env) {
+  const cache = env[PANEL_STATE_CACHE];
+  cache?.delete("panel_seq");
+  const row = await env.DB.prepare(
+    "INSERT INTO panel_state(key,value,updated_at) VALUES('panel_seq','1',datetime('now')) " +
+    "ON CONFLICT(key) DO UPDATE SET value = CAST(panel_state.value AS INTEGER) + 1, updated_at = datetime('now') RETURNING value",
+  ).first();
+  cache?.delete("panel_seq");
+  const seq = Number(row && row.value);
+  if (!Number.isSafeInteger(seq) || seq < 1) throw new PanelError("panel_seq_unavailable");
+  return seq;
+}
+```
+
+`recordPanelTiming` uses `writePanelStateValues` to persist `last_timings` and, when available, `last_event`.
 
 Cron cadence: `wrangler.jsonc` currently triggers every 30 minutes (48 scheduled invocations/day). `src/d1_guard.js::runD1Guard` runs once per UTC day and writes `d1_guard_day` once; if the D1 size measurement succeeds it also writes `d1_size_bytes`; if the warning threshold is crossed it additionally writes `d1_warn_day`. That is 1–3 `panel_state` writes/day from this guard. `src/dl_cron.js::runDlLinkCleanupDispatch` writes `dl_cleanup_dispatched_at` only when expired temp links are due and the prior dispatch is at least 10 minutes old; with the 30-minute Worker cron, its theoretical maximum is 48 additional writes/day, but often zero. The workflow dispatcher reads `bot_off` and does not itself write `panel_state`.
 
