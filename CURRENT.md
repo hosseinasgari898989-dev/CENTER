@@ -434,6 +434,9 @@ Termux tests (owner ran, Iran IP, 2026-12-14):
 - From the phone: getMe OK; getUpdates returned data (webhook registration state NOT checked, so 'getUpdates works while a webhook is set' is still UNVERIFIED; before enabling the bridge the relay/console must check the webhook and handle it); requestSendFile OK; upload host messengerg2f1.rubika.ir reachable from the phone (HTTP 500 to a bare GET, i.e. the server answered).
 - Not tested yet: Worker reaching the trycloudflare URL; SelfBot login/session; real file upload size limit (owner-reported ~100 MB, unverified).
 
+
+**Merge record:** CENTER PR #119 was merged as `c906b4cf00491e1101e724ccb398253344fa2cdc`. It added the Phase 2 bridge+SelfBot code inventory and owner-provided Termux test findings to this file. **Deploy result:** N/A — documentation-only change; no Worker deployment was required.
+
 ---
 
 ## 2026-12-14 — Phase 2: bridge tests passed, build order set (no code changed on main)
