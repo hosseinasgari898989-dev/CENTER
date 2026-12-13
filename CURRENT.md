@@ -1,3 +1,87 @@
+## 2026-12-14 — Phase 2: bridge tests passed, build order set (no code changed on main)
+
+a) **Tunnel test (PR #332):**
+- PR #332 was test-only, then closed without merge: `state=closed`, `merged=false`. Workflow run: [49164862901](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/49164862901).
+- GitHub Actions reached the Termux Cloudflare quick tunnel using `cloudflared --protocol http2` on all 3 attempts. Exact results:
+  - `try 1 http=200 time=0.708833` — body: `relay-test-ok`
+  - `try 2 http=200 time=0.312190` — body: `relay-test-ok`
+  - `try 3 http=200 time=0.306256` — body: `relay-test-ok`
+- DNS resolved to `2606:4700::6810:e784` and `2606:4700::6810:e684` for `wrestling-discussions-specialized-oak.trycloudflare.com`.
+- `rubika-agent/main` stayed at `a850ba3156e4550a8abf37126017f5e5ad25aa0b`.
+- **TASK 1 cleanup result:** both `diag/actions-tunnel-reach` and `diag/rubika-reach` are still present. A read-only search confirmed neither has an open PR, and neither is `main`. Deletion was unavailable through the connected free GitHub tools: generic `fetch` supports GET only, and no branch/ref DELETE operation is exposed. No DELETE request was sent, so there is no GitHub HTTP error response. Owner must delete each manually via **Code → Branches → trash icon**.
+
+b) **Termux / Rubika reachability:**
+- Owner-tested from Termux on the phone with an Iran IP and per-app VPN bypass configured for Termux: Termux reaches Rubika and the Cloudflare Worker.
+- `getUpdates` delivers normal messages. Without an offset, it returns old history; 3858 updates were seen.
+- Inline (glass) button presses produced 0 new updates.
+- GitHub Actions cannot reach `botapi.rubika.ir` or `messengerg2f1.rubika.ir`; evidence is Rubika-Agent PR #331, closed and not merged.
+
+c) **Web console login, tokens, and routes:**
+- Web Console login works without Rubika.
+- `docs/console/v2.html` stores the Worker URL and two tokens in browser storage:
+  - `AGENT_API_TOKEN`: viewer + Actions.
+  - `OWNER_WEB_TOKEN`: mutations; must be at least 32 characters and different from `AGENT_API_TOKEN`.
+- All 54 console routes in `src/console_api.js`, `src/console_retry.js`, `src/console_failed_media.js`, and `src/console_tiktok.js` were checked; none calls Rubika.
+- `POST /owners/invite` only creates an `INV-` code: its hash is stored in D1 and it expires after 1 hour. Where/how that code is used afterwards was NOT checked.
+
+d) **Glass-button dependencies in bridge mode:**
+- These will NOT work until a later PR:
+  - Art approve/reject/no-name/block buttons in `src/art_intake.js`, using callbacks `art_ok_`, `art_no_`, `art_nc_`, `art_b_`, `art_g_`. There is no text command for art approve/reject.
+  - Mob X final publish/edit/no-caption/reject in `src/owner_panel.js`, using `p_mob_*` callbacks. There is no web-console route for final approval.
+- These DO work:
+  - TikTok review through the web console.
+  - TikTok review in PV via `/review` or `/بازبینی`, with text decisions and the text `تأیید`.
+  - All read-only console sections.
+
+e) **Owner decisions:**
+- Add an **Activate bot** section with a Bot API bot choice or a SelfBot built on maxrubika. SelfBot is a backup and has fewer limits.
+- Add an **Activate with bridge** section: owner runs commands in Termux; Termux prints the tunnel link very clearly; owner pastes it into the web console and turns the chosen bot on through the bridge. When Rubika again accepts foreign IPs, owner turns the bridge off.
+- Default route stays `direct`.
+- Glass buttons are not required in bridge mode.
+
+f) **Build order — separate small PRs, each with a separate reviewer (PROMPT 5):**
+1. **Termux relay:** forward only to Rubika hosts; require `PHONE_RELAY_SECRET`; never log the token; print the tunnel link clearly; provide one simple start command. For incoming updates: skip old history on first start, save the offset, and forward updates only while the bridge is on.
+2. **Worker + console bridge section:** paste link, on/off, and status. Accept only `https://<name>.trycloudflare.com` (the bot token is sent there). Apply identical validation in JavaScript and Python with a parity test. Use `panel_state` keys only.
+3. **Python/Actions outgoing through the bridge:** `art_publish` shared client, vault, `owner_console`, rubka users, and smoke workflow.
+4. **SelfBot + the Activate bot choice.**
+- Unknown send result = `uncertain`; never resend.
+- No new D1 table.
+
+g) **Unverified — check before/inside the PRs:**
+- `getUpdates` behavior while a webhook is set.
+- Whether the Worker can reach the `trycloudflare.com` URL.
+- `rubka==8.1.7` base-URL override.
+- `pip install maxrubika` in Termux, including `pycryptodome`.
+- File download host.
+- SelfBot with GitHub Actions + Cloudflare: a Worker cannot run Python and Actions is not a 24/7 host, so listening will probably need Termux. Agree with the owner before PR 4.
+- Owner invite-code usage.
+
+h) **Still to confirm with owner:**
+- Vault is only for backups.
+- Backup MEGA secret names; proposed names: `MEGA_BK_EMAIL` / `MEGA_BK_PASSWORD`.
+- Which account is the SelfBot.
+
+i) **Fact corrections:**
+- Combined PR #327 (D, F, E, H, LIMITS.md, G) was merged on 2026-12-11; merge commit `dcecfe1b4a644e3fa2e12539983056f1e592f1a7`.
+- Audit items A–J are all closed.
+- Handoff v5 still lists Step 1 as pending; that is stale.
+- Latest merged PR on `rubika-agent/main` is #330.
+- PR #329 was closed by owner decision.
+- Step 3 (AI token protection) and Step 4b remain after Phase 2 and are not approved.
+
+j) **Read-first list for any AI:**
+- `PROJECT_RULES.md`
+- `END_OF_WORK_PROMPTS.md`
+- Newest `RUBIKA_HANDOFF_*.md` (v5, partly stale)
+- `PHASE2_TERMUX_SELFBOT_BACKUP_2026-12-13.md`
+- `PHASE2_BRIDGE_DECISIONS_2026-12-14.md` (this supersedes the 2026-12-13 file)
+- Then this `CURRENT.md`
+- GitHub `main` is authoritative over any file.
+
+k) **Next:** Claude writes the plan for PR 1 (Termux relay); owner approves it; then PR 1.
+
+---
+
 ## 2026-12-13 — Phase 2: P0 tests done, phone relay plan APPROVED by owner (no code changed on main)
 - For any AI continuing: read PROJECT_RULES.md, END_OF_WORK_PROMPTS.md, the newest RUBIKA_HANDOFF_*.md and PHASE2_TERMUX_SELFBOT_BACKUP_2026-12-13.md in the Claude project, then this file. Owner is not a programmer: short simple Persian.
 - Test PR rubika-agent #331 (closed, not merged): from GitHub Actions, botapi.rubika.ir and messengerg2f1.rubika.ir (upload host) resolve DNS but HTTPS times out. So all Rubika traffic, files included, must go through the phone. Branch diag/rubika-reach may still need deleting.
