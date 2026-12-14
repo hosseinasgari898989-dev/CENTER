@@ -1,3 +1,13 @@
+## 2026-12-14 — Phase 2: combined bridge PR in progress (branch feat/bridge-selfbot-console), SelfBot deferred
+
+- **Owner decisions today:** SelfBot uses a SEPARATE spare account; secret name `SELFBOT_SESSION` (value only in Termux/GitHub Secrets, never in chat); backup MEGA secrets `MEGA_BK_EMAIL` / `MEGA_BK_PASSWORD`; Vault stays only for backups; daily relay data cap 300 MB (changeable); ONE combined PR with separate commits.
+- **Termux tests (owner, Iran IP):** `maxrubika==1.22.1` and `pycryptodome` install and import OK in Termux (Python 3.14); `getMe`, `getUpdates`, `requestSendFile` OK from the phone; upload host `messengerg2f1.rubika.ir` reachable from the phone; webhook state while `getUpdates` works is **UNVERIFIED**. `rubka==8.1.7` hardcodes the base URL (`rubka/api.py`, `config.py`, `asynco.py`), so the combined PR overrides it at runtime with a test.
+- **Deploy note:** Deploy Worker uses `wrangler deploy --keep-vars` and does not push secrets. `PHONE_RELAY_SECRET` (32+ chars) must be added by the owner in GitHub Secrets AND in Cloudflare (Worker `rubika-agent` > Settings > Variables and Secrets > Secret). Not yet done unless reported.
+- **Branch / commit status:** Branch `feat/bridge-selfbot-console`, based on main `ad1c0d3fd03725a507391059be7cb5db52b6e977`. Commits done (not yet CI-tested, no PR): 1) route helper `04465c865f9f095e6e03d588637074d922f42692`; 2) Worker bridge API `ff291b76b4a8fb446916b1812c234da5dfe70b53`; 3) console controls `9d6a290fa6f68609a4cffad56b456bfc0473f207`. Remaining: 4a `agent/common/rubika_route.py` + parity test; 4b Python callers one file per step (`art_publish`, `rubika_vault`, `owner_console`, `media_download`, `song_download`, rubka URL override, bridge direct-send cap min(`RUBIKA_DL_MAX_MB`,10)); 4c `PHONE_RELAY_SECRET` (name only) in every workflow that talks to Rubika, one per step; 5a relay `agent/relay/phone_relay.py` + tests; 5b `start_relay.sh` + `README_FA.md`; 6 `LIMITS.md`, OWNER_HELP/README texts, PR description, open PR (no merge). 36 orphan blobs from an aborted commit 4 exist and must NOT be reused.
+- **SelfBot is DEFERRED:** In `maxrubika==1.22.1` (commit `175d0fb4`) `Messenger.get_updates()` starts a WebSocket and returns `None` (push model, no offset); only `Bot.get_updates(offset_id, limit)` gives a batch and `next_offset_id`; Messenger uses `edit_message`/`delete_message` and `get_me` via `get_user_info`. A SelfBot needs an explicit adapter contract (in-memory queue of pushed updates, own offset, dedup, reconnect, uncertain handling) defined by Claude first. SelfBot-in-GitHub-Actions without a phone is also a later PR (needs foreign-IP access to test). The console shows SelfBot as disabled ("به‌زودی"); `/api/bridge/config` accepts only `bot_kind` "api".
+- **Working rule for builders:** ChatGPT tool runs were cut by the tool-call limit. Work in small steps (max about 8 tool calls), commit, report short, wait for the owner's "ادامه". Read the current file text before each edit; if it differs, paste it back instead of forcing it.
+- **Next:** Step 4a on the branch.
+
 ## 2026-12-14 — Phase 2: code inventory for the combined bridge+SelfBot PR
 
 **Inventory baseline:** `hosseinasgari898989-dev/rubika-agent/main`, commit `6e2a7335596c28ec1c66f9a9ab1734eaea8ec548`. This is a read-only source inventory. No rubika-agent file, branch, secret, variable, gate, destination, group ID or Wrangler configuration was changed by this task.
@@ -433,6 +443,9 @@ Termux tests (owner ran, Iran IP, 2026-12-14):
 - rubka==8.1.7 hardcodes API_URL = https://botapi.rubika.ir/v3 in rubka/api.py, rubka/config.py and rubka/asynco.py (BASE_URLS dict has only the key "botapi"); there is no setting to change the base URL. The combined PR must override the constant (monkeypatch) and add a test that proves the URL really changed.
 - From the phone: getMe OK; getUpdates returned data (webhook registration state NOT checked, so 'getUpdates works while a webhook is set' is still UNVERIFIED; before enabling the bridge the relay/console must check the webhook and handle it); requestSendFile OK; upload host messengerg2f1.rubika.ir reachable from the phone (HTTP 500 to a bare GET, i.e. the server answered).
 - Not tested yet: Worker reaching the trycloudflare URL; SelfBot login/session; real file upload size limit (owner-reported ~100 MB, unverified).
+
+
+**Merge record:** CENTER PR #119 was merged as `c906b4cf00491e1101e724ccb398253344fa2cdc`. It added the Phase 2 bridge+SelfBot code inventory and owner-provided Termux test findings to this file. **Deploy result:** N/A — documentation-only change; no Worker deployment was required.
 
 ---
 
@@ -2445,3 +2458,15 @@ source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1
 - **DeepSource / external checks:** DeepSource remained **queued**, with 0 check runs and no conclusion at the pre-merge read; no DeepSource alert or PR discussion finding was present in the inspected data. Cloudflare Workers and Pages also remained queued. Per owner instruction, these external pending suites were not represented as successful; all seven core checks above were successful before merge.
 - **Deploy Worker:** **Not needed and not run.** The merged commit changes only `.github/workflows/song-download.yml`, `agent/source/song_finder.py`, and `tests/test_song_finder.py`; no `src/**`, `wrangler.jsonc`, or deploy workflow path changed. Re-read `.github/workflows/deploy-worker.yml`: its push trigger is path-limited to `src/**`, `wrangler.jsonc`, and `.github/workflows/deploy-worker.yml`. No Deploy Worker run appeared on the merge SHA.
 - **Settings / workflow boundary:** No secret, repository variable, gate, or Worker setting was changed. No workflow was manually dispatched or rerun. The PR's automatic CI ran normally.
+
+## 2026-12-14 — Termux poller test
+
+Termux poller test (owner, Iran IP): a simple Python poller in Termux reads getUpdates from Rubika and forwards each update to the Worker hook (/panel/hook/<hash>/ReceiveUpdate). First run: all forwards returned 403 with body 'error code: 1010' (Cloudflare blocks the default Python User-Agent). With header User-Agent: curl/8.5.0 the Worker answered 200 for NewMessage, RemovedMessage, StartedBot, StoppedBot and UpdatedMessage. The poller skips old history on first start and saves its offset. Owner live result: while the poller was running, the bot answered 'منو' in PV and '/ابزارها' in the group, so Worker -> Rubika replies appear to work from Cloudflare. Incoming messages need the phone poller; outgoing from the Worker apparently does not. GitHub Actions traffic (uploads, channel posts) still needs the bridge. To be re-confirmed in the PR 1 plan. The relay in PR 1 must always send a custom User-Agent. No code on main changed by this test.
+
+## 2026-12-14 — PR #334 merged
+
+PR #334 merged: hook URL now answers 200 to GET/HEAD with a valid hash; POST unchanged; wrong hash and PUT/DELETE stay 404. Cause of the webhook silence since 2026-12-12 08:07 UTC is NOT proven (probably Rubika foreign-IP restriction). No limit changed.
+
+## 2026-12-14 — Rubika notice
+
+Rubika notice (owner relayed, channel @TheMAXRubika): Rubika no longer sends updates to webhooks whose server/location is outside Iran, so bots using webhooks on foreign servers do not receive events. Our evidence matches: after PR #334 (Worker answers 200 to HEAD/GET) and a fresh /panel/setup, Rubika sent 3 HEAD requests (200) but NO webhook POST arrived (Worker logs 09:30-09:52 UTC). The Worker -> Rubika sendMessage direction works. Decision (owner): wait for Rubika to fix it; no Worker polling and no cron change for now. The Termux poller works as a temporary path (needs User-Agent curl/8.5.0); glass-button presses do not appear in getUpdates. Do not rebuild the webhook fix; PR #334 stays (harmless).
