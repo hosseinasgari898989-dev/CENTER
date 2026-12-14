@@ -2466,3 +2466,7 @@ Termux poller test (owner, Iran IP): a simple Python poller in Termux reads getU
 ## 2026-12-14 — PR #334 merged
 
 PR #334 merged: hook URL now answers 200 to GET/HEAD with a valid hash; POST unchanged; wrong hash and PUT/DELETE stay 404. Cause of the webhook silence since 2026-12-12 08:07 UTC is NOT proven (probably Rubika foreign-IP restriction). No limit changed.
+
+## 2026-12-14 — Rubika notice
+
+Rubika notice (owner relayed, channel @TheMAXRubika): Rubika no longer sends updates to webhooks whose server/location is outside Iran, so bots using webhooks on foreign servers do not receive events. Our evidence matches: after PR #334 (Worker answers 200 to HEAD/GET) and a fresh /panel/setup, Rubika sent 3 HEAD requests (200) but NO webhook POST arrived (Worker logs 09:30-09:52 UTC). The Worker -> Rubika sendMessage direction works. Decision (owner): wait for Rubika to fix it; no Worker polling and no cron change for now. The Termux poller works as a temporary path (needs User-Agent curl/8.5.0); glass-button presses do not appear in getUpdates. Do not rebuild the webhook fix; PR #334 stays (harmless).
