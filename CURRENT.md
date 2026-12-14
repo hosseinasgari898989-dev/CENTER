@@ -2462,3 +2462,7 @@ source drafts now send one private message per draft (fe94d323ed1b82979f0cb246c1
 ## 2026-12-14 — Termux poller test
 
 Termux poller test (owner, Iran IP): a simple Python poller in Termux reads getUpdates from Rubika and forwards each update to the Worker hook (/panel/hook/<hash>/ReceiveUpdate). First run: all forwards returned 403 with body 'error code: 1010' (Cloudflare blocks the default Python User-Agent). With header User-Agent: curl/8.5.0 the Worker answered 200 for NewMessage, RemovedMessage, StartedBot, StoppedBot and UpdatedMessage. The poller skips old history on first start and saves its offset. Not yet known: whether the bot's replies (Worker -> Rubika sendMessage from Cloudflare) reach Rubika; if not, PR 2 (outgoing via the phone) is required. The relay in PR 1 must always send a custom User-Agent. No code on main changed by this test.
+
+## 2026-12-14 — PR #334 merged
+
+PR #334 merged: hook URL now answers 200 to GET/HEAD with a valid hash; POST unchanged; wrong hash and PUT/DELETE stay 404. Cause of the webhook silence since 2026-12-12 08:07 UTC is NOT proven (probably Rubika foreign-IP restriction). No limit changed.
