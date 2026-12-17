@@ -1,4 +1,4 @@
-## 2026-12-18 — PR #336 Selfbot reachability probe merged; manual probe pending
+## 2026-12-18 — PR #336 Selfbot reachability probe merged; manual probe completed (DC unreachable)
 
 - **Merge:** `hosseinasgari898989-dev/rubika-agent` PR #336 (Selfbot reachability probe) was squash-merged. Merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`.
 - **Deploy:** `Deploy Cloudflare Worker` run #107 completed successfully on that merge SHA; the `Deploy Worker` step is `success`. Run: https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50184922717
