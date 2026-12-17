@@ -1,3 +1,20 @@
+## 2026-12-17 — PR #333 squash-merged; Deploy Worker succeeded
+
+- [PR #333](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/333) was squash-merged after the separate reviewer conversation returned MERGE. Confirmed PR head SHA: `261a3cd4314da450716bcc63dc85d81bb1acd5e6`. Merge SHA on `main`: `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
+- **Seven core checks on the exact PR head: all completed with success:** `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Deploy Worker:** [run #50064977515](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50064977515) ran on merge SHA `aaa587594fcff2723b5607b7e50fd5239cee10c5` and completed with **success**. The deployed Worker health smoke check also completed with success.
+- **Scope:** The bridge was not activated and no phone live test was performed. No secret, repository variable, gate, or Worker setting was changed by this task.
+- **Non-blocking follow-ups (not changed in this merge):**
+  a) The relay skips messages that arrived while Termux was stopped because every process start drains history. Document this behavior in `agent/relay/README_FA.md`.
+  b) The poller can re-read a non-empty `getUpdates` page without `next_offset_id` in a loop; during drain, this could replay updates.
+  c) Update `LIMITS.md` to state that `getUpdates` traffic is not counted in the relay daily cap.
+  d) The inline script in `.github/workflows/rubika-publish-smoke.yml` does not call `install_requests_bridge()`.
+  e) The poller repeats on HTTP 400/413 responses from `/bridge/in`.
+  f) The relay follows upstream redirects.
+  g) Verify the bridge override against `rubka==8.1.7`.
+  h) The bridge has not yet been live-tested on the phone.
+- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) remains **open and unmerged**. Its older `DO NOT MERGE` entry below is preserved as history; this update does not provide a MERGE verdict for PR #121.
+
 ## 2026-12-15 — PR #333 (phone bridge): review verdict DO NOT MERGE, fix in progress (3 of 4 commits done)
 - Verdict from the reviewer conversation: DO NOT MERGE. Good: URL regex identical in JS and Python, no new D1 table, default route stays direct, unknown send result never resent, 10 MB direct-send cap in bridge mode, LIMITS.md bridge section present.
 - Blocking problem: POST /bridge/in only reached the owner panel (processBridgeUpdate). handleArtEvent ran only for /panel/hook/. In bridge mode group messages (downloader, song //, quality question, art) and PV commands /دانلود /آهنگ were NOT processed. Old /bridge/in tests sent only a fake {update_id}. The relay re-forwards an update after an error or timeout.
