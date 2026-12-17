@@ -1,3 +1,11 @@
+## 2026-12-18 — PR #336 Selfbot reachability probe merged; manual probe pending
+
+- **Merge:** `hosseinasgari898989-dev/rubika-agent` PR #336 (Selfbot reachability probe) was squash-merged. Merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`.
+- **Deploy:** `Deploy Cloudflare Worker` run #107 completed successfully on that merge SHA; the `Deploy Worker` step is `success`. Run: https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50184922717
+- **Manual Selfbot probe:** Not dispatched. The browser run did not start because the TinyFish wallet balance was `-$0.072`; no workflow run, run link, or raw step logs were created. No retry or second dispatch was made.
+- **Core checks before merge:** `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` were all `success` on PR head `64dac08ab344cd49e68481d933bcc43cf15caf1a`.
+- **Previously missing merged PR record after the 2026-12-14 entry:** PR #333 — `feat: phone bridge for Iran-IP access (relay, console section, Worker and Actions routing)` — merge SHA `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
+
 ## 2026-12-14 — Phase 2: combined bridge PR in progress (branch feat/bridge-selfbot-console), SelfBot deferred
 
 - **Owner decisions today:** SelfBot uses a SEPARATE spare account; secret name `SELFBOT_SESSION` (value only in Termux/GitHub Secrets, never in chat); backup MEGA secrets `MEGA_BK_EMAIL` / `MEGA_BK_PASSWORD`; Vault stays only for backups; daily relay data cap 300 MB (changeable); ONE combined PR with separate commits.
