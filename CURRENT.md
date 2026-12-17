@@ -1,3 +1,10 @@
+## 2026-12-18 — Phone bridge live test reported successful; SelfBot work started
+
+- Owner reports the phone bridge live test succeeded.
+- Owner reports (from @TheMAXRubika, not independently verified by us) that Rubika fixed webhook delivery to foreign-hosted bots; outgoing calls from GitHub Actions are still unverified.
+- SelfBot work has started. It must run without Termux; Termux is only for the bridge. No separate Worker.
+- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is open, with all 7 checks green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`, waiting for a separate review.
+
 ## 2026-12-17 — PR #333 squash-merged; Deploy Worker succeeded
 
 - [PR #333](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/333) was squash-merged after the separate reviewer conversation returned MERGE. Confirmed PR head SHA: `261a3cd4314da450716bcc63dc85d81bb1acd5e6`. Merge SHA on `main`: `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
