@@ -2,7 +2,52 @@
 
 - **Merge:** `hosseinasgari898989-dev/rubika-agent` PR #336 (Selfbot reachability probe) was squash-merged. Merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`.
 - **Deploy:** `Deploy Cloudflare Worker` run #107 completed successfully on that merge SHA; the `Deploy Worker` step is `success`. Run: https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50184922717
-- **Manual Selfbot probe:** Not dispatched. The browser run did not start because the TinyFish wallet balance was `-$0.072`; no workflow run, run link, or raw step logs were created. No retry or second dispatch was made.
+- **Manual Selfbot probe:** Dispatched once by the owner on `main`; run #1 completed at `2026-12-17T23:45:08Z`. [Run link](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50185916359). Run/job/steps are marked `success`, but the actual reachability check returned `ok: false`: GitHub Actions DC lookup failed with `URLError`; Cloudflare Worker DC lookup timed out (`TimeoutError`); no API host was obtained, so the API endpoint itself was not tested.
+- **Raw step log — Probe from GitHub Actions:**
+```text
+2026-12-17T23:44:40.0591100Z ##[group]Run python3 - <<'PY'
+2026-12-17T23:44:40.0591794Z python3 - <<'PY'
+2026-12-17T23:44:40.0592301Z import json, urllib.request, urllib.error
+2026-12-17T23:44:40.0592877Z from urllib.parse import urlparse
+2026-12-17T23:44:40.0593565Z def call(url, data=None):
+2026-12-17T23:44:40.0594246Z     req = urllib.request.Request(url, data=data, headers={"content-type": "application/json"})
+2026-12-17T23:44:40.0594974Z     try:
+2026-12-17T23:44:40.0595483Z         with urllib.request.urlopen(req, timeout=15) as r:
+2026-12-17T23:44:40.0596327Z             return r.status, r.read()
+2026-12-17T23:44:40.0596927Z     except urllib.error.HTTPError as e:
+2026-12-17T23:44:40.0597430Z         return e.code, b""
+2026-12-17T23:44:40.0597905Z try:
+2026-12-17T23:44:40.0598411Z     status, body = call("https://getdcmess.iranlms.ir/")
+2026-12-17T23:44:40.0599131Z     print("dc status", status)
+2026-12-17T23:44:40.0599617Z     info = json.loads(body)["data"]
+2026-12-17T23:44:40.0600189Z     api = info["API"][str(info["default_api"])]
+2026-12-17T23:44:40.0600767Z     host = urlparse(api).hostname or ""
+2026-12-17T23:44:40.0601428Z     if urlparse(api).scheme == "https" and host.endswith((".iranlms.ir", ".rubika.ir")):
+2026-12-17T23:44:40.0602174Z         print("api", host, "status", call(api, b"{}")[0])
+2026-12-17T23:44:40.0602685Z     else:
+2026-12-17T23:44:40.0603155Z         print("unexpected api host")
+2026-12-17T23:44:40.0603688Z except Exception as e:
+2026-12-17T23:44:40.0604148Z     print("failed:", type(e).__name__)
+2026-12-17T23:44:40.0604645Z PY
+2026-12-17T23:44:40.0939229Z shell: /usr/bin/bash -e {0}
+2026-12-17T23:44:55.8186427Z failed: URLError
+```
+- **Raw step log — Probe from Cloudflare Worker:**
+```text
+2026-12-17T23:44:55.8383987Z ##[group]Run curl -sS --max-time 40 -H "Authorization: ***" https://rubika-agent.h98609294.workers.dev/api/brain/selfbot/probe
+2026-12-17T23:44:55.8384760Z curl -sS --max-time 40 -H "Authorization: ***" https://rubika-agent.h98609294.workers.dev/api/brain/selfbot/probe
+2026-12-17T23:44:55.8417640Z shell: /usr/bin/bash -e {0}
+2026-12-17T23:44:55.8417872Z env:
+2026-12-17T23:44:55.8418150Z   AGENT_API_TOKEN: ***
+2026-12-17T23:44:55.8418558Z ##[endgroup]
+2026-12-17T23:45:05.9661835Z {
+2026-12-17T23:45:05.9663186Z   "ok": false,
+2026-12-17T23:45:05.9663831Z   "dc": {
+2026-12-17T23:45:05.9664153Z     "error": "TimeoutError"
+2026-12-17T23:45:05.9664464Z   },
+2026-12-17T23:45:05.9664851Z   "api": null
+2026-12-17T23:45:05.9692882Z }
+```
 - **Core checks before merge:** `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` were all `success` on PR head `64dac08ab344cd49e68481d933bcc43cf15caf1a`.
 - **Previously missing merged PR record after the 2026-12-14 entry:** PR #333 — `feat: phone bridge for Iran-IP access (relay, console section, Worker and Actions routing)` — merge SHA `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
 
