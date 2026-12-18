@@ -1,3 +1,11 @@
+## 2026-12-18 — PR #337 squash-merged; Termux bridge command added to console
+
+- **Merge:** [rubika-agent PR #337](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/337) was squash-merged. Merge SHA: `6579efd993f6b693ec01ab571ac0d73121ebf1f9`.
+- **Console:** Added a copyable Termux bridge start command and a copy button to the web console page "راهنمای قطعی IP" (`docs/console/v2.html`).
+- **Tests:** Added `tests/test_console_bridge_cmd.py` and one Playwright assertion in `tests/console_playwright_smoke.py`.
+- **Limits:** No limit changed.
+- **CI:** One-time flaky failure at `tests/worker.test.mjs:2786`: the `Phase-two regression` test counted 16 D1 statements for `p_report`, against a maximum of 15. Only that job was rerun and passed; [run #50200179725](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200179725).
+
 ## 2026-12-18 — PR #336 Selfbot reachability probe merged; manual probe completed (DC unreachable)
 
 - **Merge:** `hosseinasgari898989-dev/rubika-agent` PR #336 (Selfbot reachability probe) was squash-merged. Merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`.
@@ -56,7 +64,7 @@
 - Owner reports the phone bridge live test succeeded.
 - Owner reports (from @TheMAXRubika, not independently verified by us) that Rubika fixed webhook delivery to foreign-hosted bots; outgoing calls from GitHub Actions are still unverified.
 - SelfBot work has started. SelfBot runs on the phone (Termux) while Rubika blocks foreign IPs (probe PR #336: Actions and Worker cannot reach getdcmess.iranlms.ir); a direct no-phone mode is built later and cannot be live-tested until Rubika accepts foreign IPs. No separate Worker.
-- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is open, with all 7 checks green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`, waiting for a separate review.
+- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is **MERGED**; merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`. All 7 checks were green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`.
 
 ## 2026-12-17 — PR #333 squash-merged; Deploy Worker succeeded
 
@@ -73,7 +81,7 @@
   f) The relay follows upstream redirects.
   g) Verify the bridge override against `rubka==8.1.7`.
   h) The bridge has not yet been live-tested on the phone.
-- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) remains **open and unmerged**. Its older `DO NOT MERGE` entry below is preserved as history; this update does not provide a MERGE verdict for PR #121.
+- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) was closed without merging as superseded by [PR #122](https://github.com/hosseinasgari898989-dev/CENTER/pull/122). Closing comment: `Superseded by #122.` Its older `DO NOT MERGE` entry below is preserved as history.
 
 ## 2026-12-15 — PR #333 (phone bridge): review verdict DO NOT MERGE, fix in progress (3 of 4 commits done)
 - Verdict from the reviewer conversation: DO NOT MERGE. Good: URL regex identical in JS and Python, no new D1 table, default route stays direct, unknown send result never resent, 10 MB direct-send cap in bridge mode, LIMITS.md bridge section present.
