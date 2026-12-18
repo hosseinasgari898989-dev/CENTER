@@ -1,3 +1,9 @@
+## 2026-12-18 — rubika-agent PR #338 merged
+
+- **PR:** [rubika-agent #338](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/338) was already squash-merged. Merge commit: `fcba808a600a8c7abf9dd4828b57e6eef89050aa`.
+- Stabilized the Phase-two query-count test and added design-only `docs/selfbot/CONTRACT.md`. No limit changed; no implementation approval for S0-S4.
+- **S1 note:** In S1, add `is_bot` to the list of fields the adapter must never set.
+
 ## 2026-12-18 — PR #337 squash-merged; Termux bridge command added to console
 
 - **Merge:** [rubika-agent PR #337](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/337) was squash-merged. Merge SHA: `6579efd993f6b693ec01ab571ac0d73121ebf1f9`.
