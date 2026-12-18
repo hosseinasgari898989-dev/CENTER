@@ -1,3 +1,11 @@
+## 2026-12-18 — PR #338 squash-merged; Phase-two query-count test stabilized
+
+- **Merge:** [rubika-agent PR #338](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/338) was squash-merged. Merge SHA: `fcba808a600a8c7abf9dd4828b57e6eef89050aa`.
+- **Changes:** Stabilized the Phase-two query-count test and added design-only `docs/selfbot/CONTRACT.md`. No limit changed; no implementation approval for S0-S4.
+- **S1 note:** In S1, add `is_bot` to the list of fields the adapter must never set.
+- **Deploy:** Not needed; the PR changed only `tests/worker.test.mjs` and `docs/selfbot/CONTRACT.md` (no `src/**`).
+- **Seven core checks:** all `success` on PR head `3337f6a057d24462de29bd9bda49d65e43b49173`: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+
 ## 2026-12-18 — PR #337 squash-merged; Termux bridge command added to console
 
 - **Merge:** [rubika-agent PR #337](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/337) was squash-merged. Merge SHA: `6579efd993f6b693ec01ab571ac0d73121ebf1f9`.
