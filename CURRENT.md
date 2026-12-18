@@ -1,3 +1,23 @@
+## 2026-12-18 — PR #337 squash-merged; Termux bridge command added to console
+
+- **Merge:** [rubika-agent PR #337](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/337) was squash-merged. Merge SHA: `6579efd993f6b693ec01ab571ac0d73121ebf1f9`.
+- **PR head:** `ba5f25185281629e0c6c63ea120df652c5f6107a`.
+- **Console:** Added a copyable Termux bridge start command and a copy button to the web console page "راهنمای قطعی IP" (`docs/console/v2.html`).
+- **Tests:** Added `tests/test_console_bridge_cmd.py` and one Playwright assertion in `tests/console_playwright_smoke.py`.
+- **Seven core checks at merge:** all seven were `success` on the exact PR head:
+  - `checks` — success (run [#50200179725](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200179725); the failed job attempt was rerun and passed).
+  - `brain-tests` — success (run [#50200179764](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200179764)).
+  - `console-browser-smoke` — success (run [#50200179886](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200179886)).
+  - `CodeQL` — success ([check #154819570823](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/154819570823)).
+  - `Analyze (actions)` — success.
+  - `Analyze (javascript-typescript)` — success.
+  - `Analyze (python)` — success (the three Analyze checks were in run [#50200176799](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200176799)).
+- **PR checks summary:** The PR page showed `7 of 8 checks passed`. The identity of the eighth/non-green item is **not verified** by the available check-run records: GitHub's API lists the `Cloudflare Workers and Pages` and `DeepSource` suites as `queued`, each with zero check runs, while the seven core check runs above are all successful. I cannot reliably map the UI's eighth item to one of those two suites.
+- **Separate reviewer verdict:** `unknown`; the PR review endpoint returned no reviews and the issue-comment endpoint returned no comments.
+- **Deploy Worker:** not required, no `src/**` change. The merged PR diff contains only `docs/console/v2.html`, `tests/console_playwright_smoke.py`, and `tests/test_console_bridge_cmd.py`.
+- **Limits:** No limit changed.
+- **CI flake:** One-time failure at `tests/worker.test.mjs:2786`: `Phase-two regression` counted 16 D1 statements for `p_report`, above the maximum of 15. Only that job was rerun and passed; [run #50200179725](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50200179725).
+
 ## 2026-12-18 — PR #336 Selfbot reachability probe merged; manual probe completed (DC unreachable)
 
 - **Merge:** `hosseinasgari898989-dev/rubika-agent` PR #336 (Selfbot reachability probe) was squash-merged. Merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`.
@@ -56,7 +76,7 @@
 - Owner reports the phone bridge live test succeeded.
 - Owner reports (from @TheMAXRubika, not independently verified by us) that Rubika fixed webhook delivery to foreign-hosted bots; outgoing calls from GitHub Actions are still unverified.
 - SelfBot work has started. SelfBot runs on the phone (Termux) while Rubika blocks foreign IPs (probe PR #336: Actions and Worker cannot reach getdcmess.iranlms.ir); a direct no-phone mode is built later and cannot be live-tested until Rubika accepts foreign IPs. No separate Worker.
-- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is open, with all 7 checks green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`, waiting for a separate review.
+- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is **MERGED**; merge SHA: `aef27e8acdec364731b453a312fb823d9c2fdfc0`. All 7 checks were green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`.
 
 ## 2026-12-17 — PR #333 squash-merged; Deploy Worker succeeded
 
@@ -73,7 +93,7 @@
   f) The relay follows upstream redirects.
   g) Verify the bridge override against `rubka==8.1.7`.
   h) The bridge has not yet been live-tested on the phone.
-- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) remains **open and unmerged**. Its older `DO NOT MERGE` entry below is preserved as history; this update does not provide a MERGE verdict for PR #121.
+- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) was closed without merging as superseded by [PR #122](https://github.com/hosseinasgari898989-dev/CENTER/pull/122). Closing comment: `Superseded by #122.` Its older `DO NOT MERGE` entry below is preserved as history.
 
 ## 2026-12-15 — PR #333 (phone bridge): review verdict DO NOT MERGE, fix in progress (3 of 4 commits done)
 - Verdict from the reviewer conversation: DO NOT MERGE. Good: URL regex identical in JS and Python, no new D1 table, default route stays direct, unknown send result never resent, 10 MB direct-send cap in bridge mode, LIMITS.md bridge section present.
@@ -85,6 +105,13 @@
 - Rule reminder: a NEW reviewer conversation must run PROMPT 5 again on PR #333 only after all 7 core checks are success on the final head. Then, after merge and a successful Deploy Worker: live test (console test button, turn the bridge on, send one message in the group, confirm webhook and getUpdates never process it twice).
 - Not changed: no gate, secret, destination channel, group ID, wrangler.jsonc or limit value.
 - Next: finish commit 4, new reviewer conversation (PROMPT 5), then live test. After that: Phase 2 PR 4 (SelfBot, deferred), Step 3 (AI budget), Step 4b (permanence), Step 5 (consistency), Step 6 (PROMPT 7).
+
+## 2026-12-14 — PR #334 safe webhook GET/HEAD probes squash-merged; Deploy Worker succeeded
+
+- **Merge:** [rubika-agent PR #334](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/334) (`fix: accept safe GET and HEAD webhook probes`) was squash-merged on 2026-12-14. Merge SHA: `4c72c1b7cabdbf1917ed2578fb5d83b2aba29621`.
+- **Files:** `src/owner_panel.js` and `tests/worker.test.mjs`.
+- **Behavior:** A valid hook URL answers HTTP 200 to GET and HEAD without processing an event; POST behavior is unchanged. No limit changed.
+- **Deploy Worker:** [Deploy Cloudflare Worker run #49252763345](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/49252763345) (run #105) completed with `success`; the `deploy` job and `Deploy Worker` step both completed with `success`.
 
 ## 2026-12-14 — Phase 2: combined bridge PR in progress (branch feat/bridge-selfbot-console), SelfBot deferred
 
