@@ -51,6 +51,41 @@
 - **Core checks before merge:** `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` were all `success` on PR head `64dac08ab344cd49e68481d933bcc43cf15caf1a`.
 - **Previously missing merged PR record after the 2026-12-14 entry:** PR #333 — `feat: phone bridge for Iran-IP access (relay, console section, Worker and Actions routing)` — merge SHA `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
 
+## 2026-12-18 — Phone bridge live test reported successful; SelfBot work started
+
+- Owner reports the phone bridge live test succeeded.
+- Owner reports (from @TheMAXRubika, not independently verified by us) that Rubika fixed webhook delivery to foreign-hosted bots; outgoing calls from GitHub Actions are still unverified.
+- SelfBot work has started. SelfBot runs on the phone (Termux) while Rubika blocks foreign IPs (probe PR #336: Actions and Worker cannot reach getdcmess.iranlms.ir); a direct no-phone mode is built later and cannot be live-tested until Rubika accepts foreign IPs. No separate Worker.
+- [rubika-agent PR #336](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/336) (read-only SelfBot reachability probe) is open, with all 7 checks green on head `64dac08ab344cd49e68481d933bcc43cf15caf1a`, waiting for a separate review.
+
+## 2026-12-17 — PR #333 squash-merged; Deploy Worker succeeded
+
+- [PR #333](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/333) was squash-merged after the separate reviewer conversation returned MERGE. Confirmed PR head SHA: `261a3cd4314da450716bcc63dc85d81bb1acd5e6`. Merge SHA on `main`: `aaa587594fcff2723b5607b7e50fd5239cee10c5`.
+- **Seven core checks on the exact PR head: all completed with success:** `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Deploy Worker:** [run #50064977515](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/50064977515) ran on merge SHA `aaa587594fcff2723b5607b7e50fd5239cee10c5` and completed with **success**. The deployed Worker health smoke check also completed with success.
+- **Scope:** The bridge was not activated and no phone live test was performed. No secret, repository variable, gate, or Worker setting was changed by this task.
+- **Non-blocking follow-ups (not changed in this merge):**
+  a) The relay skips messages that arrived while Termux was stopped because every process start drains history. Document this behavior in `agent/relay/README_FA.md`.
+  b) The poller can re-read a non-empty `getUpdates` page without `next_offset_id` in a loop; during drain, this could replay updates.
+  c) Update `LIMITS.md` to state that `getUpdates` traffic is not counted in the relay daily cap.
+  d) The inline script in `.github/workflows/rubika-publish-smoke.yml` does not call `install_requests_bridge()`.
+  e) The poller repeats on HTTP 400/413 responses from `/bridge/in`.
+  f) The relay follows upstream redirects.
+  g) Verify the bridge override against `rubka==8.1.7`.
+  h) The bridge has not yet been live-tested on the phone.
+- [CENTER PR #121](https://github.com/hosseinasgari898989-dev/CENTER/pull/121) remains **open and unmerged**. Its older `DO NOT MERGE` entry below is preserved as history; this update does not provide a MERGE verdict for PR #121.
+
+## 2026-12-15 — PR #333 (phone bridge): review verdict DO NOT MERGE, fix in progress (3 of 4 commits done)
+- Verdict from the reviewer conversation: DO NOT MERGE. Good: URL regex identical in JS and Python, no new D1 table, default route stays direct, unknown send result never resent, 10 MB direct-send cap in bridge mode, LIMITS.md bridge section present.
+- Blocking problem: POST /bridge/in only reached the owner panel (processBridgeUpdate). handleArtEvent ran only for /panel/hook/. In bridge mode group messages (downloader, song //, quality question, art) and PV commands /دانلود /آهنگ were NOT processed. Old /bridge/in tests sent only a fake {update_id}. The relay re-forwards an update after an error or timeout.
+- Fix on the same branch feat/bridge-selfbot-console: commit 1 `ffa715c7a49f616d16d3938fb60b39c72a4e9fd1` (src/art_intake.js: handleArtBody extracted from handleArtEvent, webhook behaviour unchanged); commit 2 `6f0a6b2bdc6febc308a5e6c59cc7ae86ce74fced` (src/worker_entry.js: /bridge/in goes through handleBridgeIn, then handleArtBody, then falls back to processBridgeUpdate); commit 3 `2aaeeb84b8d817a34b348bd23ee65e64359b8651` (new tests/bridge_in_check.mjs + tests/test_bridge_in.py with real NewMessage shapes: wrong secret 401; group "/ <instagram link>" = one dl_jobs row and one dispatch; same update twice = one job; owner PV "/دانلود وضعیت" answered; "/menu" falls through without a job; bridge off 403). Commit 4 (LIMITS.md rows for Worker 10-12 s vs relay 60 s timeouts and what works in bridge mode, plus PR description update) is being done.
+- Facts found: normalize() (src/owner_panel.js) already accepts the real getUpdates NewMessage shape; processBridgeUpdate lives in src/owner_panel.js; dedup uses firstSeen keys in panel_events shared by webhook and bridge.
+- CI: the tests of commit 3 were desk-checked only (ChatGPT cannot run tests); final CI result of the last head must be read again before review.
+- Optional later PR: relay-originated errors (429 relay_daily_cap, 401, 403, 413) mean nothing was sent but try_send treats them as uncertain; in agent/common/rubika_route.py file_request should check the host before get_route().
+- Rule reminder: a NEW reviewer conversation must run PROMPT 5 again on PR #333 only after all 7 core checks are success on the final head. Then, after merge and a successful Deploy Worker: live test (console test button, turn the bridge on, send one message in the group, confirm webhook and getUpdates never process it twice).
+- Not changed: no gate, secret, destination channel, group ID, wrangler.jsonc or limit value.
+- Next: finish commit 4, new reviewer conversation (PROMPT 5), then live test. After that: Phase 2 PR 4 (SelfBot, deferred), Step 3 (AI budget), Step 4b (permanence), Step 5 (consistency), Step 6 (PROMPT 7).
+
 ## 2026-12-14 — Phase 2: combined bridge PR in progress (branch feat/bridge-selfbot-console), SelfBot deferred
 
 - **Owner decisions today:** SelfBot uses a SEPARATE spare account; secret name `SELFBOT_SESSION` (value only in Termux/GitHub Secrets, never in chat); backup MEGA secrets `MEGA_BK_EMAIL` / `MEGA_BK_PASSWORD`; Vault stays only for backups; daily relay data cap 300 MB (changeable); ONE combined PR with separate commits.
