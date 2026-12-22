@@ -1,17 +1,18 @@
-## 2026-12-22 — Rubika-Agent PR #341 opened for outage resilience
+## 2026-12-22 — Rubika-Agent PR #341 status after outage-resilience fix
 
-- **PR:** [rubika-agent #341](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/341) is open as a Draft and is not merged. It contains 4 commits; current head: `2e58bb0a32692f2ca68073a0a516ccfa95ab45e8`.
-- **Scope:** Rubika media upload failures that occur before sending are classified as not sent rather than uncertain; the web console adds owner-confirmed batch retry for TikTok items.
-- **Limit:** The new retry-batch maximum is 20 items per request, documented in `LIMITS.md`.
-- **Checks:** All 7 core checks passed on the exact head above: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
-- **Review:** Waiting for a separate review. Do not merge until a separate reviewer verdict explicitly says MERGE.
-- **Remaining for a second PR (not included in #341):**
-  1. Rubika PV resend.
-  2. Keep items queued during Rubika outages and send them automatically when service recovers.
-  3. Song send error logging and fix.
-  4. Music transcode failures.
-  5. Connection status and failure alerts in the console.
+- **PR:** [rubika-agent #341](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/341) remains open as a Draft and is not merged. Current head: `c7614f0bd663cba5f1b9ab48c360f5ae2f05c808`.
+- **First separate review:** Verdict was **DO NOT MERGE**. The blocking issue was that, during a Rubika upload outage, TikTok items whose send had not happened were moved to `failed` instead of remaining queued.
+- **Fix committed:** `c7614f0bd663cba5f1b9ab48c360f5ae2f05c808` (`fix: keep not-sent TikTok items queued during upload outage`). Pre-send `not_sent_` upload failures now leave their queue items queued; the run stops after 2 consecutive not-sent upload errors, while a single such item does not block later queue items.
+- **Checks:** All 7 core checks were reported green on this exact head: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Review status:** Waiting for a new, separate review of the fixed head. Do not merge until the new reviewer verdict explicitly says MERGE.
+- **Owner-approved PR 2:** Approved scope, to be built only after PR #341 is merged:
+  1. PV resend for TikTok send-stage failures only.
+  2. Automatically send queued items after the Rubika upload outage recovers.
+  3. Song error logging.
+  4. `music_transcode_failed` logging.
+  5. Console connection status and alerts.
   6. Help texts and `LIMITS.md` consistency.
+- PR 2 is approved in scope but has not been built; it must wait until #341 is merged.
 
 
 ## 2026-12-18 — rubika-agent PR #338 merged
