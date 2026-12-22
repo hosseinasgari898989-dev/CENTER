@@ -1,3 +1,21 @@
+## 2026-12-23 — rubika-agent PR #341 merged
+
+- **Merge:** [rubika-agent #341](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/341) was squash-merged. Head: `c7614f0bd663cba5f1b9ab48c360f5ae2f05c808`. Merge SHA: `46b8d2a256a611828a74a2f7597a85a60878c17e`.
+- **Reviews:** First review: DO NOT MERGE (an upload outage moved unsent items to `failed`). Second separate review of the fixed head: MERGE.
+- **Behavior:** Pre-send `not_sent_` upload failures stay queued; the run stops after 2 consecutive ones. Owner-confirmed TikTok batch retry added (max 20 per request). `LIMITS.md` updated.
+- **Checks:** all 7 core checks success on the head above:
+  - `checks` — success ([run #51066453580](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51066453580)).
+  - `brain-tests` — success ([run #51066453363](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51066453363)).
+  - `console-browser-smoke` — success ([run #51066453274](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51066453274)).
+  - `CodeQL` — success ([check #157676158101](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/157676158101)).
+  - `Analyze (actions)` — success.
+  - `Analyze (javascript-typescript)` — success.
+  - `Analyze (python)` — success (the three Analyze checks are in [run #51066446720](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51066446720)).
+- **Deploy Worker:** [run #51184633434](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51184633434) completed with success on merge SHA `46b8d2a256a611828a74a2f7597a85a60878c17e`; the deploy job and `Deploy Worker` step both succeeded.
+- **Non-blocking follow-ups:** (a) `not_sent_` items have no retry cap or expiry; two permanently failing items next to each other can stall the TikTok queue (workaround: skip them on the console queue page). (b) A single `not_sent_` item adds no error to the run report. (c) Each retry downloads and stages the video again.
+- **Owner-approved PR 2 (not built yet):** PV resend for TikTok send-stage failures only; auto-send queued items after upload recovers; song error logging; `music_transcode_failed` logging; console connection status and alerts; help texts and `LIMITS.md` consistency.
+- **Suggested for PR 2 (needs owner approval):** retry cap for `not_sent_` items.
+
 ## 2026-12-18 — rubika-agent PR #338 merged
 
 - **PR:** [rubika-agent #338](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/338) was already squash-merged. Merge commit: `fcba808a600a8c7abf9dd4828b57e6eef89050aa`.
