@@ -1,3 +1,19 @@
+## 2026-12-22 — Rubika-Agent PR #341 opened for outage resilience
+
+- **PR:** [rubika-agent #341](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/341) is open as a Draft and is not merged. It contains 4 commits; current head: `2e58bb0a32692f2ca68073a0a516ccfa95ab45e8`.
+- **Scope:** Rubika media upload failures that occur before sending are classified as not sent rather than uncertain; the web console adds owner-confirmed batch retry for TikTok items.
+- **Limit:** The new retry-batch maximum is 20 items per request, documented in `LIMITS.md`.
+- **Checks:** All 7 core checks passed on the exact head above: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Review:** Waiting for a separate review. Do not merge until a separate reviewer verdict explicitly says MERGE.
+- **Remaining for a second PR (not included in #341):**
+  1. Rubika PV resend.
+  2. Keep items queued during Rubika outages and send them automatically when service recovers.
+  3. Song send error logging and fix.
+  4. Music transcode failures.
+  5. Connection status and failure alerts in the console.
+  6. Help texts and `LIMITS.md` consistency.
+
+
 ## 2026-12-18 — rubika-agent PR #338 merged
 
 - **PR:** [rubika-agent #338](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/338) was already squash-merged. Merge commit: `fcba808a600a8c7abf9dd4828b57e6eef89050aa`.
