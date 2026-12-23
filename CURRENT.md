@@ -1,3 +1,17 @@
+## 2026-12-24 — rubika-agent PR #342 squash-merged; Worker and Pages deployments succeeded
+
+- **PR:** [rubika-agent #342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) was squash-merged on 2026-12-23 at 20:56 UTC. PR head: `f65e63c3b0bc8ca9c7ab35b5a06e2fe16f008b4b`. Merge commit: `268d07a25ad4e0ffb451032cb4cab7f51a428e06`.
+- **Seven required checks on the exact PR head:** all completed with `success`: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Deploy Cloudflare Worker:** [run #51436218158](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51436218158) completed with `success` on merge commit `268d07a25ad4e0ffb451032cb4cab7f51a428e06`; the `Deploy Worker` step succeeded.
+- **Web console Pages:** [GitHub Pages build and deployment #51436216124](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51436216124) completed with `success`; both the `build` job and `Deploy to GitHub Pages` step succeeded.
+- **Non-blocking follow-ups:**
+  1. The PV resend list can include an item that had a `not_sent_`/`rubika_rejected_` attempt in the past but later failed for another reason.
+  2. The PV resend SQL filter is mocked in tests; add a real SQLite test later.
+  3. If no new video is sent successfully, two old failing `not_sent_` items can keep stopping the run before other waiting items are tried.
+- **Smart-upload-fallback coordination:** the planned smart-upload-fallback PR must be created from `main` after PR #342 is merged. Both PR #342 and that planned PR touch `agent/source/song_download.py`, so the new branch must include the post-#342 main baseline.
+
+---
+
 ## 2026-12-23 — NEW PRIORITY GOAL (owner, 2026-12-23): smart upload fallback + full error log. ONE PR, not built yet, plan needs owner approval.
 
 - **Status:** Owner-prioritized design goal only. It is **not built yet**. Prepare one implementation PR only after the plan is explicitly approved by the owner; do not split this goal into multiple PRs.
