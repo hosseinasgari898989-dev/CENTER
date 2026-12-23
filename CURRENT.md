@@ -1,3 +1,17 @@
+## 2026-12-23 — NEW PRIORITY GOAL (owner, 2026-12-23): smart upload fallback + full error log. ONE PR, not built yet, plan needs owner approval.
+
+- **Status:** Owner-prioritized design goal only. It is **not built yet**. Prepare one implementation PR only after the plan is explicitly approved by the owner; do not split this goal into multiple PRs.
+- **Downloader smart fallback:** After repeated Rubika upload failures, enter link-only mode. Probe direct upload again after some runs or elapsed time, and return to direct uploads after a successful probe. Files above the configured size limit must always use a link and must never be counted as upload failures. Detect unstable/intermittent upload availability (on/off) and use increasing wait intervals so users are not kept waiting and the bot does not retry pointlessly.
+- **Song finder smart fallback:** Apply the same mode/probe/backoff logic. A MEGA link is the proposed fallback when Rubika song upload fails; using the `MEGA_DL` account and its cleanup process still requires owner confirmation.
+- **Song-name result on delivery failure:** If the song was identified but delivery fails, tell the user the identified song name.
+- **Recognition input:** Attempt to receive the voice/video for song recognition on every request. Do not retain or remember a previous recognition mode. Give this intake step its own clear error message.
+- **Truthful failure reasons:** User-facing messages must report the actual failure reason. Say “too large” only when the file really exceeds the applicable size limit; apply the same rule to songs.
+- **MEGA link delivery:** For both video and song, delete the status message and send the MEGA link as a **new reply to the user's original request message**. Do not edit the status message into the link.
+- **Mode/status consistency:** `/ابزارها` and all status screens must show the current delivery mode and remain consistent with the help texts and `LIMITS.md`.
+- **Full safe error log:** Log errors from all features in a D1 table, with an index and automatic cleanup. Capture the maximum safe diagnostic detail: feature, stage, route (`bridge` or `direct`), HTTP status, Rubika status, and exception. The records must be readable by Claude and ChatGPT. Never store tokens, secrets, or URLs.
+- **Evidence / unknown cause:** Media download run #146 is evidence: bridge ON, 3.7 MB file, and four upload failures. The cause of those failures is still **unknown**; do not present a suspected cause as established.
+- **Coordination:** `rubika-agent` PR [#342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) is still open and touches `song_download.py`; account for that overlap when planning the single implementation PR. This documentation entry does not modify or merge PR #342.
+
 ## 2026-12-23 — TikTok duplicate posts: cause found; bot back ON
 
 - **Duplicate posts:** Owner reports the same TikTok video about 3 times. D1 shows 3 separate items from source fluxx841 with the same title (VERSION OF HUGGY WUGGY): external_id 7722287897071619335 (sent 00:38 UTC), 7722357560203824392 (05:06), 7722373899547200775 (07:06). Near-identical size, different sha256, each has its own message id. Most likely the source reposted the same edit and dedup treated them as new; the videos were not visually compared.
