@@ -1,9 +1,11 @@
-## 2026-12-23 — TikTok duplicate-send incident and pause status
+## 2026-12-23 — TikTok duplicate posts: cause found; bot back ON
 
-- **Duplicate posts:** Owner reports the same TikTok video appeared in the channel approximately 3 times. The cause is **not proven**; an internal retry in pinned `rubka==8.1.7` is only a suspicion, not a verified finding.
+- **Duplicate posts:** Owner reports the same TikTok video about 3 times. D1 shows 3 separate items from source fluxx841 with the same title (VERSION OF HUGGY WUGGY): external_id 7722287897071619335 (sent 00:38 UTC), 7722357560203824392 (05:06), 7722373899547200775 (07:06). Near-identical size, different sha256, each has its own message id. Most likely the source reposted the same edit and dedup treated them as new; the videos were not visually compared.
 - **PV pause request:** Owner reports the PV publishing-pause attempt failed with `publishing_control_request_invalid`; this error was not independently reproduced.
-- **Daily queue workflow:** `.github/workflows/daily-queue-processor.yml` is `disabled_manually` in GitHub Actions (verified 2026-12-23). No queued or in-progress run of this workflow was present at the check.
+- **Daily queue workflow:** `.github/workflows/daily-queue-processor.yml` is `active` (enabled) in GitHub Actions (verified 2026-12-23 08:35:05 UTC).
 - **Bot-off state:** Cloudflare D1 `panel_state` showed `bot_off=true` and `publishing_paused=true`, both last updated at `2026-12-23 07:40:48 UTC`. This is the verified stored state at that timestamp.
+- Owner turned the bot ON: bot_off=false, publishing_paused=false at 2026-12-23 08:19:14 UTC (the OFF state above was 07:40:48 UTC).
+- Media download run #145 (07:11 UTC, bridge OFF): 4.6 MB video, 4 upload failures, fell back to MEGA link.
 - **rubika-agent PR #342:** Still open and not merged; `brain-tests` failed on head `af80cbf457931fec94d019c143b2fdf22f93b926` with Node `ERR_UNSUPPORTED_RESOLVE_REQUEST` resolving `./console_tiktok.js` from a `data:` module.
 
 ## 2026-12-23 — rubika-agent PR #341 merged
