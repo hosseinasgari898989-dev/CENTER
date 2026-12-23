@@ -6,6 +6,7 @@
 - **Bot-off state:** Cloudflare D1 `panel_state` showed `bot_off=true` and `publishing_paused=true`, both last updated at `2026-12-23 07:40:48 UTC`. This is the verified stored state at that timestamp.
 - Owner turned the bot ON: bot_off=false, publishing_paused=false at 2026-12-23 08:19:14 UTC (the OFF state above was 07:40:48 UTC).
 - Media download run #145 (07:11 UTC, bridge OFF): 4.6 MB video, 4 upload failures, fell back to MEGA link.
+- **CENTER PR #127:** Squash-merged on 2026-12-23; merge SHA `b298f5a8859a2caa0dbe8f28c594988f3f69ad65`. Documentation-only update to this incident entry; no deployment required or run.
 - **rubika-agent PR #342:** Still open and not merged; `brain-tests` failed on head `af80cbf457931fec94d019c143b2fdf22f93b926` with Node `ERR_UNSUPPORTED_RESOLVE_REQUEST` resolving `./console_tiktok.js` from a `data:` module.
 
 ## 2026-12-23 — rubika-agent PR #341 merged
