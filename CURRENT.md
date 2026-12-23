@@ -1,3 +1,11 @@
+## 2026-12-23 — TikTok duplicate-send incident and pause status
+
+- **Duplicate posts:** Owner reports the same TikTok video appeared in the channel approximately 3 times. The cause is **not proven**; an internal retry in pinned `rubka==8.1.7` is only a suspicion, not a verified finding.
+- **PV pause request:** Owner reports the PV publishing-pause attempt failed with `publishing_control_request_invalid`; this error was not independently reproduced.
+- **Daily queue workflow:** `.github/workflows/daily-queue-processor.yml` is `disabled_manually` in GitHub Actions (verified 2026-12-23). No queued or in-progress run of this workflow was present at the check.
+- **Bot-off state:** Cloudflare D1 `panel_state` showed `bot_off=true` and `publishing_paused=true`, both last updated at `2026-12-23 07:40:48 UTC`. This is the verified stored state at that timestamp.
+- **rubika-agent PR #342:** Still open and not merged; `brain-tests` failed on head `af80cbf457931fec94d019c143b2fdf22f93b926` with Node `ERR_UNSUPPORTED_RESOLVE_REQUEST` resolving `./console_tiktok.js` from a `data:` module.
+
 ## 2026-12-23 — rubika-agent PR #341 merged
 
 - **Merge:** [rubika-agent #341](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/341) was squash-merged. Head: `c7614f0bd663cba5f1b9ab48c360f5ae2f05c808`. Merge SHA: `46b8d2a256a611828a74a2f7597a85a60878c17e`.
