@@ -1,3 +1,22 @@
+## 2026-12-24 — rubika-agent PR #342 squash-merged; Worker and Pages deploy succeeded
+
+- **PR:** [rubika-agent #342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) was squash-merged on 2026-12-23. Exact PR head: `f65e63c3b0bc8ca9c7ab35b5a06e2fe16f008b4b`. Merge SHA on `main`: `268d07a25ad4e0ffb451032cb4cab7f51a428e06`.
+- **Seven core checks on the exact PR head:** all completed with **success**:
+  - `checks` — success ([run #51353239260](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51353239260)).
+  - `brain-tests` — success ([run #51353239220](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51353239220)).
+  - `console-browser-smoke` — success ([run #51353239219](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51353239219)).
+  - `CodeQL` — success ([check #158654641247](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/158654641247)).
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all success in [run #51353231776](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51353231776).
+- **Deploy Worker:** [run #51436218158](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51436218158) completed with **success** on merge SHA `268d07a25ad4e0ffb451032cb4cab7f51a428e06`; the `Deploy Worker` step and Cloudflare token validation both succeeded.
+- **Web console / GitHub Pages:** [pages build and deployment run #51436216124](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51436216124) completed with **success** on the same merge SHA. Build, artifact upload, and `Deploy to GitHub Pages` all succeeded.
+- **Non-blocking follow-ups:**
+  a) The PV resend list can include an item that had a `not_sent`/rejected attempt in the past but later failed for another reason.
+  b) The PV resend SQL filter is mocked in tests; add a real SQLite test later.
+  c) If no new video is sent successfully, two old failing `not_sent_` items can keep stopping the run before other waiting items are tried.
+- **Coordination:** The planned smart-upload-fallback PR must be based on `main` after PR #342, because both PRs touch `agent/source/song_download.py`.
+
+---
+
 ## 2026-12-23 — NEW PRIORITY GOAL (owner, 2026-12-23): smart upload fallback + full error log. ONE PR, not built yet, plan needs owner approval.
 
 - **Status:** Owner-prioritized design goal only. It is **not built yet**. Prepare one implementation PR only after the plan is explicitly approved by the owner; do not split this goal into multiple PRs.
