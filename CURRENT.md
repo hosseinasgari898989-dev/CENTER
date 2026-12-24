@@ -1,3 +1,23 @@
+## 2026-12-24 — rubika-agent PR #343 squash-merged; Cloudflare Worker deployed successfully
+
+- **PR:** [rubika-agent #343](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/343) was squash-merged on 2026-12-24. Approved PR head: `d54b15c111d2fe51042d32fcb0346613076e82fc`. Merge commit: `6b02abb5762a0297982a6771d90ecdc4d14d40c8`.
+- **Seven required checks on the exact PR head:** all completed with `success`:
+  - `checks` — success ([run #51530341740](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51530341740)).
+  - `brain-tests` — success ([run #51530341749](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51530341749)).
+  - `console-browser-smoke` — success ([run #51530341770](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51530341770)).
+  - `CodeQL` — success, “No new alerts in code changed by this pull request” ([check #159255236887](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/159255236887)).
+  - `Analyze (actions)` — success.
+  - `Analyze (javascript-typescript)` — success.
+  - `Analyze (python)` — success (the three Analyze checks completed in [run #51530336179](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51530336179)).
+- **Deploy Cloudflare Worker:** [run #51534001455](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51534001455) completed with `success` on merge commit `6b02abb5762a0297982a6771d90ecdc4d14d40c8`; token validation and the `Deploy Worker` step both succeeded.
+- **Follow-ups:**
+  1. `PHOTO_UPLOAD_FAILED_TEXT` in `src/dl_api.js` (and its comment) is now reachable only by an old runner; clean it up later.
+  2. Song upload over the phone bridge has no 10 MB cap (only the downloader has that cap); a song upload failure over the bridge counts toward link-only mode.
+  3. The Python runner does not check the `link` mark response. If the job has already expired, the MEGA file can be left without a corresponding `dl_links` row.
+  4. Not live-tested yet: song link delivery, photo-post links, link-only mode, and actual `error_log` rows.
+
+---
+
 ## 2026-12-24 — rubika-agent PR #342 squash-merged; Worker and Pages deployments succeeded
 
 - **PR:** [rubika-agent #342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) was squash-merged on 2026-12-23 at 20:56 UTC. PR head: `f65e63c3b0bc8ca9c7ab35b5a06e2fe16f008b4b`. Merge commit: `268d07a25ad4e0ffb451032cb4cab7f51a428e06`.
@@ -8,15 +28,15 @@
   1. The PV resend list can include an item that had a `not_sent_`/`rubika_rejected_` attempt in the past but later failed for another reason.
   2. The PV resend SQL filter is mocked in tests; add a real SQLite test later.
   3. If no new video is sent successfully, two old failing `not_sent_` items can keep stopping the run before other waiting items are tried.
-- **Smart-upload-fallback coordination:** the planned smart-upload-fallback PR must be created from `main` after PR #342 is merged. Both PR #342 and that planned PR touch `agent/source/song_download.py`, so the new branch must include the post-#342 main baseline.
+- **Smart-upload-fallback coordination:** completed by [rubika-agent PR #343](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/343), created from the post-#342 main baseline. PR #343 also updates `agent/source/song_download.py`.
 
 ---
 
-## 2026-12-23 — NEW PRIORITY GOAL (owner, 2026-12-23): smart upload fallback + full error log. ONE PR, not built yet, plan needs owner approval.
+## 2026-12-23 — Smart upload fallback + full error log (completed by rubika-agent PR #343)
 
-- **Status:** Owner-prioritized design goal only. It is **not built yet**. Prepare one implementation PR only after the plan is explicitly approved by the owner; do not split this goal into multiple PRs.
+- **Status:** Implemented and squash-merged in rubika-agent PR [#343](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/343) on 2026-12-24. The implementation is deployed; see the 2026-12-24 merge/deploy entry above. Remaining verification and follow-ups are listed there.
 - **Downloader smart fallback:** After repeated Rubika upload failures, enter link-only mode. Probe direct upload again after some runs or elapsed time, and return to direct uploads after a successful probe. Files above the configured size limit must always use a link and must never be counted as upload failures. Detect unstable/intermittent upload availability (on/off) and use increasing wait intervals so users are not kept waiting and the bot does not retry pointlessly.
-- **Song finder smart fallback:** Apply the same mode/probe/backoff logic. A MEGA link is the proposed fallback when Rubika song upload fails; using the `MEGA_DL` account and its cleanup process still requires owner confirmation.
+- **Song finder smart fallback:** Apply the same mode/probe/backoff logic. PR #343 implements MEGA link fallback for failed song uploads using the `MEGA_DL` account and its cleanup process.
 - **Song-name result on delivery failure:** If the song was identified but delivery fails, tell the user the identified song name.
 - **Recognition input:** Attempt to receive the voice/video for song recognition on every request. Do not retain or remember a previous recognition mode. Give this intake step its own clear error message.
 - **Truthful failure reasons:** User-facing messages must report the actual failure reason. Say “too large” only when the file really exceeds the applicable size limit; apply the same rule to songs.
@@ -24,7 +44,7 @@
 - **Mode/status consistency:** `/ابزارها` and all status screens must show the current delivery mode and remain consistent with the help texts and `LIMITS.md`.
 - **Full safe error log:** Log errors from all features in a D1 table, with an index and automatic cleanup. Capture the maximum safe diagnostic detail: feature, stage, route (`bridge` or `direct`), HTTP status, Rubika status, and exception. The records must be readable by Claude and ChatGPT. Never store tokens, secrets, or URLs.
 - **Evidence / unknown cause:** Media download run #146 is evidence: bridge ON, 3.7 MB file, and four upload failures. The cause of those failures is still **unknown**; do not present a suspected cause as established.
-- **Coordination:** `rubika-agent` PR [#342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) is still open and touches `song_download.py`; account for that overlap when planning the single implementation PR. This documentation entry does not modify or merge PR #342.
+- **Coordination:** PR [#342](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/342) was merged before PR #343 was created. PR #343 was based on the post-#342 main baseline and contains the smart-upload implementation.
 
 ## 2026-12-23 — TikTok duplicate posts: cause found; bot back ON
 
