@@ -1,3 +1,14 @@
+## 2026-12-24 — PR #344 merged; Cloudflare Worker deploy verified
+
+- **PR / merge:** [PR #344](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/344) received the reviewer MERGE verdict and was squash-merged. Approved head: `3509864138b318254c356844759fd227745a1066`. Merge commit: `a22cb265f4aae0070602e41aafc59c6be12680d9`.
+- **Seven required checks on the approved head:** all succeeded — `checks` ([run #51584255168](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51584255168)), `brain-tests` ([run #51584254971](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51584254971)), `console-browser-smoke` ([run #51584254967](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51584254967)), `CodeQL` ([check #159433832484](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/159433832484)), and `Analyze (actions)`, `Analyze (javascript-typescript)`, `Analyze (python)` ([run #51584245063](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51584245063)). The `checks` unit-test step ran 1,179 tests. All five requested tests were `ok`, none skipped.
+- **Deploy:** [Deploy Cloudflare Worker #51593499178](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51593499178) ran on merge commit `a22cb265f4aae0070602e41aafc59c6be12680d9` and completed successfully. Both `Validate Cloudflare API token` and `Deploy Worker` steps were `success`.
+- **Preparing-message backlog:** root cause remains NOT proven. Keep the existing backlog item OPEN until the owner tests the behavior live. PR #344 improves cleanup handling but does not establish the historical cause.
+- **Non-blocking follow-up:** the song cache-hit path in `src/song_intake.js` still calls `rb(env, "deleteMessage", ...)` directly (verified on main).
+- **Unverified possible cause to check later:** the duplicate-link reply in `src/dl_intake.js` is sent through `throttled(...)` as a separate reply (text: «این لینک همین حالا در حال آماده‌سازی است»). It may persist without being removed; this is unverified and is NOT recorded as the proven root cause.
+
+---
+
 ## 2026-12-24 — Owner goals recorded (not planned, not approved, not built)
 
 - **Status:** These are owner-recorded goals only. They are not approved implementation plans, not scheduled, and not built.
@@ -5,7 +16,7 @@
 - **Backlog, after SelfBot:**
   1. Send TikTok edits to Rubika in the highest possible quality; compress only above about 30–40 MB. The exact limit is undecided.
   2. After posting, inspect the whole video with ffmpeg for duplicate edits and remove a duplicate from the channel. This reopens the 2026-12-23 decision. False-match risk remains; automatic deletion versus owner confirmation is undecided.
-  3. The downloader status message "در حال آماده‌سازی" remains after delivery. Cause unknown; deleteMessage failures are not logged.
+  3. The downloader status message "در حال آماده‌سازی" may remain after delivery. Root cause is NOT proven; keep this backlog item OPEN until the owner completes a live test after PR #344. The PR adds delete-failure logging and a rejected-delete edit, but does not prove the historical cause.
   4. TikTok video https://www.tiktok.com/@prot0typee_/video/7676853601704201480 keeps returning for owner review after rejection. Cause unknown.
 - **Observation:** After rubika-agent PR #343, several Rubika `upload_file` failures (HTTP 504 and SERVER_ERROR) were logged; MEGA link fallback worked. Cause unknown.
 
