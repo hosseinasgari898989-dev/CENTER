@@ -1,3 +1,45 @@
+## 2026-12-25 — Handoff: PR #345 (draft), message design, Telegram stage, open PRs
+
+### Read first (any AI)
+The owner is not a programmer: reply in short simple Persian, one next step at a time. Live GitHub `main` and this file win over chat memory. One builder, a separate reviewer (PROMPT 5). Never ask for secrets in chat.
+
+### PR #345 (rubika-agent) — draft, NOT reviewed, NOT merged, NOT deployed, NOT live-tested
+- Branch `fix/reply-required-song-abort-mega-text`, commit `ff09861`. All 7 checks passed (GitHub page seen 2026-12-25).
+- A yes/no or quality answer counts only as a reply to the question.
+- If the song runner fails before the finder starts, `/api/song/abort` closes the oldest queued job.
+- MEGA link text says about 1 to 2 hours.
+- The owner asked for ONE PR: the message redesign goes on the same branch before review.
+
+### Owner-approved order
+1. Bugs (in #345). 2. Message design (in #345). 3. Small manual Telegram test in GitHub Actions, not connected to the bot (later PR). 4. Telegram song finder with on/off switch, current finder as backup. 5. Telegram downloader, after its bot is tested.
+SelfBot (maxrubika) was recorded on 2026-12-24 as next priority; its place relative to steps 3-5 is not confirmed: ask the owner.
+
+### Message design (owner approved the preview)
+- Bold and Quote through Rubika `metadata.meta_data_parts` (offsets in UTF-16 units; live test needed, also for editMessageText).
+- Header: 𝔓𝔒𝔓𝔜 𝔓𝔏𝔄𝔜𝔗ℑ𝔐𝔈 ✦ 🎧 آهنگ (downloader: ✦ 📥 دانلودر), then ✫───୨୧───✫. Song footer: ♡ 〇 ⎙ ➣  ˡⁱᵏᵉ ᶜᵒᵐᵐᵉⁿᵗ ˢᵃᵛᵉ ˢʰᵃʳᵉ
+- Song with link: title, artist, bold quote warning, bold "⬇️ دانلود آهنگ:" + MEGA link, expiry line, then "🔎 شزم:" + Shazam link LAST. Direct song: same without warning and MEGA link.
+- Progress: bold "🎵 جستجوی آهنگ", done steps ✅, current step ⏳.
+- Video question: bold title, quote "روی همین پیام ریپلای کن: بله یا نه", "⏱ ۳ دقیقه فرصت داری". Quality question: bold "🎞 کیفیت ویدیو؟", "۳۶۰ ┃ ۴۸۰ ┃ ۷۲۰", quote "روی همین پیام فقط عدد را ریپلای کن".
+- All errors and warnings: bold quote title (❌ / ⏳ / ⌛ / ⚠️) and one plain line below.
+- Note: `song_cache` stores old captions; handle them in the redesign.
+
+### Telegram stage (report from another AI; not checked by the builder)
+- api_id/api_hash could not be obtained. Working on the phone only: secondary account + headless Chromium + Telegram Web + bot @musicforrubikabot.
+- After sending a link, a button must be pressed so the bot identifies and sends the song (button text contains «شناسایی»; for search results the first button with «—»).
+- Passed: audio clip, YouTube, Shorts, TikTok, name search. Failed: Instagram photo post. Not tested: Reels, real Rubika voice/video, GitHub Actions, long runs, bot limits.
+- Before using in the project: close the open debug port, verify the chat strictly, no links/replies/screenshots in public logs, separate login for Actions, the browser profile is full account access.
+- Code and report are on the owner's side (`telegram-music-finder.md`), not in any repo.
+
+### Open PRs seen on 2026-12-25 (titles only, contents not reviewed)
+- rubika-agent (13): #345; #339 Termux SelfBot probe; dependabot #340 #284 #283 #282 #280; #212 #211 #210 #166 #23 #17.
+- CENTER (3, before this one): #130 (#342 record), #124 (#338 record), #58 (TikTok TEST queue).
+- GitHub reported 44 vulnerabilities on rubika-agent main at push time (5 critical, 24 high, 15 moderate): review separately.
+
+### How PRs are made now
+A Python script from Claude runs in Termux (exact-text edits, tests, push, draft PR) with a fine-grained token that expires 2027-01-01. A package.json in the Termux home made Node load the tests as CommonJS; the script adds its own package.json next to the clone.
+
+---
+
 ## 2026-12-24 — PR #344 merged; Cloudflare Worker deploy verified
 
 - **PR / merge:** [PR #344](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/344) received the reviewer MERGE verdict and was squash-merged. Approved head: `3509864138b318254c356844759fd227745a1066`. Merge commit: `a22cb265f4aae0070602e41aafc59c6be12680d9`.
