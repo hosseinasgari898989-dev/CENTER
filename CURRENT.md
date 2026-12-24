@@ -1,3 +1,16 @@
+## 2026-12-24 — Owner goals recorded (not planned, not approved, not built)
+
+- **Status:** These are owner-recorded goals only. They are not approved implementation plans, not scheduled, and not built.
+- **NEXT PRIORITY:** SelfBot (maxrubika Messenger), following the PHASE2 plan P3. Planning comes first.
+- **Backlog, after SelfBot:**
+  1. Send TikTok edits to Rubika in the highest possible quality; compress only above about 30–40 MB. The exact limit is undecided.
+  2. After posting, inspect the whole video with ffmpeg for duplicate edits and remove a duplicate from the channel. This reopens the 2026-12-23 decision. False-match risk remains; automatic deletion versus owner confirmation is undecided.
+  3. The downloader status message "در حال آماده‌سازی" remains after delivery. Cause unknown; deleteMessage failures are not logged.
+  4. TikTok video https://www.tiktok.com/@prot0typee_/video/7676853601704201480 keeps returning for owner review after rejection. Cause unknown.
+- **Observation:** After rubika-agent PR #343, several Rubika `upload_file` failures (HTTP 504 and SERVER_ERROR) were logged; MEGA link fallback worked. Cause unknown.
+
+---
+
 ## 2026-12-24 — rubika-agent PR #343 squash-merged; Cloudflare Worker deployed successfully
 
 - **PR:** [rubika-agent #343](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/343) was squash-merged on 2026-12-24. Approved PR head: `d54b15c111d2fe51042d32fcb0346613076e82fc`. Merge commit: `6b02abb5762a0297982a6771d90ecdc4d14d40c8`.
