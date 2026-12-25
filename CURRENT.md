@@ -1,3 +1,23 @@
+## 2026-12-25 — rubika-agent PR #346 merged; manual Telegram test only
+
+- **PR / merge:** [rubika-agent PR #346](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/346) was independently reviewed with verdict **MERGE** and squash-merged. Approved head: `808503a55dce2050e35a5e8c0f206a9a59a390d7`. Merge commit: `717f363b5f575ba487dd7910ad3f781ff006220c`.
+- **Seven required checks on the exact approved head:** all completed with **success**:
+  - `checks` — success ([run #51698131991](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51698131991)).
+  - `brain-tests` — success ([run #51698131985](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51698131985)).
+  - `console-browser-smoke` — success ([run #51698131983](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51698131983)).
+  - `CodeQL` — success, no new alerts ([check #159813066563](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/159813066563)).
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all success ([run #51698129114](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51698129114)).
+- **Scope / deploy:** exactly six files changed; none are under `src/**`. A Cloudflare Worker deploy is **not expected and was not run**.
+- **Test status:** this PR adds a **manual-only Telegram Web test**, separate from the Rubika bot. The new workflow was **not run** during this task. A real Telegram live test remains **PENDING**.
+- **Owner action:** add the new repository secret `TG_WEB_SESSION` before running the manual test. The secret was **not** created or changed by this task.
+- **Non-blocking follow-ups:**
+  1. ffmpeg stderr may print the downloaded file name in the public Actions log.
+  2. Chrome and ffmpeg inherit `TG_WEB_SESSION` in their process environment.
+  3. rubika-agent PR #345's live test remains **PENDING**; the current handoff still identifies Bold/Quote rendering in `sendMessage`, `editMessageText`, and `sendFile` as awaiting live verification.
+- No secret, repository variable, gate, destination, Worker setting, or `wrangler.jsonc` was changed. No workflow was manually dispatched or rerun.
+
+---
+
 ## 2026-12-25 — Handoff: PR #345 merged, Worker deployed; live test pending
 
 ### Read first (any AI)
