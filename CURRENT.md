@@ -1,14 +1,22 @@
-## 2026-12-25 — Handoff: PR #345 (draft), message design, Telegram stage, open PRs
+## 2026-12-25 — Handoff: PR #345 merged, Worker deployed; live test pending
 
 ### Read first (any AI)
 The owner is not a programmer: reply in short simple Persian, one next step at a time. Live GitHub `main` and this file win over chat memory. One builder, a separate reviewer (PROMPT 5). Never ask for secrets in chat.
 
-### PR #345 (rubika-agent) — draft, NOT reviewed, NOT merged, NOT deployed, NOT live-tested
-- Branch `fix/reply-required-song-abort-mega-text`, commit `ff09861`. All 7 checks passed (GitHub page seen 2026-12-25).
-- A yes/no or quality answer counts only as a reply to the question.
-- If the song runner fails before the finder starts, `/api/song/abort` closes the oldest queued job.
-- MEGA link text says about 1 to 2 hours.
-- The owner asked for ONE PR: the message redesign goes on the same branch before review.
+### PR #345 (rubika-agent) — merged and deployed; live test pending
+- PR [#345](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/345) was reviewed and squash-merged. Approved head: `2d9146e403364e890b2b2dcff26c6c8d6573f6d9`; merge commit: `8e58d7cba85697d57cd0a54e7256aca57fc9b9b1`.
+- All 7 required checks succeeded on the exact approved head:
+  - `checks` — success ([run #51693596547](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51693596547)).
+  - `brain-tests` — success ([run #51693596754](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51693596754)).
+  - `console-browser-smoke` — success ([run #51693596641](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51693596641)).
+  - `CodeQL` — success ([check #159797960629](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/159797960629)).
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all success ([run #51693592128](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51693592128)).
+- **Deploy Worker:** [run #51695468456](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51695468456) succeeded on merge commit `8e58d7cba85697d57cd0a54e7256aca57fc9b9b1`. Both `Validate Cloudflare API token` and `Deploy Worker` steps succeeded.
+- **Previous review:** SHA `8818c8e` was **DO NOT MERGE** because the direct and cached song layouts, quality question, and name-only message were incomplete. These were fixed in `2d9146e`. A non-Shazam link is now labelled `لینک آهنگ`.
+- **Live test: PENDING** — Bold/Quote rendering in `sendMessage`, `editMessageText`, and `sendFile`.
+- **Minor follow-up:** the song video question wording differs slightly from the approved preview.
+- **Rollback:** if messages stop arriving, revert this merge commit through a PR. No direct change to `main`.
+- No limit, secret, variable, gate, destination, or `wrangler.jsonc` change was made.
 
 ### Owner-approved order
 1. Bugs (in #345). 2. Message design (in #345). 3. Small manual Telegram test in GitHub Actions, not connected to the bot (later PR). 4. Telegram song finder with on/off switch, current finder as backup. 5. Telegram downloader, after its bot is tested.
