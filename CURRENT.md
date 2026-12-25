@@ -1,3 +1,19 @@
+## 2026-12-26 — rubika-agent PR #347 merged; Worker deployed
+
+- **PR / merge:** [rubika-agent PR #347](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/347) received an independent **MERGE** verdict and was squash-merged. Approved head: `6783bae5bd49c73558b61bcbb7904400d7d9afc0`. Merge commit: `2d48cb987d2d562a00431dec5b97eeebb4406984`.
+- **Seven required checks on the exact approved head:** all completed with **success**:
+  - `checks` — success ([run #51852028667](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51852028667)).
+  - `brain-tests` — success ([run #51852028548](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51852028548)).
+  - `console-browser-smoke` — success ([run #51852028603](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51852028603)).
+  - `CodeQL` — success ([check #160307081609](https://github.com/hosseinasgari898989-dev/rubika-agent/runs/160307081609)).
+  - `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)` — all success ([workflow run #51852025898](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51852025898)).
+- **Deploy Worker:** [run #51852595331](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51852595331) succeeded on merge commit `2d48cb987d2d562a00431dec5b97eeebb4406984`. Both `Validate Cloudflare API token` and `Deploy Worker` steps succeeded.
+- **PR #346 live test (owner report): PASSED** — the owner reported that the manual Telegram song test passed.
+- **PR #347 live test: PENDING** — test the `///` result list, «بیشتر», and number-choice flow with the real Telegram bot.
+- **Default state:** the `///` finder is OFF by default.
+
+---
+
 ## 2026-12-25 — rubika-agent PR #346 merged; manual Telegram test only
 
 - **PR / merge:** [rubika-agent PR #346](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/346) was independently reviewed with verdict **MERGE** and squash-merged. Approved head: `808503a55dce2050e35a5e8c0f206a9a59a390d7`. Merge commit: `717f363b5f575ba487dd7910ad3f781ff006220c`.
