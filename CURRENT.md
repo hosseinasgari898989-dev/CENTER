@@ -1,3 +1,15 @@
+## 2026-12-26 — rubika-agent PR #348 merged; Worker deployed; live tests pending
+
+- **PR / merge:** [rubika-agent PR #348](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/348) received an independent **MERGE** verdict and was squash-merged. Approved head: `da7f7630c9bd80688f99f0c2aa9bc681f5442b58`. Merge commit: `28485b5c7fe51515b21aac5c517b5c01354f01b8`.
+- **Seven required checks on the exact approved head:** all completed with **success**: `checks`, `brain-tests`, `console-browser-smoke`, `CodeQL`, `Analyze (actions)`, `Analyze (javascript-typescript)`, and `Analyze (python)`.
+- **Deploy Worker:** [run #51925034105](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51925034105) completed with **success** on merge commit `28485b5c7fe51515b21aac5c517b5c01354f01b8`. Both `Validate Cloudflare API token` and `Deploy Worker` steps succeeded.
+- **Live tests: PENDING**
+  1. Run `/تست ابزارها`.
+  2. Reply with `///` on a voice/video post and verify the member's own file is used.
+  3. Verify the result list, `بیشتر`, and number-pick flow.
+
+---
+
 ## 2026-12-26 — rubika-agent PR #347 merged; Worker deployed
 
 - **PR / merge:** [rubika-agent PR #347](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/347) received an independent **MERGE** verdict and was squash-merged. Approved head: `6783bae5bd49c73558b61bcbb7904400d7d9afc0`. Merge commit: `2d48cb987d2d562a00431dec5b97eeebb4406984`.
