@@ -1,3 +1,10 @@
+## 2026-12-26 — rubika-agent PR #348 live test results (owner report)
+
+- **Passed:** `///` with voice, video and link; result list; «بیشتر»; number pick.
+- **Failures:** 5 of 11 `///` jobs failed (4 `timeout`, 1 `download_failed`).
+- **`/تست ابزارها`:** the direct upload failed for both song and dl.
+- **Next:** investigate MEGA `/Rubika-Agent` failed/staging/state files (report first, delete nothing), then one combined Draft PR for the failures.
+
 ## 2026-12-26 — rubika-agent PR #348 merged; Worker deployed; live tests pending
 
 - **PR / merge:** [rubika-agent PR #348](https://github.com/hosseinasgari898989-dev/rubika-agent/pull/348) received an independent **MERGE** verdict and was squash-merged. Approved head: `da7f7630c9bd80688f99f0c2aa9bc681f5442b58`. Merge commit: `28485b5c7fe51515b21aac5c517b5c01354f01b8`.
