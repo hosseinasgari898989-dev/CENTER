@@ -5,7 +5,7 @@
 - **Deploy Worker:** [run #51925034105](https://github.com/hosseinasgari898989-dev/rubika-agent/actions/runs/51925034105) completed with **success** on merge commit `28485b5c7fe51515b21aac5c517b5c01354f01b8`. Both `Validate Cloudflare API token` and `Deploy Worker` steps succeeded.
 - **Live tests: PENDING**
   1. Run `/تست ابزارها`.
-  2. Reply with `///` on a voice/video post and verify the member's own file is used.
+  2. Reply `///` to a voice/video post and verify the bot sends the identified song, NOT the member's own voice/video back.
   3. Verify the result list, `بیشتر`, and number-pick flow.
 
 ---
